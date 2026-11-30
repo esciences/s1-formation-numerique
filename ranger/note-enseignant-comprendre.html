@@ -42,51 +42,44 @@ footer { margin-top: 30px; padding-top: 12px; border-top: 1.5px solid var(--file
 <div class="page">
   <div class="bandeau"><span>Note enseignant</span><span>·</span><span>Formation numérique S1 · J’apprends</span><span class="octet" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i></span></div>
   <h1>Comment mes fichiers <span>sont rangés</span></h1>
-  <p class="sous">Volet « J’apprends » de la séquence. Il prépare la mission pratique « Mes cours bien rangés » (volet « Je pratique »).</p>
+  <p class="sous">Volet « J’apprends » de la séquence. Il prépare « Je m’entraîne » : les exercices à débloquer et la mission finale dans le vrai OneDrive.</p>
   <button class="imprimer" onclick="window.print()">Imprimer la note</button>
 
   <h2>En bref</h2>
   <div class="grille">
-    <div class="carte"><b>Durée</b>15 à 20 min (modules A à H + défis)</div>
+    <div class="carte"><b>Durée</b>± 15 min (notions A à H)</div>
     <div class="carte"><b>Modalité</b>Autonomie, 1 élève par ordinateur, sans compte ni connexion</div>
-    <div class="carte"><b>Place</b>Juste avant le parcours pratique, ou en début de séance suivante</div>
+    <div class="carte"><b>Place</b>Avant « Je m’entraîne » ; l’écran final mène aux exercices</div>
     <div class="carte"><b>Après</b>Aide-mémoire : chaque module s’ouvre directement (<code>comprendre.html#chemin</code>…)</div>
   </div>
 
   <h2>Choix pédagogiques</h2>
   <ul>
-    <li><b>Je manipule → j’observe → je comprends → je vérifie.</b> Chaque module affiche une frise de ces 4 étapes. La synthèse « Je comprends » n’apparaît qu’après la manipulation, puis une question vérifie la compréhension.</li>
+    <li><b>Je manipule → j’observe → je comprends.</b> Chaque notion affiche une frise de ces 3 étapes. La synthèse « Je comprends » n’apparaît qu’après la manipulation. <b>Aucune évaluation ici</b> : les exercices de validation et les défis sont regroupés dans « Je m’entraîne ».</li>
     <li><b>Peu de lecture</b> : une question centrale, un visuel actif, une action, une synthèse de deux phrases maximum.</li>
     <li><b>Pas de verrou</b> : modules en accès libre, progression et préférences gardées dans le navigateur (<code>localStorage</code>, clé <code>octet-comprendre-v1</code>). Aucune donnée envoyée.</li>
     <li><b>Simulations explicites</b> : tous les explorateurs portent la mention « Simulation · ce ne sont pas tes vrais fichiers ».</li>
-    <li><b>Erreurs utiles</b> : chaque mauvaise réponse montre ce qui se passe, explique en une ou deux phrases, permet de recommencer et propose « Revoir : [notion] ».</li>
-    <li><b>Transfert</b> : les défis posent des situations nouvelles (clé USB, fichier .zip, schéma A/B, Internet coupé), pas des phrases déjà lues.</li>
+    <li><b>Une action à la fois</b> : les manipulations riches (arborescence, explorateur, copier/déplacer) affichent une seule tâche courante ; la synchronisation se fait d’abord en 7 étapes guidées, puis en mode libre.</li>
+    <li><b>Lien avec les exercices</b> : depuis « Je m’entraîne », le bouton « Notions » et les liens « Revoir la notion » ouvrent la notion utile avec un bandeau « Retour aux exercices » ; la progression des exercices est conservée.</li>
   </ul>
 
   <h2>Notions et activités</h2>
   <table>
-    <thead><tr><th style="width:22%">Module</th><th>L’élève manipule…</th><th style="width:32%">… et doit comprendre</th></tr></thead>
+    <thead><tr><th style="width:22%">Module</th><th>L’élève manipule…</th><th style="width:32%">… et comprend</th></tr></thead>
     <tbody>
-      <tr><td>A · Fichier ou dossier ?</td><td>Il ouvre une photo, un PDF, un son (muet) et un dossier. Piège : un .zip à icône de dossier, un Word sans extension visible, un dossier à aperçu photo, un fichier de type inconnu.</td><td>Un fichier contient de l’information ; un dossier range. L’icône seule ne suffit pas toujours.</td></tr>
+      <tr><td>A · Fichier ou dossier ?</td><td>Il ouvre une photo, un PDF, un son (muet) et un dossier. Un repli « bon à savoir » signale les icônes trompeuses (travaillées au niveau 1 des exercices).</td><td>Un fichier contient de l’information ; un dossier range. L’icône seule ne suffit pas toujours.</td></tr>
       <tr><td>B · Le sous-dossier</td><td>Boîtes emboîtées et vue en dossiers synchronisées ; un clic sur un nom affiche son rôle.</td><td>Un sous-dossier est un dossier dans un dossier ; un même dossier est à la fois sous-dossier et parent.</td></tr>
       <tr><td>C · L’arborescence</td><td>Arbre et contenu liés (étiquettes « tu es ici », « parent », « même niveau », « contenu ») ; il range 3 fiches avec « Ranger ici ».</td><td>Même niveau = même parent ; un dossier ne montre que ce qu’il contient.</td></tr>
       <tr><td>D · Le chemin</td><td>Fil d’Ariane cliquable : chaque niveau montre son contenu ; fichier d’arrivée distingué ; reconstitution d’un chemin.</td><td>Le chemin part du plus grand emplacement ; le dernier dossier contient le fichier.</td></tr>
       <tr><td>E · L’explorateur</td><td>Explorateur simulé : 5 découvertes (emplacements, ouvrir, ↑, clic dans le chemin, recherche).</td><td>Rôle de chaque zone ; la recherche fouille le dossier ouvert et ses sous-dossiers.</td></tr>
       <tr><td>F · Local ou en ligne</td><td>Ordinateur — Internet — serveur : pour 3 fichiers, il voit où est le contenu et ce qu’affiche l’explorateur.</td><td>Le cloud, ce sont des serveurs ; voir un fichier ≠ l’avoir sur le disque.</td></tr>
-      <tr><td>G · Synchronisation</td><td>Expérience avec versions (v1, v2) des deux côtés : ajouter, modifier, couper/rétablir Internet, ouvrir hors ligne, libérer de l’espace, supprimer.</td><td>Changements en attente puis envoyés ; disponibilité locale ; une suppression est synchronisée.</td></tr>
+      <tr><td>G · Synchronisation</td><td>Expérience guidée en 7 étapes avec versions (v1, v2, v3) des deux côtés : ajouter, modifier, couper Internet, modifier hors ligne, ouvrir un fichier en ligne, rétablir, supprimer. Puis mode libre (dont « Libérer de l’espace »).</td><td>Changements en attente puis envoyés ; disponibilité locale ; une suppression est synchronisée.</td></tr>
       <tr><td>H · Copier ou déplacer</td><td>Deux dossiers du même ordinateur, compteur d’exemplaires, écriture dans une copie (boutons, clavier ou glisser).</td><td>Copier = deux exemplaires indépendants ; déplacer = changer d’endroit.</td></tr>
     </tbody>
   </table>
 
-  <h2>Défis de fin (6)</h2>
-  <ol>
-    <li>Ouvrir un fichier à partir de son chemin (explorateur simulé, sans recherche).</li>
-    <li>Schéma A ou B : même niveau ou sous-dossier ?</li>
-    <li>Copier ou déplacer selon un objectif (clé USB / rangement).</li>
-    <li>Internet coupé : quels fichiers s’ouvrent ? (icônes OneDrive + Bureau)</li>
-    <li>Pourquoi un document rangé dans Français n’apparaît pas dans Sciences ?</li>
-    <li>Supprimer « pour faire de la place » dans OneDrive : que devient le fichier en ligne ?</li>
-  </ol>
+  <h2>Fin du parcours</h2>
+  <p>Un écran de transition récapitule les notions vues et propose un seul bouton : « Passer aux exercices → ».</p>
 
   <h2>Justesse des représentations : choix assumés</h2>
   <ul>

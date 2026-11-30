@@ -24,7 +24,7 @@
 
 /* A · éléments et aperçus */
 .elements { display: flex; flex-wrap: wrap; gap: .6rem; }
-.element { display: flex; flex-direction: column; align-items: center; gap: .3rem; width: 8.5rem; padding: .7rem .4rem; border-radius: 12px; border: 2px solid var(--filet); background: var(--surface); color: var(--encre); cursor: pointer; font: 600 .82rem var(--f-code); text-align: center; word-break: break-word; }
+.element { display: flex; flex-direction: column; align-items: center; gap: .3rem; width: 8.5rem; padding: .7rem .4rem; border-radius: 12px; border: 2px solid var(--filet); background: var(--surface); color: var(--encre); cursor: pointer; font: 600 .82rem var(--f-code); text-align: center;  }
 .element .ico { width: 3.2rem; height: 3.2rem; }
 .element[aria-pressed="true"] { border-color: var(--violet-texte); outline: 3px solid var(--neon); }
 .element .vu { font: 700 .7rem var(--f-titre); color: var(--bon); }
@@ -37,7 +37,7 @@
 .onde { display: flex; align-items: center; gap: 3px; height: 4.5rem; }
 .onde i { width: 5px; border-radius: 3px; background: var(--violet-texte); }
 .dedans-dossier { display: flex; gap: .5rem; flex-wrap: wrap; justify-content: center; }
-.dedans-dossier span { display: flex; flex-direction: column; align-items: center; gap: .2rem; width: 6rem; font: 600 .72rem var(--f-code); word-break: break-word; }
+.dedans-dossier span { display: flex; flex-direction: column; align-items: center; gap: .2rem; width: 6rem; font: 600 .72rem var(--f-code);  }
 .dedans-dossier .ico { width: 2.3rem; height: 2.3rem; }
 .piege { display: grid; gap: .55rem; }
 .piege-ligne { display: flex; align-items: center; gap: .7rem; flex-wrap: wrap; background: var(--surface); border: 1.5px solid var(--filet); border-radius: 10px; padding: .5rem .7rem; }
@@ -84,7 +84,7 @@
 .vue-contenu { min-height: 9rem; }
 .vue-contenu .chemin-mini { font: 500 .85rem var(--f-code); color: var(--discret); margin: 0 0 .5rem; }
 .grille-items { display: flex; flex-wrap: wrap; gap: .45rem; }
-.grille-items .it { display: flex; flex-direction: column; align-items: center; gap: .2rem; width: 6.4rem; padding: .45rem .2rem; border-radius: 10px; border: 2px solid var(--filet); background: var(--surface); color: var(--encre); font: 600 .75rem var(--f-code); word-break: break-word; cursor: pointer; text-align: center; }
+.grille-items .it { display: flex; flex-direction: column; align-items: center; gap: .2rem; width: 6.4rem; padding: .45rem .2rem; border-radius: 10px; border: 2px solid var(--filet); background: var(--surface); color: var(--encre); font: 600 .75rem var(--f-code);  cursor: pointer; text-align: center; }
 .grille-items .it .ico { width: 2.4rem; height: 2.4rem; }
 .grille-items .it:hover { border-color: var(--violet-texte); }
 .grille-items .it.fichier { cursor: default; border-style: dashed; }
@@ -173,7 +173,7 @@
 .lignes-f { display: grid; gap: .35rem; }
 .ligne-f { display: grid; grid-template-columns: 1fr auto; gap: .3rem .5rem; align-items: center; padding: .4rem .55rem; border-radius: 8px; border: 2px solid var(--filet); background: var(--fond); cursor: pointer; text-align: left; color: var(--encre); font: inherit; width: 100%; }
 .ligne-f[aria-pressed="true"] { border-color: #1B1030; outline: 3px solid var(--neon); }
-.ligne-f .n { display: flex; align-items: center; gap: .4rem; font: 600 .82rem var(--f-code); word-break: break-all; }
+.ligne-f .n { display: flex; align-items: center; gap: .4rem; font: 600 .82rem var(--f-code);  }
 .ligne-f .n .ico { width: 1.4rem; height: 1.4rem; flex: none; }
 .ligne-f .st { grid-column: 1 / -1; }
 .ligne-f.supprime .n { text-decoration: line-through; opacity: .7; }
@@ -244,11 +244,24 @@
 
 /* Petits écrans */
 a.btn-outil { text-decoration: none; }
-.fil .seg { max-width: 100%; flex-wrap: wrap; word-break: break-all; }
+.fil .seg { max-width: 100%; flex-wrap: wrap;  }
 @media (max-width: 760px) { .liees { grid-template-columns: minmax(0, 1fr); } .liees > * { min-width: 0; } .arbre-i ul { margin-left: .4rem; padding-left: .5rem; } }
 @media (max-width: 560px) {
   .vue-explo thead { display: none; }
   .vue-explo, .vue-explo tbody, .vue-explo tr, .vue-explo td { display: block; width: 100%; }
   .vue-explo tr { border-top: 1px solid var(--filet); padding: .3rem 0; }
-  .vue-explo td { border: 0; padding: .15rem .6rem; word-break: break-all; }
+  .vue-explo td { border: 0; padding: .15rem .6rem;  }
 }
+
+/* v2 : guide pas à pas (synchronisation) et tâche courante */
+.guide { border: 2.5px solid var(--violet-texte); border-radius: var(--r); background: var(--surface); padding: .8rem 1rem; margin: 0 0 .8rem; max-width: 72ch; }
+.guide .etape-g { font: 700 .78rem var(--f-titre); text-transform: uppercase; letter-spacing: .05em; color: var(--violet-texte); }
+.guide p { margin: .25rem 0 .55rem; font-size: 1.05rem; }
+.guide .obs { margin-top: .5rem; padding: .5rem .7rem; border-radius: 8px; background: var(--bon-fond); color: var(--encre); }
+.guide .obs:empty { display: none; }
+.tache-courante { display: flex; gap: .6rem; align-items: center; flex-wrap: wrap; padding: .55rem .8rem; border-radius: 10px; border: 2px solid var(--violet-texte); background: var(--surface); margin: 0 0 .7rem; max-width: 72ch; }
+.tache-courante .cpt { font: 700 .75rem var(--f-code); color: var(--discret); }
+.fin-carte { text-align: center; max-width: 44rem; margin: 1rem auto; }
+.fin-carte .bouton { font-size: 1.15rem; padding: .9rem 1.6rem; }
+.ligne-f .n, .contenu-f, .fcd span, .element span, .it { min-width: 0; }
+.element { overflow-wrap: anywhere; }

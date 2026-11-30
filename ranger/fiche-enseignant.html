@@ -42,23 +42,31 @@ footer { margin-top: 30px; padding-top: 12px; border-top: 1.5px solid var(--file
 <div class="page">
   <div class="bandeau"><span>Fiche enseignant</span><span>·</span><span>Formation numérique S1</span><span class="octet" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i></span></div>
   <h1>Mes cours <span>bien rangés</span></h1>
-  <p class="sous">Mission OCTET · champ « Informations et données » · parcours web en autonomie + manipulations réelles dans Windows et OneDrive.</p>
+  <p class="sous">Séquence OCTET · champ « Informations et données » · deux applications complémentaires : <b>J’apprends</b> (comprendre) puis <b>Je m’entraîne</b> (exercices à débloquer et mission finale réelle dans OneDrive).</p>
   <button class="imprimer" onclick="window.print()">Imprimer la fiche</button>
 
   <h2>En bref</h2>
   <div class="grille">
-    <div class="carte"><b>Durée</b>45 à 50 min (1 période) · bonus ±5 min</div>
+    <div class="carte"><b>Durée</b>J’apprends ± 15 min · Je m’entraîne ± 40 min (1 à 2 périodes)</div>
     <div class="carte"><b>Public</b>S1, 12-13 ans, en autonomie, 1 élève par ordinateur</div>
     <div class="carte"><b>Matériel</b>PC Windows, Edge ou Chrome, OneDrive scolaire configuré</div>
-    <div class="carte"><b>Production</b>L’arborescence COURS S1 dans le OneDrive de l’élève + une fiche rangée dans Physique</div>
+    <div class="carte"><b>Production</b>L’arborescence COURS S1 dans le OneDrive de l’élève (+ bonus : deux fiches rangées)</div>
   </div>
+
+  <h2>Les deux volets</h2>
+  <table>
+    <thead><tr><th style="width:22%">Volet</th><th>Rôle</th><th style="width:30%">Adresse</th></tr></thead>
+    <tbody>
+      <tr><td><b>📘 J’apprends</b><br>« Comment mes fichiers sont rangés »</td><td>8 notions (A à H) à manipuler : je manipule → j’observe → je comprends. Pas d’évaluation, accès libre, sert ensuite d’aide-mémoire. Se termine par « Passer aux exercices → ».</td><td><code>ranger/comprendre.html</code><br><code>…#chemin</code> ouvre une notion</td></tr>
+      <tr><td><b>✓ Je m’entraîne</b><br>« Mes cours bien rangés »</td><td>7 niveaux d’exercices à débloquer l’un après l’autre, puis la mission finale dans le vrai explorateur, puis un bonus réel. Lien discret « Notions » pour revoir la théorie sans perdre sa progression.</td><td><code>ranger/index.html</code></td></tr>
+    </tbody>
+  </table>
 
   <h2>Prérequis à vérifier avant la séance</h2>
   <ul>
     <li>Chaque élève ouvre une session Windows avec <b>son</b> compte scolaire.</li>
-    <li>Le client OneDrive est connecté : un nuage bleu « OneDrive - nom de l’école » apparaît dans le volet de gauche de l’explorateur.</li>
-    <li>Le site <code>esciences.github.io</code> est accessible ; le téléchargement de PDF est autorisé dans le navigateur.</li>
-    <li>Prévoir une solution de repli pour les élèves sans OneDrive opérationnel (voir plus bas).</li>
+    <li>Le client OneDrive est connecté : un nuage bleu « OneDrive - [nom de l’école] » apparaît dans le volet de gauche de l’explorateur. Les applications l’appellent « OneDrive - Mon école ».</li>
+    <li>Le site <code>esciences.github.io</code> est accessible ; le téléchargement de PDF est autorisé (bonus).</li>
   </ul>
 
   <h2>Objectifs</h2>
@@ -66,45 +74,55 @@ footer { margin-top: 30px; padding-top: 12px; border-top: 1.5px solid var(--file
     <li>Distinguer fichier, dossier, sous-dossier et dossier parent.</li>
     <li>Se repérer dans l’explorateur et lire un chemin.</li>
     <li>Distinguer emplacement local et stockage en ligne ; comprendre la synchronisation OneDrive et ses icônes d’état.</li>
-    <li>Créer et nommer des dossiers au bon niveau d’une arborescence imposée.</li>
-    <li>Télécharger un fichier, le déplacer (Couper / Coller), le retrouver et l’ouvrir.</li>
+    <li>Choisir entre copier et déplacer.</li>
+    <li>Créer seul, dans son OneDrive scolaire, une arborescence de cours utilisable toute l’année.</li>
   </ol>
 
   <h2>Ancrage dans le référentiel FMTTN (FWB) · volet numérique · « Informations et données »</h2>
   <table>
-    <thead><tr><th style="width:16%">Niveau</th><th>Attendu (texte du référentiel)</th><th style="width:13%">Page</th><th style="width:22%">Dans la mission</th></tr></thead>
+    <thead><tr><th style="width:16%">Niveau</th><th>Attendu (texte du référentiel)</th><th style="width:11%">Page</th><th style="width:24%">Où ?</th></tr></thead>
     <tbody>
-      <tr><td><span class="tag s1">S1 · travaillé</span><br>Compétence</td><td>« Organiser des données numériques, afin de faciliter leur gestion dans un espace de stockage adapté à la situation. »</td><td>p. 63</td><td>M2 (choix de l’espace), M4 à M6, bonus</td></tr>
-      <tr><td><span class="tag s1">S1 · en lien</span><br>Savoir</td><td>« Distinguer […] stockage interne de stockage externe. » <i>(seule la partie stockage est effleurée)</i></td><td>p. 63</td><td>M2 : local / en ligne</td></tr>
-      <tr><td><span class="tag prim">P4 · réactivé</span><br>Savoir</td><td>« Distinguer des supports de stockage utilisés dont disque dur, cloud. » · « Utiliser, adéquatement en contexte, les termes dont fichier, dossier […]. »</td><td>p. 43</td><td>M1, M2</td></tr>
-      <tr><td><span class="tag prim">P4 · réactivé</span><br>Savoir-faire</td><td>« Créer, (re)nommer un fichier et un dossier pour permettre une exploitation ultérieure efficiente. » · « Déplacer, dupliquer, supprimer un fichier et un dossier. »</td><td>p. 43</td><td>M4 (créer, renommer), M5 (déplacer ; copier vs couper)</td></tr>
-      <tr><td><span class="tag prim">P4 · réactivé</span><br>Compétence</td><td>« Organiser des fichiers, des dossiers numériques, avec l’aide de l’enseignant. »</td><td>p. 43</td><td>M4 (guidage dégressif)</td></tr>
-      <tr><td><span class="tag prim">P3 · réactivé</span><br>Savoir-faire</td><td>« Enregistrer un document localement. »</td><td>p. 37</td><td>M5 : téléchargement</td></tr>
+      <tr><td><span class="tag s1">S1 · travaillé</span><br>Compétence</td><td>« Organiser des données numériques, afin de faciliter leur gestion dans un espace de stockage adapté à la situation. »</td><td>p. 63</td><td>Notions F-G, niveau 7, mission finale, bonus</td></tr>
+      <tr><td><span class="tag s1">S1 · en lien</span><br>Savoir</td><td>« Distinguer […] stockage interne de stockage externe. » <i>(seule la partie stockage est effleurée)</i></td><td>p. 63</td><td>Notion F, niveau 7</td></tr>
+      <tr><td><span class="tag prim">P4 · réactivé</span><br>Savoir</td><td>« Distinguer des supports de stockage utilisés dont disque dur, cloud. » · « Utiliser, adéquatement en contexte, les termes dont fichier, dossier […]. »</td><td>p. 43</td><td>Notions A, F · niveaux 1, 5, 7</td></tr>
+      <tr><td><span class="tag prim">P4 · réactivé</span><br>Savoir-faire</td><td>« Créer, (re)nommer un fichier et un dossier pour permettre une exploitation ultérieure efficiente. » · « Déplacer, dupliquer, supprimer un fichier et un dossier. »</td><td>p. 43</td><td>Notions E, H · niveaux 5, 6 · mission finale</td></tr>
+      <tr><td><span class="tag prim">P4 · réactivé</span><br>Compétence</td><td>« Organiser des fichiers, des dossiers numériques, avec l’aide de l’enseignant. »</td><td>p. 43</td><td>Mission finale (indices progressifs)</td></tr>
+      <tr><td><span class="tag prim">P3 · réactivé</span><br>Savoir-faire</td><td>« Enregistrer un document localement. »</td><td>p. 37</td><td>Bonus : téléchargement</td></tr>
     </tbody>
   </table>
-  <p style="font-size:13.5px;color:var(--discret)">Source : référentiel FMTTN, <code>ifpc-fwb.be/v5/documents/tc/refFMTTN.pdf</code>. Les gestes de base (créer, renommer, déplacer) sont des acquis de P4 ; la nouveauté S1 est le choix d’un <b>espace de stockage adapté</b> (OneDrive scolaire) et l’organisation autonome d’une arborescence durable. Pages indiquées selon la pagination du PDF : à confirmer sur ton exemplaire imprimé.</p>
+  <p style="font-size:13.5px;color:var(--discret)">Source : référentiel FMTTN, <code>ifpc-fwb.be/v5/documents/tc/refFMTTN.pdf</code>. Pages indiquées selon la pagination du PDF : à confirmer sur ton exemplaire.</p>
 
-  <h2>Déroulement</h2>
+  <h2>Je m’entraîne : déroulement</h2>
   <table>
-    <thead><tr><th style="width:26%">Mission</th><th style="width:10%">Durée</th><th style="width:16%">Où ?</th><th>Contenu</th></tr></thead>
+    <thead><tr><th style="width:28%">Étape</th><th style="width:12%">Où ?</th><th>Exercices (vérifiés par l’application)</th></tr></thead>
     <tbody>
-      <tr><td>1 · Fichier ou dossier ?</td><td>5 min</td><td>Application</td><td>Tri cliquer/glisser (7 éléments), sous-dossier et dossier parent (3 QCM).</td></tr>
-      <tr><td>2 · Où sont mes documents ?</td><td>8 min</td><td>Application</td><td>Parties de l’explorateur (illustration), local / OneDrive / synchronisation, icônes d’état, « drive », 5 situations.</td></tr>
-      <tr><td>3 · Ton véritable explorateur</td><td>5 min</td><td>Ordinateur</td><td>Revenir à l’appli, fenêtres côte à côte (aide), ouvrir l’explorateur, trouver le OneDrive scolaire.</td></tr>
-      <tr><td>4 · Construis ton espace</td><td>15 min</td><td>Appli puis ordi</td><td>Entraînement dans un explorateur simulé, puis création réelle : COURS S1 → Sciences → 8 matières → 3 sous-dossiers → vérification.</td></tr>
-      <tr><td>5 · Un fichier à ranger</td><td>8 min</td><td>Appli puis ordi</td><td>Entraînement Couper/Coller, téléchargement de <code>Les_etats_de_la_matiere.pdf</code>, rangement dans Physique, ouverture.</td></tr>
-      <tr><td>6 · Retrouve-le sans guide</td><td>5 min</td><td>Ordi + appli</td><td>Retrouver la fiche sans chemin affiché, reconstruire le chemin, question sur le contenu (« fusion »), turbo-check, bilan.</td></tr>
-      <tr><td>★ Bonus</td><td>5 min</td><td>Ordinateur</td><td><code>Mesurer_un_angle.pdf</code> à ranger seul dans Math, sans créer de dossier.</td></tr>
+      <tr><td>1 · Fichier ou dossier ?</td><td>Appli</td><td>Tri de 7 éléments ; le piège de l’icône (.zip, extension cachée, dossier à aperçu, type inconnu).</td></tr>
+      <tr><td>2 · Dossiers et sous-dossiers</td><td>Appli</td><td>Rôles de Sciences (choix multiples) ; schéma A/B même niveau ou sous-dossier.</td></tr>
+      <tr><td>3 · L’arborescence</td><td>Appli</td><td>Compter les dossiers d’un niveau ; « où est passée ma fiche ? » ; dossiers au même niveau.</td></tr>
+      <tr><td>4 · Le chemin</td><td>Appli</td><td>Lire un chemin ; reconstruire un chemin ; suivre un chemin dans un explorateur simulé.</td></tr>
+      <tr><td>5 · L’explorateur</td><td>Appli</td><td>Créer / ouvrir / remonter dans un explorateur simulé (clic droit) ; ↑ ou ✕ ; le mot « drive ».</td></tr>
+      <tr><td>6 · Copier ou déplacer</td><td>Appli</td><td>Couper / Coller simulé ; deux situations ; télécharger n’est pas ranger.</td></tr>
+      <tr><td>7 · Local, en ligne, synchro</td><td>Appli</td><td>Le nuage ; qu’est-ce qui s’ouvre sans Internet ; modification hors ligne ; suppression synchronisée ; Téléchargements est local.</td></tr>
+      <tr><td>🏁 Mission finale</td><td>Ordinateur</td><td>Créer COURS S1, les 9 matières et les 3 sous-dossiers de Sciences dans OneDrive - [école]. Consigne courte, 5 indices progressifs, solution révélée sur demande, liste de comparaison, puis présentation au professeur.</td></tr>
+      <tr><td>★ Bonus</td><td>Ordinateur</td><td>Télécharger deux fiches, décider seul de leur dossier (Physique, Math), les ranger ; l’appli vérifie les réponses et le mot « fusion » lu dans la fiche.</td></tr>
     </tbody>
   </table>
 
-  <h2>Arborescence attendue</h2>
+  <h2>Règles de progression</h2>
+  <ul>
+    <li>Chaque exercice doit être réussi pour passer au suivant ; chaque niveau débloque le suivant. Le verrou s’applique partout : bouton Suivant, cartes de niveaux, barre de progression, liens directs.</li>
+    <li>Après une erreur : une aide ciblée qui ne donne pas la réponse, et un lien « Revoir la notion » vers J’apprends. Pas de chrono, pas de pénalité.</li>
+    <li>Les niveaux réussis restent débloqués après rechargement et peuvent être rejoués.</li>
+    <li><b>Mode prof</b> : 5 clics rapides sur le « π » en bas de page, code <code>PROF255</code> (le même que Pixel Quest). Il retire les cadenas sur l’ordinateur utilisé.</li>
+  </ul>
+
+  <h2>Arborescence attendue (mission finale)</h2>
 <pre style="font:14px/1.6 var(--f-code);background:var(--surface);border:1.5px solid var(--filet);border-radius:10px;padding:12px 16px;margin:0">OneDrive - [nom de l’école]
 └── COURS S1
     ├── Sciences
     │   ├── Chimie
     │   ├── Biologie
-    │   └── Physique ── Les_etats_de_la_matiere.pdf
+    │   └── Physique      (bonus : Les_etats_de_la_matiere.pdf)
     ├── Français
     ├── Math              (bonus : Mesurer_un_angle.pdf)
     ├── FHGES
@@ -119,35 +137,28 @@ footer { margin-top: 30px; padding-top: 12px; border-top: 1.5px solid var(--file
     <li>COURS S1 est dans le OneDrive <b>scolaire</b> (pas Bureau, Téléchargements ni « OneDrive - Personnel »).</li>
     <li>Les 9 dossiers de matières sont directement dans COURS S1, noms exacts (accents, majuscules).</li>
     <li>Chimie, Biologie, Physique sont dans Sciences ; aucun « Nouveau dossier » ni doublon « (2) ».</li>
-    <li>Le PDF est dans Physique, plus dans Téléchargements, et s’ouvre.</li>
-    <li>L’élève explique oralement le chemin : OneDrive › COURS S1 › Sciences › Physique.</li>
+    <li>L’élève explique oralement le chemin d’un fichier, par exemple OneDrive › COURS S1 › Sciences › Physique.</li>
   </ul>
 
-  <div class="encadre"><b class="t">Ce que l’application vérifie… et ne vérifie pas.</b> Une page web ne peut pas lire le OneDrive de l’élève (et ne le doit pas). Le bilan distingue donc les réponses <b>vérifiées</b> par l’application (tri, QCM, chemin, contenu de la fiche) des manipulations <b>déclarées</b> par l’élève (coches « J’ai vérifié »). La question sur le mot « fusion » n’est trouvable qu’en ouvrant la fiche : c’est un indice fort, pas une preuve. Seul ton contrôle visuel valide l’arborescence réelle.</div>
+  <div class="encadre"><b class="t">Ce que l’application vérifie… et ne vérifie pas.</b> Une page web ne peut pas lire le OneDrive de l’élève (et ne le doit pas). Les niveaux 1 à 7 et le bonus sont <b>vérifiés</b> par l’application (réponses et manipulations simulées). La mission finale est <b>déclarée par l’élève</b> après comparaison avec la solution : seul ton contrôle visuel valide l’arborescence réelle.</div>
 
-  <h2>Erreurs fréquentes et remédiations (prévues dans l’aide « Oups »)</h2>
+  <h2>Erreurs fréquentes (aide « Corriger une erreur » de la mission finale)</h2>
   <ul>
-    <li><b>Dossier créé dans Téléchargements / Bureau</b> → Couper / Coller vers le bon dossier.</li>
-    <li><b>Sciences créé dans Français</b>, matière dans Sciences → ouvrir, couper, remonter avec ↑, coller.</li>
+    <li><b>Dossier créé au mauvais endroit</b> (Téléchargements, Bureau, mauvaise matière) → Couper / Coller.</li>
     <li><b>Nom incorrect</b> ou « Nouveau dossier » → Renommer (clic droit ou F2).</li>
-    <li><b>Doublon</b> « Math (2) » → ne rien supprimer sans l’enseignant ; une suppression dans OneDrive est aussi répercutée en ligne (corbeille OneDrive).</li>
+    <li><b>Doublon</b> « Math (2) » → ne rien supprimer sans l’enseignant ; une suppression dans OneDrive est aussi répercutée en ligne.</li>
     <li><b>Fenêtre fermée au lieu de remonter</b> → distinguer ↑ (dossier parent) et ✕.</li>
-    <li><b>Glisser-déposer entre Téléchargements et OneDrive</b> → peut copier au lieu de déplacer : la méthode enseignée est Couper / Coller.</li>
-    <li><b>Copie au lieu de déplacement</b> → deux exemplaires de la fiche ; l’élève range celui de Téléchargements.</li>
+    <li><b>Dossiers déjà existants</b> → les réutiliser et les compléter, sans doublon ni suppression.</li>
   </ul>
 
   <h2>Si OneDrive ne fonctionne pas chez un élève</h2>
-  <ul>
-    <li>Il fait les missions 1, 2 et les entraînements simulés, puis attend ton aide pour la connexion. Il ne crée <b>pas</b> l’arborescence ailleurs « en attendant ».</li>
-    <li>Une fois le compte connecté, il reprend là où il était : la progression est gardée dans le navigateur de cet ordinateur.</li>
-  </ul>
+  <p>Il continue les niveaux 1 à 7 (tout est simulé) et appelle le professeur pour la mission finale. Il ne crée pas l’arborescence ailleurs « en attendant ».</p>
 
   <h2>Points techniques</h2>
   <ul>
-    <li>Progression enregistrée en <code>localStorage</code> (clé <code>octet-cours-ranges-v1</code>), sur cet ordinateur et ce navigateur uniquement. Aucune donnée n’est envoyée, aucune connexion Microsoft n’est demandée.</li>
-    <li>Bouton <b>Réglages</b> : taille du texte, thème clair/sombre, animations, remise à zéro avec confirmation (n’efface rien sur l’ordinateur).</li>
-    <li>Navigation au clavier, focus visible, préférence « réduire les animations » respectée, pas de son ni de chronomètre.</li>
-    <li>Le nom du OneDrive (« OneDrive - … ») varie selon l’établissement : les écrans parlent de « Ton école ».</li>
+    <li>Progression en <code>localStorage</code> : clés <code>octet-comprendre-v1</code> (J’apprends) et <code>octet-entrainement-v2</code> (Je m’entraîne), sur cet ordinateur et ce navigateur uniquement. La progression de l’ancienne version (<code>octet-cours-ranges-v1</code>) est reprise automatiquement.</li>
+    <li>Réglages : taille du texte, thème clair/sombre, animations, remise à zéro avec confirmation (n’efface rien sur l’ordinateur).</li>
+    <li>Navigation au clavier, focus visible, alternative au glisser-déposer, préférence « réduire les animations » respectée, pas de son ni de chronomètre.</li>
   </ul>
 
   <footer><span><b style="font-family:var(--f-titre);color:var(--violet)">OCTET</b> · Ressource créée par Tommy Berben · eSCIENCES.be · réalisée avec l’aide de l’IA Claude (Anthropic)</span><span>CC BY-NC-SA 4.0</span></footer>
