@@ -5,7 +5,7 @@
   'use strict';
   var O = window.OCTET, $ = O.$, $$ = O.$$, el = O.el, esc = O.esc, NOMF = O.nom, ico = O.ico, icoNom = O.icoNom, ECOLE = O.ECOLE;
   var CLE = 'octet-entrainement-v2', CLE_V1 = 'octet-cours-ranges-v1', CLE_PROF = 'octet-entrainement-prof';
-  var etat = { pos: 'accueil', ok: {}, reussi: {}, finale: { indices: 0, compare: 0, coches: {}, fait: 0 }, bonus: { fait: 0 }, reglages: {}, migre: 0 };
+  var etat = { pos: 'accueil', ok: {}, reussi: {}, finale: { indices: 0, compare: 0, coches: {}, fait: 0 }, bonus: { fait: 0 }, reglages: {}, migre: 0, motOk: 0 };
   try { var lu = JSON.parse(localStorage.getItem(CLE) || 'null'); if (lu) for (var k in etat) if (lu[k] !== undefined) etat[k] = lu[k]; } catch (e) {}
   function sauver() { try { localStorage.setItem(CLE, JSON.stringify(etat)); } catch (e) {} }
   var prof = false; try { prof = localStorage.getItem(CLE_PROF) === '1'; } catch (e) {}
@@ -24,8 +24,10 @@
   function exo(id) { return EXOS.filter(function (x) { return x.id === id; })[0]; }
   function exosDu(n) { return EXOS.filter(function (x) { return x.niv === n; }); }
   function niveauReussi(n) { return !!etat.reussi[n]; }
-  function niveauOuvert(n) { return prof || n === 1 || niveauReussi(n - 1); }
+  function niveauOuvert(n) { return ouvert() && (prof || n === 1 || niveauReussi(n - 1)); }
+  function ouvert() { return prof || !!etat.motOk; }
   function accessible(id) {
+    if (!ouvert()) return false;
     if (prof || id === 'accueil' || id === 'bilan') return true;
     if (id === 'finale') return niveauReussi(7);
     if (id === 'bonus') return !!etat.finale.fait;
@@ -48,6 +50,7 @@
   var scene = $('#scene');
   function aller(id, focus) {
     var o = ordre(); if (o.indexOf(id) < 0) id = 'accueil';
+    if (!ouvert()) { rendreAcces(id); return; }
     if (!accessible(id)) { rendreVerrou(id); return; }
     etat.pos = id; sauver();
     try { history.replaceState(null, '', location.pathname + (id === 'accueil' ? '' : '#' + id)); } catch (e) {}
@@ -57,6 +60,27 @@
     majNav(); majProgression();
     window.scrollTo(0, 0);
     if (focus !== false) { var h = sec.querySelector('h1, h2'); if (h) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); } }
+  }
+  /* Porte d’entrée : le mot de passe affiché à la fin de « J’apprends » */
+  function rendreAcces(voulu) {
+    scene.innerHTML = '';
+    var sec = el('section', { class: 'ecran verrou-ecran' }, '<p class="gros" aria-hidden="true">🔑</p><h2 tabindex="-1">Mot de passe</h2>' +
+      '<p class="grand">Pour lancer les exercices, écris le mot de passe affiché à la fin de <b>J’apprends</b>.</p>' +
+      '<p class="discret">Il apparaît quand tu as vu les 8 notions.</p>' +
+      '<div class="rangee" style="justify-content:center"><label for="mot-acces" class="sr">Mot de passe</label><input id="mot-acces" class="saisie" autocomplete="off" autocapitalize="characters" spellcheck="false" style="width:15rem;text-transform:uppercase"><button type="button" class="bouton neon" id="ok-acces">Valider</button></div>' +
+      '<div class="retour" aria-live="polite" style="margin:.8rem auto"></div>' +
+      '<p style="margin-top:1rem"><a class="revoir" href="comprendre.html?depuis=exercices#fin">📘 Aller à J’apprends</a></p>');
+    scene.appendChild(sec);
+    var inp = sec.querySelector('#mot-acces'), ret = sec.querySelector('.retour');
+    function valider() {
+      var v = inp.value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z]/gi, '').toUpperCase();
+      if (v === String.fromCharCode.apply(null, [65, 82, 66, 79, 82, 69, 83, 67, 69, 78, 67, 69])) { etat.motOk = 1; sauver(); aller(voulu && voulu !== 'acces' ? voulu : 'accueil'); }
+      else { inp.classList.add('faux'); ret.className = 'retour ko'; ret.innerHTML = v ? 'Ce n’est pas le bon mot.<span class="pourquoi">Vérifie l’orthographe, ou retourne à la fin de J’apprends.</span>' : 'Écris d’abord le mot de passe.'; }
+    }
+    sec.querySelector('#ok-acces').addEventListener('click', valider);
+    inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') valider(); });
+    $('#prec').disabled = true; $('#suiv').hidden = true; $('#num').textContent = 'Mot de passe';
+    majProgression(); inp.focus();
   }
   function rendreVerrou(id) {
     scene.innerHTML = '';
@@ -197,40 +221,25 @@
   Sim.prototype.rendre = function () {
     var self = this, h = this.hote;
     h.innerHTML = '';
-    var sim = el('div', { class: 'sim' });
-    sim.appendChild(el('div', { class: 'sim-etiquette' }, '<span>ENTRAÎNEMENT · explorateur simplifié</span><span>Rien ne change sur ton ordinateur</span>'));
-    /* barre */
-    var barre = el('div', { class: 'sim-barre' });
-    var up = el('button', { type: 'button', class: 'parent', title: 'Dossier parent', 'aria-label': 'Remonter au dossier parent' }, '↑');
-    up.disabled = this.cur.length <= 1;
-    up.addEventListener('click', function () { self.naviguer(self.cur.slice(0, -1), 'parent'); });
-    barre.appendChild(up);
-    var adr = el('div', { class: 'sim-adr', role: 'navigation', 'aria-label': 'Barre d’adresse' });
-    this.cur.forEach(function (nom, i) {
-      if (i) adr.appendChild(el('span', { class: 'sep', 'aria-hidden': 'true' }, '›'));
-      var b = el('button', { type: 'button' }); b.textContent = nom;
-      if (i === self.cur.length - 1) b.setAttribute('aria-current', 'location');
-      b.addEventListener('click', function () { if (i < self.cur.length - 1) self.naviguer(self.cur.slice(0, i + 1), 'adresse'); });
-      adr.appendChild(b);
-    });
-    barre.appendChild(adr); sim.appendChild(barre);
-    /* corps */
-    var corps = el('div', { class: 'sim-corps' });
-    var nav = el('div', { class: 'sim-nav', role: 'group', 'aria-label': 'Emplacements' });
-    this.racine.e.forEach(function (r) {
-      var b = el('button', { type: 'button', class: self.cur[0] === r.nom ? 'actif' : '' }, (r.icone ? ico(r.icone) : ico('dossier')) + '<span>' + NOMF(r.nom) + '</span>');
-      b.addEventListener('click', function () { self.naviguer([r.nom], 'volet'); });
-      nav.appendChild(b);
-    });
-    corps.appendChild(nav);
-    var cont = el('div', { class: 'sim-contenu', tabindex: '0', role: 'group', 'aria-label': 'Contenu de ' + this.cur[this.cur.length - 1] + '. Clic droit ou Maj+F10 pour le menu.' });
+    var sel = function () { var d = self.noeud(self.cur); return self.choisi ? (d.e || []).filter(function (x) { return x.nom === self.choisi; })[0] : null; };
+    var c = O.cadreW11({ p: 'sim', etiquette: ['ENTRAÎNEMENT · explorateur simplifié', 'Rien ne change sur ton ordinateur'], cur: this.cur,
+      racines: this.racine.e.map(function (r) { return { nom: r.nom, icone: r.icone }; }),
+      surAdresse: function (i) { self.naviguer(self.cur.slice(0, i + 1), 'adresse'); }, surParent: function () { self.naviguer(self.cur.slice(0, -1), 'parent'); },
+      surVolet: function (n) { self.naviguer([n], 'volet'); }, recherche: null,
+      commandes: [
+        { id: 'nouveau', lbl: 'Nouveau', ic: 'nouveau', titre: 'Nouveau', fn: function (b) { self.menu([{ t: 'Dossier', ic: ico('dossier').replace('class="ico"', 'class="ico" style="width:1.2rem;height:1.2rem"'), f: function () { self.fermerMenu(); self.nouveau(); } }], b); } }, '|',
+        { id: 'couper', ic: 'couper', titre: 'Couper (Ctrl+X)', fn: function () { var it = sel(); if (it) self.couper(it, 'couper'); } },
+        { id: 'copier', ic: 'copier', titre: 'Copier (Ctrl+C)', fn: function () { var it = sel(); if (it) self.couper(it, 'copier'); } },
+        { id: 'coller', ic: 'coller', titre: 'Coller (Ctrl+V)', fn: function () { self.coller(); } },
+        { id: 'renommer', ic: 'renommer', titre: 'Renommer (F2)', fn: function () { var it = sel(); if (it) self.renommer(it.nom); } }
+      ] });
+    var sim = c.racine; sim.classList.add('sim');
+    var cont = c.contenu; cont.setAttribute('tabindex', '0'); cont.setAttribute('role', 'group'); cont.setAttribute('aria-label', 'Contenu de ' + this.cur[this.cur.length - 1] + '. Clic droit ou Maj+F10 pour le menu.');
     var dossier = this.noeud(this.cur), items = (dossier.e || []).slice();
     items.sort(function (a, b) { return (a.type === b.type ? 0 : (a.type === 'dossier' ? -1 : 1)) || a.nom.localeCompare(b.nom, 'fr'); });
-    if (!items.length) cont.appendChild(el('p', { class: 'sim-vide' }, 'Ce dossier est vide.'));
+    if (!items.length) cont.appendChild(el('p', { class: 'sim-vide w11-vide' }, 'Ce dossier est vide. Clic droit ici pour créer un dossier.'));
     items.forEach(function (it) {
-      var b = el('button', { type: 'button', class: 'sim-item' + (self.choisi === it.nom ? ' choisi' : '') + (self.presse && self.presse.op === 'couper' && self.presse.de.join('/') === self.cur.join('/') && self.presse.nom === it.nom ? ' coupe' : '') });
-      b.innerHTML = icoNom(it.nom, it.type) + '<span class="nm">' + NOMF(it.nom) + '</span>';
-      b.setAttribute('aria-label', it.nom + (it.type === 'dossier' ? ', dossier' : ', fichier'));
+      var b = O.ligneW11(it.nom, it.type === 'dossier', 'sim-item' + (self.choisi === it.nom ? ' choisi' : '') + (self.presse && self.presse.op === 'couper' && self.presse.de.join('/') === self.cur.join('/') && self.presse.nom === it.nom ? ' coupe' : ''));
       b.addEventListener('click', function (e) { e.stopPropagation(); self.choisir(it.nom); });
       b.addEventListener('dblclick', function (e) { e.stopPropagation(); self.ouvrir(it); });
       b.addEventListener('keydown', function (e) {
@@ -242,12 +251,12 @@
         else if (e.ctrlKey && (e.key === 'c' || e.key === 'C')) { e.preventDefault(); self.couper(it, 'copier'); }
         else if (e.ctrlKey && (e.key === 'v' || e.key === 'V')) { e.preventDefault(); self.coller(); }
       });
-      b.addEventListener('focus', function () { if (!self.edition) { self.choisi = it.nom; $$('.sim-item', h).forEach(function (x) { x.classList.toggle('choisi', x === b); }); } });
+      b.addEventListener('focus', function () { if (!self.edition) { self.choisi = it.nom; $$('.sim-item', h).forEach(function (x) { x.classList.toggle('choisi', x === b); }); self.majCmd(); } });
       b.addEventListener('contextmenu', function (e) { e.preventDefault(); e.stopPropagation(); self.choisir(it.nom, true); self.menuItem(it, b, e); });
       b.dataset.nom = it.nom;
       cont.appendChild(b);
     });
-    cont.addEventListener('click', function () { self.choisi = null; $$('.sim-item', h).forEach(function (x) { x.classList.remove('choisi'); }); self.fermerMenu(); });
+    cont.addEventListener('click', function () { self.choisi = null; $$('.sim-item', h).forEach(function (x) { x.classList.remove('choisi'); }); self.fermerMenu(); self.majCmd(); });
     cont.addEventListener('contextmenu', function (e) { e.preventDefault(); self.menuFond(cont, e); });
     cont.addEventListener('keydown', function (e) {
       if (e.target !== cont) return;
@@ -255,15 +264,19 @@
       if (e.ctrlKey && e.shiftKey && (e.key === 'N' || e.key === 'n')) { e.preventDefault(); self.nouveau(); }
       if (e.ctrlKey && (e.key === 'v' || e.key === 'V')) { e.preventDefault(); self.coller(); }
     });
-    corps.appendChild(cont); sim.appendChild(corps);
-    var pied = el('div', { class: 'sim-pied' }, '<span>' + items.length + ' élément' + (items.length > 1 ? 's' : '') + '</span>');
+    c.pied.firstChild.textContent = items.length + ' élément' + (items.length > 1 ? 's' : '');
     var rz = el('button', { type: 'button', class: 'cle-prof', style: 'opacity:.8;font-size:.8rem' }, '↺ Recommencer l’entraînement');
     rz.addEventListener('click', function () { self.reset(); self.signal({ type: 'reset' }); });
-    pied.appendChild(rz);
-    sim.appendChild(pied);
+    c.pied.appendChild(rz);
     h.appendChild(sim);
+    this.majCmd();
   };
-  Sim.prototype.choisir = function (nom, garde) { this.choisi = nom; $$('.sim-item', this.hote).forEach(function (x) { x.classList.toggle('choisi', x.dataset.nom === nom); }); if (!garde) this.fermerMenu(); };
+  Sim.prototype.majCmd = function () {
+    var h = this.hote, aSel = !!this.choisi && !this.edition;
+    $$('.w11-cmd-btn', h).forEach(function (b) { var id = b.dataset.cmd; if (id === 'couper' || id === 'copier' || id === 'renommer') b.disabled = !aSel; });
+    var col = h.querySelector('[data-cmd="coller"]'); if (col) col.disabled = !this.presse;
+  };
+  Sim.prototype.choisir = function (nom, garde) { this.choisi = nom; $$('.sim-item', this.hote).forEach(function (x) { x.classList.toggle('choisi', x.dataset.nom === nom); }); if (!garde) this.fermerMenu(); this.majCmd(); };
   Sim.prototype.ouvrir = function (it) {
     this.fermerMenu();
     if (it.type === 'dossier') this.naviguer(this.cur.concat(it.nom), 'ouvrir');
@@ -276,6 +289,11 @@
     var m = el('div', { class: 'sim-menu', role: 'menu' });
     entrees.forEach(function (en) {
       if (en === '-') { m.appendChild(el('hr')); return; }
+      if (en.rangee) {
+        var rg = el('div', { class: 'sim-menu-rangee' });
+        en.rangee.forEach(function (x) { var bb = el('button', { type: 'button', role: 'menuitem', title: x.t + (x.k ? ' (' + x.k + ')' : '') }, O.svgW11(x.ic) + '<span>' + esc(x.t) + '</span>'); if (x.off) bb.disabled = true; bb.addEventListener('click', function (e) { e.stopPropagation(); x.f(); }); rg.appendChild(bb); });
+        m.appendChild(rg); return;
+      }
       var b = el('button', { type: 'button', role: 'menuitem', class: en.sous ? 'sous' : '' }, (en.ic || '') + '<span>' + esc(en.t) + '</span>' + (en.k ? '<span class="k">' + esc(en.k) + '</span>' : ''));
       if (en.off) { b.disabled = true; b.style.opacity = .45; }
       b.addEventListener('click', function (e) { e.stopPropagation(); en.f(); });
@@ -301,23 +319,22 @@
   Sim.prototype.menuItem = function (it, ancre, ev) {
     var self = this;
     this.menu([
-      { t: 'Ouvrir', f: function () { self.ouvrir(it); } }, '-',
-      { t: 'Couper', ic: '✂', k: 'Ctrl+X', f: function () { self.fermerMenu(); self.couper(it, 'couper'); } },
-      { t: 'Copier', ic: '⧉', k: 'Ctrl+C', f: function () { self.fermerMenu(); self.couper(it, 'copier'); } }, '-',
-      { t: 'Renommer', k: 'F2', f: function () { self.fermerMenu(); self.renommer(it.nom); } }
+      { rangee: [
+        { t: 'Couper', ic: 'couper', k: 'Ctrl+X', f: function () { self.fermerMenu(); self.couper(it, 'couper'); } },
+        { t: 'Copier', ic: 'copier', k: 'Ctrl+C', f: function () { self.fermerMenu(); self.couper(it, 'copier'); } },
+        { t: 'Renommer', ic: 'renommer', k: 'F2', f: function () { self.fermerMenu(); self.renommer(it.nom); } }] }, '-',
+      { t: 'Ouvrir', k: 'Entrée', f: function () { self.ouvrir(it); } }
     ], ancre, ev);
   };
   Sim.prototype.menuFond = function (ancre, ev) {
     var self = this;
-    var base = [
+    this.menu([
+      { rangee: [{ t: 'Coller', ic: 'coller', k: 'Ctrl+V', off: !this.presse, f: function () { self.fermerMenu(); self.coller(); } }] }, '-',
       { t: 'Nouveau', k: '›', f: function () {
         self.menu([{ t: 'Dossier', ic: ico('dossier').replace('class="ico"', 'class="ico" style="width:1.2rem;height:1.2rem"'), f: function () { self.fermerMenu(); self.nouveau(); } },
           { t: 'Document texte', off: true, f: function () {} }], ancre, ev);
-      } },
-      '-',
-      { t: 'Coller', ic: '📋', k: 'Ctrl+V', off: !this.presse, f: function () { self.fermerMenu(); self.coller(); } }
-    ];
-    this.menu(base, ancre, ev);
+      } }
+    ], ancre, ev);
   };
   Sim.prototype.nomLibre = function (dossier, base) { var n = base, i = 2, noms = (dossier.e || []).map(function (x) { return x.nom; }); while (noms.indexOf(n) >= 0) { n = base + ' (' + i + ')'; i++; } return n; };
   Sim.prototype.nouveau = function () {
@@ -378,21 +395,11 @@
     this.signal({ type: 'coller', op: p.op, nom: nom, de: p.de, vers: this.cur.slice() });
   };
 
-  /* Système de fichiers fictif */
-  function fsBase(avecCours, telech) {
-    var od = { nom: ECOLE, type: 'dossier', icone: 'nuage', e: [] };
-    if (avecCours) od.e.push({ nom: 'COURS S1', type: 'dossier', e: ORDRE.map(function (m) { return { nom: m, type: 'dossier', e: m === 'Sciences' ? SOUS.map(function (s) { return { nom: s, type: 'dossier', e: [] }; }) : [] }; }) });
-    else od.e.push({ nom: 'Documents', type: 'dossier', e: [] }, { nom: 'Images', type: 'dossier', e: [{ nom: 'photo_volcan.jpg', type: 'fichier' }] });
-    return [od, { nom: 'Téléchargements', type: 'dossier', icone: 'telech', e: telech || [] }, { nom: 'Bureau', type: 'dossier', icone: 'bureau', e: [] }];
-  }
-
-
-
   function fsSim(avecCours, telech) {
     var od = { nom: ECOLE, type: 'dossier', icone: 'nuage', e: [] };
     if (avecCours) od.e.push({ nom: 'COURS S1', type: 'dossier', e: ['Sciences', 'Français', 'Math', 'FHGES', 'Langues', 'FMTT', 'Numérique', 'Religion', 'ECA'].map(function (m) { return { nom: m, type: 'dossier', e: m === 'Sciences' ? ['Chimie', 'Biologie', 'Physique'].map(function (s) { return { nom: s, type: 'dossier', e: [] }; }) : [] }; }) });
-    else od.e.push({ nom: 'Documents', type: 'dossier', e: [] }, { nom: 'Images', type: 'dossier', e: [{ nom: 'photo_volcan.jpg', type: 'fichier' }] });
-    return [od, { nom: 'Téléchargements', type: 'dossier', icone: 'telech', e: telech || [] }, { nom: 'Bureau', type: 'dossier', icone: 'bureau', e: [] }];
+    else od.e.push({ nom: 'Images', type: 'dossier', e: [{ nom: 'photo_volcan.jpg', type: 'fichier' }] }, { nom: 'Travaux', type: 'dossier', e: [] });
+    return [od, { nom: 'Bureau', type: 'dossier', icone: 'bureau', e: [] }, { nom: 'Téléchargements', type: 'dossier', icone: 'telech', e: telech || [] }, { nom: 'Documents', type: 'dossier', icone: 'docs', e: [] }];
   }
   function Taches(ul, liste) { this.ul = ul; this.liste = liste; this.ok = liste.map(function () { return false; }); this.rendre(); }
   Taches.prototype.rendre = function () { var s = this; this.ul.innerHTML = ''; this.liste.forEach(function (t, i) { s.ul.appendChild(el('li', { class: s.ok[i] ? 'fait' : '' }, '<span>' + t + '</span>' + (s.ok[i] ? '<span class="etat-t">fait</span>' : ''))); }); };
@@ -491,13 +498,13 @@
     qcm(box, { q: 'Français et Sciences sont…', c: [['Français est le parent de Sciences', 0, 'Pour être parent, Français devrait contenir Sciences. Est-ce le cas ?'], ['au même niveau : ils ont le même parent', 1, 'Tous les deux sont directement dans COURS S1.'], ['Sciences est rangé dans Français', 0, 'Ouvre Français dans ta tête : que contient-il ?']] }, api);
   } });
   // Niveau 4
-  EXOS.push({ id: 'n4-dernier', niv: 4, r: 'chemin', titre: 'Lire un chemin', consigne: 'La barre d’adresse montre :<br><code>OneDrive - Mon école › COURS S1 › Math</code>', rendre: function (box, api) {
-    qcm(box, { q: 'Dans quel dossier es-tu ?', c: [['OneDrive - Mon école', 0, 'C’est le début du chemin. Où le chemin s’arrête-t-il ?'], ['COURS S1', 0, 'Tu es passé par là. Où le chemin s’arrête-t-il ?'], ['Math', 1, 'Le dernier nom du chemin est le dossier ouvert.']] }, api);
+  EXOS.push({ id: 'n4-dernier', niv: 4, r: 'chemin', titre: 'Lire un chemin', consigne: 'La barre d’adresse montre :<br><code>Prénom - Mon école › COURS S1 › Math</code>', rendre: function (box, api) {
+    qcm(box, { q: 'Dans quel dossier es-tu ?', c: [['Prénom - Mon école', 0, 'C’est le début du chemin. Où le chemin s’arrête-t-il ?'], ['COURS S1', 0, 'Tu es passé par là. Où le chemin s’arrête-t-il ?'], ['Math', 1, 'Le dernier nom du chemin est le dossier ouvert.']] }, api);
   } });
   EXOS.push({ id: 'n4-ecrire', niv: 4, r: 'chemin', titre: 'Écris un chemin', consigne: '<code>Conjugaison.pdf</code> est rangée dans le dossier Français de COURS S1. Reconstruis son chemin.', rendre: function (box, api) {
     cheminJeu(box, { bon: [ECOLE, 'COURS S1', 'Français', 'Conjugaison.pdf'], choix: ['Sciences', 'Conjugaison.pdf', ECOLE, 'Français', 'Téléchargements', 'COURS S1', 'Physique'], ok: 'Trois dossiers traversés, puis le fichier à l’arrivée.' }, api);
   } });
-  EXOS.push({ id: 'n4-suivre', niv: 4, r: 'chemin', titre: 'Suis le chemin', consigne: 'Ouvre ce fichier dans l’explorateur simulé :<br><code>OneDrive - Mon école › COURS S1 › Math › Les_fractions.pdf</code>', rendre: function (box, api) {
+  EXOS.push({ id: 'n4-suivre', niv: 4, r: 'chemin', titre: 'Suis le chemin', consigne: 'Ouvre ce fichier dans l’explorateur simulé :<br><code>Prénom - Mon école › COURS S1 › Math › Les_fractions.pdf</code>', rendre: function (box, api) {
     var d = el('div'); box.appendChild(d); var fini = false;
     new O.MiniExplo(d, { depart: ['Téléchargements'], recherche: false, surEvenement: function (ev) {
       if (ev.type !== 'ouvrir-fichier' || fini) return;
@@ -507,7 +514,7 @@
   } });
   // Niveau 5
   EXOS.push({ id: 'n5-sim', niv: 5, r: 'explorateur', titre: 'Crée, ouvre, remonte', consigne: 'Clic droit dans une zone vide → <b>Nouveau</b> → <b>Dossier</b>, tape le nom, puis <kbd>Entrée</kbd>.', rendre: function (box, api) {
-    box.innerHTML = '<ul class="taches"></ul><div class="sim-h"></div><details class="aide" style="margin-top:.6rem"><summary>Au clavier et raccourcis <span class="etat"></span></summary><div class="dedans"><p>Clique dans la zone blanche, puis <kbd>Maj</kbd> + <kbd>F10</kbd> ouvre le menu. <kbd>Ctrl</kbd> + <kbd>Maj</kbd> + <kbd>N</kbd> crée un dossier. <kbd>F2</kbd> renomme.</p></div></details>';
+    box.innerHTML = '<ul class="taches"></ul><div class="sim-h"></div><details class="aide" style="margin-top:.6rem"><summary>Au clavier et raccourcis <span class="etat"></span></summary><div class="dedans"><p>Clique dans la zone blanche, puis <kbd>Maj</kbd> + <kbd>F10</kbd> ouvre le menu. <kbd>Ctrl</kbd> + <kbd>Maj</kbd> + <kbd>N</kbd> crée un dossier. <kbd>F2</kbd> renomme. Le bouton <b>⊕ Nouveau</b> en haut marche aussi.</p></div></details>';
     var t = new Taches(box.querySelector('.taches'), ['Crée un dossier <code>Essai</code> ici.', 'Ouvre <code>Essai</code> (double-clic).', 'Remonte au dossier parent avec <kbd>↑</kbd>.']);
     new Sim(box.querySelector('.sim-h'), { fs: fsSim(false), depart: [ECOLE], surEvenement: function (ev) {
       if (ev.type === 'reset') { t.raz(); api.efface(); return; }
@@ -534,7 +541,7 @@
   // Niveau 6
   EXOS.push({ id: 'n6-sim', niv: 6, r: 'copier', titre: 'Range la fiche', consigne: 'Déplace la fiche de Téléchargements vers <b>Physique</b>. Clic droit → <b>Couper</b>, puis clic droit dans le bon dossier → <b>Coller</b>.', rendre: function (box, api) {
     var FICHE = 'Les_etats_de_la_matiere.pdf', PHY = [ECOLE, 'COURS S1', 'Sciences', 'Physique'];
-    box.innerHTML = '<div class="sim-h"></div><details class="aide" style="margin-top:.6rem"><summary>Je ne vois pas « Couper » dans Windows 11 <span class="etat"></span></summary><div class="dedans"><p>Tout en haut du menu : <b>Couper</b> = les ciseaux ✂, <b>Coller</b> = le presse-papiers 📋. Au clavier : <kbd>Ctrl</kbd> + <kbd>X</kbd>, puis <kbd>Ctrl</kbd> + <kbd>V</kbd>.</p></div></details>';
+    box.innerHTML = '<div class="sim-h"></div><details class="aide" style="margin-top:.6rem"><summary>Où sont Couper et Coller dans Windows 11 ? <span class="etat"></span></summary><div class="dedans"><p>Ce sont des <b>icônes</b> : en haut du menu du clic droit, et dans la barre sous le chemin. <b>Couper</b> = les ciseaux, <b>Coller</b> = le presse-papiers. Au clavier : <kbd>Ctrl</kbd> + <kbd>X</kbd>, puis <kbd>Ctrl</kbd> + <kbd>V</kbd>.</p></div></details>';
     new Sim(box.querySelector('.sim-h'), { fs: fsSim(true, [{ nom: FICHE, type: 'fichier' }, { nom: 'photo_vacances.jpg', type: 'fichier' }]), depart: ['Téléchargements'], surEvenement: function (ev) {
       if (ev.type === 'reset') { api.efface(); return; }
       if (ev.type === 'couper' && ev.nom === FICHE) api.info('Coupée ! Va maintenant dans le bon dossier.');
@@ -604,22 +611,22 @@
   /* ================= Mission finale (dans le vrai explorateur) ================= */
   var MATIERES = ['Sciences', 'Français', 'Math', 'FHGES', 'Langues', 'FMTT', 'Numérique', 'Religion', 'ECA'];
   var INDICES = [
-    'Ouvre l’explorateur (le dossier jaune en bas de l’écran), puis clique sur <b>OneDrive - Mon école</b> à gauche.',
+    'Ouvre l’explorateur (le dossier jaune en bas de l’écran), puis clique à gauche sur ton OneDrive : le nuage bleu avec <b>ton prénom - Mon école</b>.',
     'Pour créer un dossier : clic droit dans une zone vide → <b>Nouveau</b> → <b>Dossier</b>. Tape le nom, puis <kbd>Entrée</kbd>.',
     'Crée d’abord <code>COURS S1</code>. <b>Double-clique</b> dessus pour entrer dedans <b>avant</b> de créer les matières.',
     'Avant chaque création, regarde la <b>barre d’adresse</b> : dans quel dossier es-tu ?',
     'Pour remonter d’un niveau sans fermer la fenêtre : la flèche <kbd>↑</kbd>. Clavier belge : <kbd>é</kbd> sur la touche 2, <kbd>ç</kbd> sur la touche 9.'
   ];
-  var CONTROLE = ['COURS S1 est dans <b>OneDrive - Mon école</b> (pas sur le Bureau, ni dans Téléchargements).', 'Les <b>9 matières</b> sont directement dans COURS S1.', '<b>Chimie, Biologie, Physique</b> sont dans Sciences.', 'Les noms sont <b>exactement</b> ceux de la solution, accents compris.', 'Aucun « Nouveau dossier » ni doublon comme « Math (2) ».'];
+  var CONTROLE = ['COURS S1 est dans ton OneDrive <b>Prénom - Mon école</b> (pas sur le Bureau, ni dans Téléchargements).', 'Les <b>9 matières</b> sont directement dans COURS S1.', '<b>Chimie, Biologie, Physique</b> sont dans Sciences.', 'Les noms sont <b>exactement</b> ceux de la solution, accents compris.', 'Aucun « Nouveau dossier » ni doublon comme « Math (2) ».'];
   function rendreFinale(sec) {
     var F = etat.finale;
     sec.innerHTML = '<span class="lieu reel">' + '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>Sur ton ordinateur : à toi de jouer</span>' +
       '<h2>Mission finale : crée tes dossiers de cours</h2>' +
-      '<div class="consigne-finale"><p>Dans <b>OneDrive - Mon école</b>, crée un dossier <code>COURS S1</code>.</p><p>Dedans, un dossier par matière : <span class="matieres-txt">' + MATIERES.join(', ') + '</span>.</p><p style="margin:0">Dans Sciences : <span class="matieres-txt">Chimie, Biologie, Physique</span>.</p></div>' +
+      '<div class="consigne-finale"><p>Dans ton OneDrive <b>Prénom - Mon école</b> (avec ton prénom), crée un dossier <code>COURS S1</code>.</p><p>Dedans, un dossier par matière : <span class="matieres-txt">' + MATIERES.join(', ') + '</span>.</p><p style="margin:0">Dans Sciences : <span class="matieres-txt">Chimie, Biologie, Physique</span>.</p></div>' +
       '<p class="discret" style="margin-top:.6rem">Ce n’est plus une simulation : tu travailles dans ton vrai explorateur. L’application ne peut pas voir tes dossiers.</p>' +
       '<details class="aide"><summary>Avant de commencer <span class="etat"></span></summary><div class="dedans"><ul>' +
       '<li>Pour revenir ici : clique sur ton navigateur dans la barre des tâches. Côte à côte : <kbd>⊞ Windows</kbd> + <kbd>←</kbd>.</li>' +
-      '<li><b>Pas de OneDrive - Mon école</b>, ou un message « Se connecter » ? Appelle ton professeur. Ne crée rien ailleurs en attendant.</li>' +
+      '<li><b>Pas de dossier « ton prénom - Mon école »</b> avec un nuage bleu, ou un message « Se connecter » ? Appelle ton professeur. Ne crée rien ailleurs en attendant.</li>' +
       '<li><b>Des dossiers existent déjà ?</b> Réutilise-les et complète-les. Ne crée pas de doublon, ne supprime rien.</li></ul></div></details>' +
       '<div class="indices-liste" aria-live="polite"></div>' +
       '<div class="rangee"><button type="button" class="bouton second" id="btn-indice">💡 J’ai besoin d’un indice</button><button type="button" class="bouton neon" id="btn-comparer">J’ai terminé : comparer avec la solution</button></div>' +
@@ -682,7 +689,7 @@
     h += '<li>' + (etat.finale.fait ? '<span class="pastille-etat declare">Déclaré par toi</span>' : '<span class="pastille-etat afaire">À faire</span>') + '<span class="txt">Mission finale : mes vrais dossiers de cours</span></li>';
     h += '<li>' + (etat.bonus.fait ? '<span class="pastille-etat verifie">Vérifié</span>' : '<span class="pastille-etat afaire">Facultatif</span>') + '<span class="txt">Bonus : deux vraies fiches rangées</span></li></ul>';
     h += '<p class="discret"><b>Vérifié</b> = l’application a contrôlé tes réponses. <b>Déclaré par toi</b> = fait sur ton ordinateur : ton professeur vérifie.</p>';
-    h += '<div class="verif" style="border-color:var(--violet-texte)"><h3>Montre ton OneDrive à ton professeur</h3><ul class="plan-mini"><li><i>1</i>COURS S1 est dans OneDrive - Mon école.</li><li><i>2</i>Les 9 matières sont dedans, au même niveau.</li><li><i>3</i>Chimie, Biologie, Physique sont dans Sciences.</li><li><i>4</i>Je sais expliquer le chemin d’un fichier.</li></ul></div>';
+    h += '<div class="verif" style="border-color:var(--violet-texte)"><h3>Montre ton OneDrive à ton professeur</h3><ul class="plan-mini"><li><i>1</i>COURS S1 est dans mon OneDrive (Prénom - Mon école).</li><li><i>2</i>Les 9 matières sont dedans, au même niveau.</li><li><i>3</i>Chimie, Biologie, Physique sont dans Sciences.</li><li><i>4</i>Je sais expliquer le chemin d’un fichier.</li></ul></div>';
     h += '<div class="rangee" style="margin-top:1rem"><a class="bouton second" href="comprendre.html?depuis=exercices">📘 Revoir les notions</a><a class="bouton second" href="../index.html#informations-donnees">Retour aux ressources OCTET</a></div>';
     sec.innerHTML = h;
   }

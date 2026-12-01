@@ -41,7 +41,7 @@
     if (!suiv.hidden) { var nx = ecran(IDS[i + 1]); suiv.textContent = id === 'accueil' ? 'Commencer →' : (nx.dataset.lettre ? 'Notion ' + nx.dataset.lettre + ' →' : 'Terminer →'); }
     $('#num').innerHTML = s.dataset.lettre ? '<b>Notion ' + s.dataset.lettre + '</b> · ' + esc(s.dataset.titre) : esc(s.dataset.titre);
     if (id === 'accueil') rendreListe($('#liste-modules'));
-    if (id === 'fin') rendreListe($('#fin-modules'));
+    if (id === 'fin') { rendreListe($('#fin-modules')); rendreMot(); }
     majProgression();
     window.scrollTo(0, 0);
     if (focus !== false) { var h = s.querySelector('h1, h2'); if (h) h.focus({ preventScroll: true }); }
@@ -64,6 +64,18 @@
     });
     var f = el('button', { type: 'button', class: 'finale' + (etat.pos === 'fin' ? ' ici' : ''), title: 'Fin : passer aux exercices', 'aria-label': 'Fin de la découverte' }, '🏁');
     f.addEventListener('click', function () { aller('fin'); }); nav.appendChild(f);
+  }
+  /* Mot de passe de « Je m’entraîne » : il n’apparaît que si les 8 notions ont été vues. */
+  function rendreMot() {
+    var manque = MODULES.filter(function (m) { return !moduleFait(m.dataset.id); }), z = $('#fin-mot');
+    if (!manque.length) {
+      var mot = String.fromCharCode.apply(null, [65, 82, 66, 79, 82, 69, 83, 67, 69, 78, 67, 69]);
+      z.innerHTML = '<div class="mot-passe"><span class="mot-lbl">Ton mot de passe pour « Je m’entraîne »</span><span class="mot">' + mot + '</span><span class="discret">Note-le : tu devras l’écrire pour lancer les exercices.</span></div>';
+    } else {
+      z.innerHTML = '<div class="mot-passe verrouille"><span class="mot-lbl">🔒 Mot de passe pour « Je m’entraîne »</span><p style="margin:.3rem 0">Il apparaîtra quand tu auras vu <b>les 8 notions</b>. Il te manque :</p><div class="rangee" style="justify-content:center"></div></div>';
+      var r = z.querySelector('.rangee');
+      manque.forEach(function (m) { var b = el('button', { type: 'button', class: 'revoir' }, esc(m.dataset.lettre) + ' · ' + esc(m.dataset.titre)); b.addEventListener('click', function () { aller(m.dataset.id); }); r.appendChild(b); });
+    }
   }
   function rendreListe(ul) {
     ul.innerHTML = '';
@@ -253,10 +265,10 @@
     var T = etat.d.e || (etat.d.e = {}), ret = $('#e-retour');
     var TACHES = [
       ['volet', 'Clique sur <b>Téléchargements</b> dans les emplacements, à gauche.', 'Les emplacements mènent aux grands endroits de l’ordinateur.'],
-      ['ouvrir', 'Retourne dans <b>OneDrive</b> et ouvre <b>COURS S1</b> (double-clic ou Entrée).', 'Le chemin s’allonge : tu es entré dans un dossier.'],
+      ['ouvrir', 'Retourne dans ton OneDrive, <b>Prénom - Mon école</b> (le nuage bleu), et ouvre <b>COURS S1</b> (double-clic ou Entrée).', 'Le chemin s’allonge : tu es entré dans un dossier.'],
       ['parent', 'Ouvre <b>Sciences</b>, puis remonte avec <b>↑</b>.', '↑ remonte d’un seul niveau : vers le dossier parent.'],
       ['adresse', 'Va dans <b>Physique</b>, puis clique sur <b>COURS S1</b> dans le chemin.', 'Un clic dans le chemin remonte de plusieurs niveaux d’un coup.'],
-      ['recherche', 'Depuis OneDrive, tape <b>fractions</b> dans la recherche et ouvre le résultat.', 'La recherche fouille le dossier ouvert et ses sous-dossiers.']
+      ['recherche', 'Depuis ton OneDrive (<b>Prénom - Mon école</b>), tape <b>fractions</b> dans la recherche et ouvre le résultat.', 'La recherche fouille le dossier ouvert et ses sous-dossiers.']
     ];
     function maj() {
       var n = TACHES.filter(function (t) { return T[t[0]]; }).length, t = TACHES.filter(function (x) { return !T[x[0]]; })[0];
@@ -273,7 +285,7 @@
         if (ev.comment === 'adresse' && ev.vers[ev.vers.length - 1] === 'COURS S1' && ev.de.indexOf('Physique') >= 0) ok('adresse');
       }
       if (ev.type === 'resultat' && /fractions/i.test(ev.nom)) ok('recherche');
-      if (ev.type === 'recherche' && ev.n === 0 && /fraction/.test(ev.q)) { ret.className = 'retour info'; ret.textContent = 'Aucun résultat ? La recherche ne regarde que le dossier ouvert et ses sous-dossiers. Va d’abord dans OneDrive.'; }
+      if (ev.type === 'recherche' && ev.n === 0 && /fraction/.test(ev.q)) { ret.className = 'retour info'; ret.textContent = 'Aucun résultat ? La recherche ne regarde que le dossier ouvert et ses sous-dossiers. Va d’abord dans ton OneDrive (Prénom - Mon école).'; }
     } });
     maj();
   })();

@@ -14,6 +14,7 @@ Séquence S1 (formation numérique, champ « Informations et données ») en deu
 
 - Aucune dépendance, aucun envoi de données. Progression dans `localStorage` : `octet-comprendre-v1` (J'apprends) et `octet-entrainement-v2` (Je m'entraîne). L'ancienne progression `octet-cours-ranges-v1` est reprise automatiquement.
 - Chaque notion s'ouvre directement : `comprendre.html#fichier`, `#sous-dossier`, `#arborescence`, `#chemin`, `#explorateur`, `#local`, `#synchro`, `#copier`, `#fin`. Depuis les exercices, les liens ajoutent `?depuis=exercices` (bandeau « Retour aux exercices »).
+- « Je m'entraîne » s'ouvre avec un mot de passe affiché à la fin de « J'apprends », seulement quand les 8 notions ont été vues (il n'est pas écrit en clair dans le code).
 - Exercices : chaque exercice réussi débloque le suivant (Suivant, cartes, barre de niveaux et liens directs). Mode prof : 5 clics sur « π » en bas de page, code `PROF255`.
 - Les polices viennent de Google Fonts, comme les autres ressources du dépôt (avec repli local).
 

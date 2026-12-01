@@ -265,3 +265,9 @@ a.btn-outil { text-decoration: none; }
 .fin-carte .bouton { font-size: 1.15rem; padding: .9rem 1.6rem; }
 .ligne-f .n, .contenu-f, .fcd span, .element span, .it { min-width: 0; }
 .element { overflow-wrap: anywhere; }
+/* Mot de passe de fin de J'apprends */
+.mot-passe { display: flex; flex-direction: column; align-items: center; gap: .35rem; margin: 1.2rem auto .4rem; padding: 1rem 1.2rem; max-width: 34rem; border: 3px solid #1B1030; border-radius: var(--r); background: var(--neon); color: var(--sur-neon); }
+.mot-passe .mot-lbl { font: 700 .82rem var(--f-titre); text-transform: uppercase; letter-spacing: .06em; }
+.mot-passe .mot { font: 800 clamp(1.6rem, 6vw, 2.4rem) var(--f-code); letter-spacing: .12em; overflow-wrap: anywhere; }
+.mot-passe .discret { color: var(--sur-neon); opacity: .8; }
+.mot-passe.verrouille { background: var(--surface); color: var(--encre); border-style: dashed; border-color: var(--violet-texte); }

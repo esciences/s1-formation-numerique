@@ -65,7 +65,7 @@ footer { margin-top: 30px; padding-top: 12px; border-top: 1.5px solid var(--file
   <h2>Prérequis à vérifier avant la séance</h2>
   <ul>
     <li>Chaque élève ouvre une session Windows avec <b>son</b> compte scolaire.</li>
-    <li>Le client OneDrive est connecté : un nuage bleu « OneDrive - [nom de l’école] » apparaît dans le volet de gauche de l’explorateur. Les applications l’appellent « OneDrive - Mon école ».</li>
+    <li>Le client OneDrive est connecté : dans le volet de gauche de l’explorateur, un nuage bleu porte le nom <b>« Prénom - Mon école »</b> (le prénom de l’élève). Les applications utilisent ce nom.</li>
     <li>Le site <code>esciences.github.io</code> est accessible ; le téléchargement de PDF est autorisé (bonus).</li>
   </ul>
 
@@ -103,13 +103,14 @@ footer { margin-top: 30px; padding-top: 12px; border-top: 1.5px solid var(--file
       <tr><td>5 · L’explorateur</td><td>Appli</td><td>Créer / ouvrir / remonter dans un explorateur simulé (clic droit) ; ↑ ou ✕ ; le mot « drive ».</td></tr>
       <tr><td>6 · Copier ou déplacer</td><td>Appli</td><td>Couper / Coller simulé ; deux situations ; télécharger n’est pas ranger.</td></tr>
       <tr><td>7 · Local, en ligne, synchro</td><td>Appli</td><td>Le nuage ; qu’est-ce qui s’ouvre sans Internet ; modification hors ligne ; suppression synchronisée ; Téléchargements est local.</td></tr>
-      <tr><td>🏁 Mission finale</td><td>Ordinateur</td><td>Créer COURS S1, les 9 matières et les 3 sous-dossiers de Sciences dans OneDrive - [école]. Consigne courte, 5 indices progressifs, solution révélée sur demande, liste de comparaison, puis présentation au professeur.</td></tr>
+      <tr><td>🏁 Mission finale</td><td>Ordinateur</td><td>Créer COURS S1, les 9 matières et les 3 sous-dossiers de Sciences dans le OneDrive « Prénom - Mon école ». Consigne courte, 5 indices progressifs, solution révélée sur demande, liste de comparaison, puis présentation au professeur.</td></tr>
       <tr><td>★ Bonus</td><td>Ordinateur</td><td>Télécharger deux fiches, décider seul de leur dossier (Physique, Math), les ranger ; l’appli vérifie les réponses et le mot « fusion » lu dans la fiche.</td></tr>
     </tbody>
   </table>
 
   <h2>Règles de progression</h2>
   <ul>
+    <li><b>Mot de passe d’entrée</b> : pour lancer « Je m’entraîne », l’élève écrit le mot affiché à la fin de « J’apprends ». Ce mot n’apparaît que lorsque les 8 notions ont été vues (même si l’élève saute directement à la fin). Il est retenu ensuite sur l’ordinateur. Le mode prof permet aussi d’entrer.</li>
     <li>Chaque exercice doit être réussi pour passer au suivant ; chaque niveau débloque le suivant. Le verrou s’applique partout : bouton Suivant, cartes de niveaux, barre de progression, liens directs.</li>
     <li>Après une erreur : une aide ciblée qui ne donne pas la réponse, et un lien « Revoir la notion » vers J’apprends. Pas de chrono, pas de pénalité.</li>
     <li>Les niveaux réussis restent débloqués après rechargement et peuvent être rejoués.</li>
@@ -117,7 +118,7 @@ footer { margin-top: 30px; padding-top: 12px; border-top: 1.5px solid var(--file
   </ul>
 
   <h2>Arborescence attendue (mission finale)</h2>
-<pre style="font:14px/1.6 var(--f-code);background:var(--surface);border:1.5px solid var(--filet);border-radius:10px;padding:12px 16px;margin:0">OneDrive - [nom de l’école]
+<pre style="font:14px/1.6 var(--f-code);background:var(--surface);border:1.5px solid var(--filet);border-radius:10px;padding:12px 16px;margin:0">Prénom - Mon école   (le OneDrive de l’élève)
 └── COURS S1
     ├── Sciences
     │   ├── Chimie
@@ -134,7 +135,7 @@ footer { margin-top: 30px; padding-top: 12px; border-top: 1.5px solid var(--file
 
   <h2>Critères de réussite (vérification en 30 secondes)</h2>
   <ul class="coche">
-    <li>COURS S1 est dans le OneDrive <b>scolaire</b> (pas Bureau, Téléchargements ni « OneDrive - Personnel »).</li>
+    <li>COURS S1 est dans le OneDrive scolaire <b>« Prénom - Mon école »</b> (pas Bureau, Téléchargements ni un autre OneDrive).</li>
     <li>Les 9 dossiers de matières sont directement dans COURS S1, noms exacts (accents, majuscules).</li>
     <li>Chimie, Biologie, Physique sont dans Sciences ; aucun « Nouveau dossier » ni doublon « (2) ».</li>
     <li>L’élève explique oralement le chemin d’un fichier, par exemple OneDrive › COURS S1 › Sciences › Physique.</li>
@@ -157,6 +158,7 @@ footer { margin-top: 30px; padding-top: 12px; border-top: 1.5px solid var(--file
   <h2>Points techniques</h2>
   <ul>
     <li>Progression en <code>localStorage</code> : clés <code>octet-comprendre-v1</code> (J’apprends) et <code>octet-entrainement-v2</code> (Je m’entraîne), sur cet ordinateur et ce navigateur uniquement. La progression de l’ancienne version (<code>octet-cours-ranges-v1</code>) est reprise automatiquement.</li>
+    <li>Les explorateurs simulés reprennent la disposition de l’explorateur Windows 11 des élèves : onglet, boutons ← → ↑ ⟳, chemin, recherche, barre « Nouveau / Couper / Copier / Coller / Renommer », volet de navigation (OneDrive « Prénom - Mon école », Bureau, Téléchargements, Documents), liste Nom / Type. Les éléments inutiles ici (Galerie, Accès rapide, Trier, Afficher, Filtrer…) sont volontairement omis.</li>
     <li>Réglages : taille du texte, thème clair/sombre, animations, remise à zéro avec confirmation (n’efface rien sur l’ordinateur).</li>
     <li>Navigation au clavier, focus visible, alternative au glisser-déposer, préférence « réduire les animations » respectée, pas de son ni de chronomètre.</li>
   </ul>
