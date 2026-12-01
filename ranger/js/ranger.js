@@ -513,19 +513,19 @@
     } });
   } });
   // Niveau 5
-  EXOS.push({ id: 'n5-sim', niv: 5, r: 'explorateur', titre: 'Crée, ouvre, remonte', consigne: 'Clic droit dans une zone vide → <b>Nouveau</b> → <b>Dossier</b>, tape le nom, puis <kbd>Entrée</kbd>.', rendre: function (box, api) {
+  EXOS.push({ id: 'n5-sim', niv: 5, r: 'explorateur', titre: 'Crée, ouvre, remonte', consigne: 'Pour créer un dossier : clic droit dans une zone vide → <b>Nouveau</b> → <b>Dossier</b>, tape le nom, puis <kbd>Entrée</kbd>.', rendre: function (box, api) {
     box.innerHTML = '<ul class="taches"></ul><div class="sim-h"></div><details class="aide" style="margin-top:.6rem"><summary>Au clavier et raccourcis <span class="etat"></span></summary><div class="dedans"><p>Clique dans la zone blanche, puis <kbd>Maj</kbd> + <kbd>F10</kbd> ouvre le menu. <kbd>Ctrl</kbd> + <kbd>Maj</kbd> + <kbd>N</kbd> crée un dossier. <kbd>F2</kbd> renomme. Le bouton <b>⊕ Nouveau</b> en haut marche aussi.</p></div></details>';
-    var t = new Taches(box.querySelector('.taches'), ['Crée un dossier <code>Essai</code> ici.', 'Ouvre <code>Essai</code> (double-clic).', 'Remonte au dossier parent avec <kbd>↑</kbd>.']);
-    new Sim(box.querySelector('.sim-h'), { fs: fsSim(false), depart: [ECOLE], surEvenement: function (ev) {
+    var t = new Taches(box.querySelector('.taches'), ['Dans ton OneDrive <b>Prénom - Mon école</b> (à gauche), crée un nouveau dossier et nomme-le <span class="neon">Essai</span>.', 'Ouvre le dossier <span class="neon">Essai</span> (double-clic).', 'Remonte au dossier parent avec <kbd>↑</kbd>.']);
+    var estEssai = function (n) { return String(n).trim().toLowerCase() === 'essai'; };
+    new Sim(box.querySelector('.sim-h'), { fs: fsSim(false), depart: ['Bureau'], surEvenement: function (ev) {
       if (ev.type === 'reset') { t.raz(); api.efface(); return; }
       if (ev.type === 'renommer') {
-        if (ev.nom === 'Essai') { if (ev.chemin.join('/') === ECOLE) { t.valider(0); api.info('Dossier créé ! Ouvre-le maintenant.'); } else api.erreur('Il est dans ' + esc(ev.chemin[ev.chemin.length - 1]) + '. Où devait-il être créé ?'); }
-        else if (ev.nom.toLowerCase() === 'essai') api.erreur('Presque ! Regarde la première lettre du nom demandé.');
+        if (estEssai(ev.nom)) { if (ev.chemin.join('/') === ECOLE) { t.valider(0); api.info('Dossier créé au bon endroit ! Ouvre-le maintenant.'); } else api.erreur('Ton dossier est dans « ' + esc(ev.chemin[ev.chemin.length - 1]) + ' ». Il doit être <b>directement dans ton OneDrive</b> : clique d’abord sur <b>Prénom - Mon école</b>, à gauche, puis crée-le là.'); }
         else api.erreur('Ton dossier s’appelle « ' + esc(ev.nom) + ' ». Comment changer le nom d’un dossier ? (clic droit…)');
       }
       if (ev.type === 'naviguer') {
-        if (t.ok[0] && ev.vers[ev.vers.length - 1] === 'Essai') { t.valider(1); api.info('Tu es dans Essai : regarde la barre d’adresse. Remonte maintenant.'); }
-        else if (t.ok[1] && ev.de[ev.de.length - 1] === 'Essai' && ev.vers.join('/') === ECOLE) {
+        if (t.ok[0] && estEssai(ev.vers[ev.vers.length - 1]) && ev.vers.join('/').toLowerCase() === (ECOLE + '/essai').toLowerCase()) { t.valider(1); api.info('Tu es dans Essai : regarde la barre d’adresse. Remonte maintenant.'); }
+        else if (t.ok[1] && estEssai(ev.de[ev.de.length - 1]) && ev.vers.join('/') === ECOLE) {
           if (ev.comment === 'parent') { if (t.valider(2)) api.reussi('Tu sais créer un dossier, l’ouvrir et remonter au dossier parent.'); }
           else api.info('Ça marche aussi ! Mais essaie avec la flèche ↑ : retourne dans Essai, puis ↑.');
         }
