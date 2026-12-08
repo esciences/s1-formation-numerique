@@ -1,0 +1,1177 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Découvre la carte micro:bit</title>
+<link rel="icon" href="/s1-formation-numerique/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/s1-formation-numerique/favicon.ico" sizes="48x48">
+<link rel="icon" href="/s1-formation-numerique/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/s1-formation-numerique/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Poppins:wght@600;700;800&family=Fira+Code:wght@400;500;700&display=swap">
+<style>
+/* Charte OCTET : fond lilas, encre, violet d'identité, surligneur néon.
+   Les blocs gardent les couleurs des menus de MakeCode pour faire le lien avec l'éditeur. */
+:root{
+  color-scheme:light;
+  --paper:#F8F6FC; --ink:#1B1030; --muted:#5E5670; --line:#1B1030; --card:#FFFFFF;
+  --filet:#DCD4EA; --violet:#6C2BD9; --violet-clair:#EAE1FA; --neon:#D4FF3D;
+  --magenta:#E0299B; --ambre:#F5A623; --menthe:#22C55E;
+  --ok:#15803D; --ok-soft:#E0F7E8; --ko:#B3261E; --ko-soft:#FCE4E2;
+  --f-display:"Poppins","Arial",sans-serif; --f-body:"Atkinson Hyperlegible","Verdana",sans-serif; --f-code:"Fira Code","Consolas",monospace;
+  /* menus MakeCode */
+  --m-base:#1E90FF; --m-in:#D400D4; --m-mus:#E63022; --m-led:#5C2D91; --m-radio:#E3008C;
+  --m-loop:#00AA00; --m-logic:#00A4A6; --m-var:#DC143C; --m-math:#9400D3;
+  /* carte */
+  --pcb:#23262D; --gold:#D9A93B; --led-off:#4A4E58; --led-on:#FF3B30;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--paper);color:var(--ink);font-family:var(--f-body);display:flex;flex-direction:column;overflow:hidden;
+  padding:12px max(16px,env(safe-area-inset-right,0px)) 12px max(16px,env(safe-area-inset-left,0px))}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--violet);outline-offset:3px}
+p{margin:0}
+h1,h2,h3{font-family:var(--f-display);margin:0;text-wrap:balance}
+
+#viewport{flex:1;position:relative;min-height:0}
+#stage{position:absolute;top:0;left:0;width:1280px;height:720px;transform-origin:0 0;background:#fff;border:1.5px solid var(--filet);border-radius:14px;overflow:hidden}
+.slide{position:absolute;inset:0;padding:40px 60px 36px;display:flex;flex-direction:column;gap:20px}
+[hidden]{display:none!important}
+.slide.enter{animation:enter .4s cubic-bezier(.2,.8,.2,1)}
+@keyframes enter{from{opacity:0;transform:translateX(26px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* barre du bas */
+#bar{display:flex;align-items:center;gap:12px;padding-top:10px;flex-wrap:wrap}
+#bar button{background:#fff;border:2px solid var(--violet);color:var(--violet);border-radius:8px;padding:8px 14px;font-family:var(--f-display);font-weight:600}
+#bar button:hover{background:var(--violet-clair)}
+#bar #next{background:var(--violet);color:#fff}
+#count{font-family:var(--f-code);font-size:14px;color:var(--muted);min-width:64px;text-align:center}
+.bits-prog{flex:1;min-width:80px;display:flex;gap:5px;flex-wrap:wrap;align-items:center}
+#bar .bits-prog button{width:16px;height:16px;padding:0;border-radius:3px;border:2px solid var(--violet);background:transparent}
+#bar .bits-prog button.on{background:var(--violet)}
+#bar .bits-prog button.ici{background:var(--neon);border-color:var(--ink)}
+#bar .hint{font-size:13px;color:var(--muted)}
+@media (max-width:700px){#bar .hint{display:none}}
+
+/* typo et encadrés */
+.head{display:flex;align-items:center;gap:16px}
+.tag{font-family:var(--f-display);font-weight:600;font-size:17px;letter-spacing:.08em;text-transform:uppercase;color:var(--violet)}
+.tag::before{content:"";display:inline-block;width:14px;height:14px;border-radius:3px;background:var(--violet);margin-right:10px;vertical-align:-1px}
+.tag.do::before{background:var(--neon);outline:2px solid var(--ink);outline-offset:-2px}
+.pill{margin-left:auto;font-family:var(--f-code);font-size:15px;font-weight:700;padding:5px 12px;border-radius:999px;background:var(--violet-clair);color:var(--violet)}
+h2{font-size:46px;line-height:1.08;font-weight:800}
+.neon{background:linear-gradient(transparent 58%,var(--neon) 58%,var(--neon) 92%,transparent 92%);padding:0 4px}
+.lead{font-size:25px;line-height:1.4}
+.small{font-size:19px;line-height:1.4;color:var(--muted)}
+.box{background:#fff;border:1.5px solid var(--filet);border-radius:12px;padding:20px 22px}
+.soft{background:var(--violet-clair);border:0}
+.label{font-family:var(--f-display);font-weight:600;font-size:15px;letter-spacing:.08em;text-transform:uppercase;color:var(--violet)}
+.row{display:flex;gap:24px;min-height:0}
+.col{display:flex;flex-direction:column;gap:14px;min-width:0}
+.grow{flex:1}
+.btn{border:2px solid var(--violet);color:var(--violet);background:#fff;border-radius:8px;padding:9px 18px;font-family:var(--f-display);font-weight:600;font-size:19px}
+.btn:hover{background:var(--violet-clair)}
+.btn:active{transform:translateY(1px)}
+.btn.primary{background:var(--violet);color:#fff}
+.btn.primary:hover{background:#5A20BE}
+.btn.on{background:var(--violet);color:#fff}
+.btn.good{background:var(--ok-soft);border-color:var(--ok);color:var(--ok)}
+.btn.bad{background:var(--ko-soft);border-color:var(--ko);color:var(--ko)}
+.btn[disabled]{opacity:.45;pointer-events:none}
+.feedback{font-size:21px;font-weight:700;min-height:1.45em;line-height:1.35}
+.feedback.ok{color:var(--ok)} .feedback.ko{color:var(--ko)}
+kbd,.code{font-family:var(--f-code);font-size:.9em;background:#F4F0FB;border:1.5px solid var(--filet);border-radius:6px;padding:1px 7px}
+.blk-name{font-weight:700;white-space:nowrap}
+
+/* ===== carte micro:bit miniature (simulateur) ===== */
+.mb{--w:280px;position:relative;width:var(--w);height:calc(var(--w)*.81);background:var(--pcb);border-radius:calc(var(--w)*.07);
+  box-shadow:0 6px 0 rgba(27,16,48,.18);flex:none}
+.mb .logo{position:absolute;top:6%;left:50%;width:15%;height:8%;transform:translateX(-50%);border:calc(var(--w)*.009) solid var(--gold);border-radius:999px}
+.mb .leds{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);display:grid;grid-template-columns:repeat(5,auto);column-gap:calc(var(--w)*.058);row-gap:calc(var(--w)*.035)}
+.mb .led{width:calc(var(--w)*.032);height:calc(var(--w)*.062);background:var(--led-off);border-radius:2px;transition:background .08s}
+.mb .led.on{background:var(--led-on);box-shadow:0 0 calc(var(--w)*.045) #FF5A4E}
+.mb .bt{position:absolute;top:44%;transform:translateY(-50%);width:calc(var(--w)*.12);height:calc(var(--w)*.12);background:#C9CCD3;border:0;border-radius:4px;padding:0}
+.mb .bt::after{content:"";position:absolute;inset:20%;border-radius:50%;background:#14161A;transition:transform .08s}
+.mb .bt:active::after,.mb .bt.press::after{transform:scale(.82)}
+.mb .bt b{position:absolute;left:50%;top:calc(var(--w)*-.075);transform:translateX(-50%);color:#fff;font:700 calc(var(--w)*.06) var(--f-display)}
+.mb .ba{left:7%} .mb .bb{right:7%}
+.mb button.bt{cursor:pointer;outline-offset:4px}
+.mb button.bt:hover{background:#fff}
+.mb .edge{position:absolute;left:4%;right:4%;bottom:0;height:19%;display:flex;justify-content:space-between;align-items:flex-start;padding-top:2%;
+  background:repeating-linear-gradient(90deg,var(--gold) 0 2px,transparent 2px 6px) bottom/100% 32% no-repeat}
+.mb .edge i{width:13%;height:76%;background:var(--gold);border-radius:3px 3px 0 0;position:relative;font-style:normal}
+.mb .edge i::after{content:"";position:absolute;left:50%;top:38%;width:44%;aspect-ratio:1;border-radius:50%;background:var(--pcb);transform:translate(-50%,-50%)}
+.mb.shake{animation:shake .5s}
+@keyframes shake{20%{transform:translateX(-10px) rotate(-3deg)}40%{transform:translateX(10px) rotate(3deg)}60%{transform:translateX(-7px) rotate(-2deg)}80%{transform:translateX(5px)}}
+.mb .cap{position:absolute;left:0;right:0;bottom:calc(var(--w)*-.12);text-align:center;font:700 14px var(--f-code);color:var(--muted)}
+
+/* ===== blocs façon MakeCode ===== */
+.script{--n:7px;display:inline-flex;flex-direction:column;align-items:flex-start;filter:drop-shadow(0 2px 0 rgba(27,16,48,.2))}
+.script > * + *,.inner > * + *{margin-top:calc(-1 * var(--n))}
+.script > .sbc + .sbc{margin-top:16px}
+.sb{position:relative;display:inline-flex;align-items:center;gap:8px;white-space:nowrap;min-height:calc(40px + var(--n,7px));
+  padding:6px 14px calc(6px + var(--n,7px));background:var(--b,var(--m-base));color:#fff;font:700 var(--fs,19px)/1.2 var(--f-body);border:0;text-align:left}
+.sbc{--bar:16px;display:inline-flex;flex-direction:column;align-items:stretch}
+.sbc > .mouth{display:flex;align-items:stretch;margin-top:calc(-1 * var(--n))}
+.sbc > .mouth > .bar{width:var(--bar);flex:none;background:var(--b);box-shadow:inset 1.5px 0 0 var(--bd,rgba(0,0,0,.25)),inset -1.5px 0 0 var(--bd,rgba(0,0,0,.25))}
+.sbc > .mouth > .inner{display:flex;flex-direction:column;align-items:flex-start;min-height:calc(24px + var(--n))}
+.sbc > .arm-mid,.sbc > .arm-end{margin-top:calc(-1 * var(--n))}
+.sbc > .arm-end{min-height:calc(22px + var(--n));min-width:140px;padding-block:3px calc(3px + var(--n))}
+.sbc > .arm-end.infini{min-height:22px;padding-bottom:3px}
+.sb-num,.sb-txt{background:#fff;color:#3A3550;border-radius:999px;padding:1px 12px;min-width:34px;text-align:center;font-weight:700}
+.sb-dd{background:rgba(0,0,0,.18);border-radius:6px;padding:1px 10px}
+.sb-rep{color:#fff;border:2px solid rgba(0,0,0,.15);border-radius:999px;padding:0 10px;background:var(--r,var(--m-in))}
+.sb-bool{background:var(--m-logic);color:#fff;padding:3px 20px;display:inline-flex;gap:8px;align-items:center;clip-path:polygon(12px 0,calc(100% - 12px) 0,100% 50%,calc(100% - 12px) 100%,12px 100%,0 50%)}
+.sb.ln.on{color:var(--ink)}
+.sb.ln.on .sb-num,.sb.ln.on .sb-txt{background:#fff}
+button.sb-num{border:0;cursor:pointer;font:inherit;font-weight:700}
+button.sb-num:hover{outline:3px solid var(--neon)}
+/* petite icône dans « montrer l'icône » */
+.ico{display:inline-grid;grid-template-columns:repeat(5,5px);gap:1.5px;padding:4px;border-radius:5px;background:rgba(0,0,0,.25);vertical-align:middle}
+.ico i{width:5px;height:5px;border-radius:1px;background:rgba(255,255,255,.22)}
+.ico i.on{background:#fff}
+/* grille de « montrer LEDs » */
+.ledgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;padding:8px;background:rgba(0,0,0,.18);border-radius:8px}
+.ledgrid button{width:46px;height:46px;border:0;border-radius:5px;background:rgba(0,0,0,.32);padding:0}
+.ledgrid button.on{background:#fff}
+.ledgrid button:hover{outline:3px solid var(--neon)}
+
+/* ------- titre ------- */
+#s-title{justify-content:center;padding:60px 80px}
+#s-title .logo-es{position:absolute;top:40px;left:60px;height:52px}
+#s-title .meta{position:absolute;top:50px;right:60px;font-family:var(--f-code);font-size:16px;font-weight:700;padding:6px 14px;border-radius:999px;background:var(--violet-clair);color:var(--violet)}
+.title-wrap{display:grid;grid-template-columns:1.15fr 1fr;gap:40px;align-items:center}
+.kicker{font-family:var(--f-display);font-weight:600;color:var(--violet);letter-spacing:.06em;text-transform:uppercase;font-size:18px;margin-bottom:14px}
+.big{font-size:92px;line-height:.98;font-weight:800}
+.big .hl{display:inline-block;background:var(--violet);color:#fff;padding:2px 18px 8px;border-radius:14px;transform:rotate(-2deg);margin-top:12px;box-shadow:0 6px 0 rgba(27,16,48,.22)}
+.subtitle{font-size:28px;line-height:1.35;margin-top:28px;max-width:19em}
+.title-foot{position:absolute;bottom:40px;left:80px;right:60px;display:flex;justify-content:space-between;align-items:center;font-size:18px;color:var(--muted)}
+.cc{font-family:var(--f-code);font-weight:700;font-size:15px;border-radius:999px;padding:4px 12px;color:var(--violet);background:var(--violet-clair);white-space:nowrap}
+.title-board{display:flex;justify-content:center}
+
+/* ------- mission ------- */
+.steps3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.steps3 .box{display:flex;flex-direction:column;gap:12px;position:relative;padding:30px 26px;min-height:250px}
+.steps3 .n{font:800 52px/1 var(--f-display);color:var(--violet)}
+.steps3 h3{font-size:28px}
+.steps3 p{font-size:20px;line-height:1.4;color:var(--muted)}
+.steps3 .box.last{background:var(--violet);border-color:var(--violet);color:#fff}
+.steps3 .box.last .n{color:var(--neon)} .steps3 .box.last p{color:#E9E1FB}
+.kit{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.kit span{display:inline-flex;gap:10px;align-items:center;font-size:21px;font-weight:700;padding:8px 16px;border-radius:999px;background:#F4F0FB}
+.kit svg{width:26px;height:26px}
+
+/* ------- c'est quoi ------- */
+.chain{display:grid;grid-template-columns:1fr 50px 1fr 50px 1fr;align-items:stretch}
+.chain .box{display:flex;flex-direction:column;gap:6px;text-align:center;align-items:center;padding:16px}
+.chain .box > b{font:700 24px var(--f-display)}
+.chain .box span{font-size:18px;color:var(--muted);line-height:1.35}
+.chain .arr{display:grid;place-items:center;font:800 32px var(--f-display);color:var(--violet)}
+.chain .e{background:#FBE3F8;border:0} .chain .t{background:var(--violet-clair);border:0} .chain .s{background:#FFF1D6;border:0}
+.sort{display:grid;grid-template-columns:1fr 1fr;gap:10px 26px}
+.sort .it{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:700;padding:6px 6px 6px 16px;border:1.5px solid var(--filet);border-radius:10px;background:#fff}
+.sort .it .nm{flex:1}
+.sort .it .btn{font-size:16px;padding:5px 12px}
+.sort .it.ok{background:var(--ok-soft);border-color:var(--ok)}
+.sort .it.ko{background:var(--ko-soft);border-color:var(--ko)}
+
+/* ------- explorer la carte ------- */
+.explore{display:grid;grid-template-columns:600px 1fr;gap:30px;flex:1;min-height:0}
+.board-wrap{position:relative;display:flex;flex-direction:column;gap:12px}
+.board-wrap svg{width:600px;height:480px}
+.hs{fill:transparent;stroke:transparent;stroke-width:4;cursor:pointer;rx:10}
+.hs:hover{stroke:var(--neon);fill:rgba(212,255,61,.18)}
+.hs.seen{stroke:var(--violet);stroke-dasharray:7 6}
+.hs.cur{stroke:var(--neon);stroke-dasharray:none;fill:rgba(212,255,61,.3)}
+.toggle{display:flex;gap:10px}
+.info{display:flex;flex-direction:column;gap:12px}
+.info h3{font-size:32px}
+.info p{font-size:21px;line-height:1.45}
+.info .defi{align-self:flex-start;font-family:var(--f-code);font-size:15px;font-weight:700;padding:4px 12px;border-radius:999px;background:var(--neon);color:var(--ink)}
+.found{display:flex;gap:6px;flex-wrap:wrap}
+.found i{width:18px;height:18px;border-radius:4px;border:2px solid var(--violet)}
+.found i.on{background:var(--violet)}
+
+/* ------- V1 / V2 ------- */
+.vzone{display:grid;grid-template-columns:1fr 1fr;gap:30px;flex:1;min-height:0;align-items:start}
+.vcard{display:flex;flex-direction:column;gap:12px;align-items:center;text-align:center}
+.vcard svg{width:260px;height:210px}
+.vres{font-size:21px;line-height:1.45}
+
+/* ------- de l'ordi à la carte ------- */
+.flow{display:grid;grid-template-columns:1fr 54px 1fr 54px 1fr;align-items:stretch}
+.flow .box{display:flex;flex-direction:column;gap:10px;align-items:center;text-align:center;padding:20px 18px}
+.flow .box svg{height:96px}
+.flow .box > b{font:700 24px var(--f-display)}
+.flow .box span{font-size:19px;color:var(--muted);line-height:1.35}
+.flow .arr{display:grid;place-items:center;font:800 34px var(--f-display);color:var(--violet)}
+
+/* ------- interface MakeCode ------- */
+.mc-zone{display:grid;grid-template-columns:800px 1fr;gap:26px;flex:1;min-height:0}
+.mc{position:relative;width:800px;height:470px;border:1.5px solid var(--filet);border-radius:12px;overflow:hidden;background:#fff;font-family:var(--f-body)}
+.mc .top{position:absolute;left:0;right:0;top:0;height:46px;background:#5B3FB8;display:flex;align-items:center;padding:0 14px;color:#fff;gap:12px;font-weight:700}
+.mc .lang{position:absolute;left:50%;transform:translateX(-50%);display:flex;background:rgba(255,255,255,.18);border-radius:999px;padding:3px}
+.mc .lang span{padding:4px 14px;border-radius:999px;font-size:14px}
+.mc .lang span.on{background:#fff;color:#5B3FB8}
+.mc .sim{position:absolute;left:0;top:46px;width:230px;bottom:52px;background:#EEEAF7;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px}
+.mc .simctl{display:flex;gap:8px}
+.mc .simctl i{width:30px;height:30px;border-radius:50%;background:#fff;border:1.5px solid #CFC6E3;display:grid;place-items:center;font-style:normal;font-size:12px;color:#5B3FB8}
+.mc .tbx{position:absolute;left:230px;top:46px;width:170px;bottom:52px;background:#fff;border-right:1.5px solid #E6E1F0;padding:10px 0}
+.mc .tbx .search{margin:0 10px 8px;height:26px;border-radius:6px;border:1.5px solid #DDD6EA;font-size:12px;color:#9A93AC;padding:4px 8px}
+.mc .tbx div.cat{display:flex;align-items:center;gap:8px;padding:5px 12px;font-size:14px;font-weight:700}
+.mc .tbx div.cat i{width:14px;height:14px;border-radius:3px;background:var(--c)}
+.mc .ws{position:absolute;left:400px;top:46px;right:0;bottom:52px;background-color:#F7F6FA;background-image:radial-gradient(#D9D3E6 1.2px,transparent 1.2px);background-size:22px 22px;padding:26px 30px;display:flex;flex-direction:column;gap:20px}
+.mc .ws .script{--fs:15px;--n:6px}
+.mc .ws .sb{min-height:calc(32px + 6px)}
+.mc .bot{position:absolute;left:0;right:0;bottom:0;height:52px;background:#fff;border-top:1.5px solid #E6E1F0;display:flex;align-items:center;gap:12px;padding:0 12px}
+.mc .dl{width:206px;height:36px;border-radius:8px;background:#5B3FB8;color:#fff;font-weight:700;display:grid;place-items:center;font-size:15px}
+.mc .name{width:200px;height:34px;border:1.5px solid #DDD6EA;border-radius:8px;display:flex;align-items:center;padding:0 10px;font-size:14px;color:#6B647D;gap:8px;justify-content:space-between}
+.mc .zoom{margin-left:auto;display:flex;gap:6px}
+.mc .zoom i{width:30px;height:30px;border-radius:6px;border:1.5px solid #DDD6EA;display:grid;place-items:center;font-style:normal;color:#6B647D;font-weight:700}
+.zone{position:absolute;border:3px solid transparent;border-radius:10px;cursor:pointer;background:transparent;padding:0}
+.zone:hover{border-color:var(--neon);background:rgba(212,255,61,.12)}
+.zone.found{border-color:var(--violet);border-style:dashed}
+.zone .nb{position:absolute;top:-2px;left:-2px;min-width:30px;height:30px;padding:0 8px;border-radius:8px;background:var(--neon);color:var(--ink);font:800 15px/30px var(--f-display);display:none;white-space:nowrap}
+.zone.found .nb{display:block}
+.zone.wrong{animation:nope .35s;border-color:var(--ko)}
+@keyframes nope{30%{transform:translateX(-5px)}60%{transform:translateX(5px)}}
+.quest{display:flex;flex-direction:column;gap:14px}
+.quest .ask{font:700 27px/1.25 var(--f-display)}
+.legend{display:flex;flex-direction:column;gap:7px;margin:0;padding:0;list-style:none}
+.legend li{font-size:18px;line-height:1.3;display:flex;gap:10px;align-items:baseline;color:var(--muted)}
+.legend li b{color:var(--ink)}
+.legend li .k{flex:none;min-width:26px;height:24px;border-radius:6px;background:#EEE;font:800 14px/24px var(--f-display);text-align:center;color:var(--muted)}
+.legend li.ok .k{background:var(--neon);color:var(--ink)}
+
+/* ------- menus ------- */
+.menus-zone{display:grid;grid-template-columns:300px 1fr;gap:34px;flex:1;min-height:0}
+.toolbox{display:flex;flex-direction:column;gap:6px}
+.toolbox .cat{display:flex;align-items:center;gap:12px;padding:7px 14px;border-radius:10px;font-size:21px;font-weight:700;background:#fff;border:1.5px solid var(--filet);text-align:left}
+.toolbox .cat i{width:22px;height:22px;border-radius:5px;background:var(--c);flex:none}
+.toolbox button.cat:hover{border-color:var(--c);background:color-mix(in srgb,var(--c) 10%,#fff)}
+.toolbox .cat.good{background:var(--ok-soft);border-color:var(--ok)}
+.toolbox .cat.bad{background:var(--ko-soft);border-color:var(--ko)}
+.which-blk{min-height:150px;display:flex;align-items:center;justify-content:center;background:#F7F6FA;border-radius:12px;border:1.5px solid var(--filet);background-image:radial-gradient(#D9D3E6 1.2px,transparent 1.2px);background-size:22px 22px}
+.dots{display:flex;gap:8px}
+.dots i{width:16px;height:16px;border-radius:50%;border:2px solid var(--violet)}
+.dots i.ok{background:var(--ok);border-color:var(--ok)} .dots i.ko{background:var(--ko);border-color:var(--ko)} .dots i.cur{background:var(--neon);border-color:var(--ink)}
+
+/* ------- démarrage / toujours ------- */
+.loop-zone{display:grid;grid-template-columns:1fr 1fr 300px;gap:26px;flex:1;min-height:0}
+.loop-zone .box{display:flex;flex-direction:column;gap:14px}
+.loop-zone h3{font-size:26px}
+.loop-zone .box p{font-size:19px;line-height:1.4;color:var(--muted)}
+.loop-zone .box .btn{margin-top:auto;align-self:flex-start}
+.simcol{display:flex;flex-direction:column;align-items:center;gap:30px;padding-top:14px}
+
+/* ------- premier programme ------- */
+.first-zone{display:grid;grid-template-columns:1.15fr 1fr;gap:30px;flex:1;min-height:0}
+.checks{display:flex;flex-direction:column;gap:8px;margin:0;padding:0;list-style:none}
+.checks label{display:flex;gap:14px;align-items:flex-start;font-size:20px;line-height:1.35;padding:8px 14px;border-radius:10px;border:1.5px solid var(--filet);cursor:pointer;background:#fff}
+.checks input{width:24px;height:24px;flex:none;accent-color:var(--violet);margin:1px 0 0}
+.checks label:has(input:checked){background:#F4F0FB;color:var(--muted)}
+.checks .n{font:800 18px var(--f-display);color:var(--violet);min-width:18px}
+.name-in{display:flex;gap:12px;align-items:center;font-size:19px;font-weight:700}
+.name-in input{font:700 20px var(--f-code);padding:8px 12px;border:2px solid var(--violet);border-radius:8px;width:230px;text-transform:uppercase}
+.help summary{cursor:pointer;font-family:var(--f-display);font-weight:600;color:var(--violet);font-size:19px}
+.help ul{margin:10px 0 0;padding-left:22px;font-size:18px;line-height:1.45}
+
+/* ------- événements ------- */
+.ev-zone{display:grid;grid-template-columns:1fr 360px;gap:30px;flex:1;min-height:0}
+.ev-scripts{display:flex;flex-direction:column;gap:16px;align-items:flex-start}
+.ev-sim{display:flex;flex-direction:column;align-items:center;gap:40px;padding-top:30px}
+
+/* ------- dessiner ------- */
+.draw-zone{display:grid;grid-template-columns:auto 1fr;gap:40px;flex:1;min-height:0;align-items:start}
+.model{display:flex;flex-direction:column;align-items:center;gap:12px}
+
+/* ------- capteurs ------- */
+.sens-zone{display:grid;grid-template-columns:430px 1fr;gap:30px;flex:1;min-height:0}
+.sens{display:flex;flex-direction:column;gap:10px}
+.sens .s{display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:center;padding:10px 14px;border:1.5px solid var(--filet);border-radius:10px}
+.sens .s svg{width:40px;height:40px}
+.sens .s b{font:700 20px var(--f-display);display:block}
+.sens .s span{font-size:16px;color:var(--muted);line-height:1.35}
+.night{display:grid;grid-template-columns:1fr auto;gap:24px;align-items:start}
+.slider{display:flex;flex-direction:column;gap:6px}
+.slider input{width:100%;accent-color:var(--violet);height:26px}
+.slider .val{font:700 22px var(--f-code);display:flex;justify-content:space-between;align-items:center}
+
+/* ------- fiche défi ------- */
+.defi-zone{display:grid;grid-template-columns:450px 1fr;gap:30px;flex:1;min-height:0}
+.fiche{position:relative;width:450px;height:560px;background:#fff;border:1.5px solid var(--filet);border-radius:10px;padding:16px 18px;display:grid;grid-template-columns:1.15fr 1fr;grid-template-rows:70px 130px 150px 1fr;gap:12px;font-family:var(--f-body)}
+.fiche .fh{grid-column:1/-1;display:flex;justify-content:space-between;align-items:flex-start}
+.fiche .brand{font:700 26px/0.95 "Comic Sans MS","Chalkboard SE",var(--f-display)}
+.fiche .ttl{display:flex;flex-direction:column;align-items:flex-end;gap:4px}
+.fiche .stars{display:flex;gap:2px;align-items:center}
+.fiche .stars svg{width:22px;height:22px}
+.fiche .num{background:#2E2E33;color:#fff;font:800 15px var(--f-display);padding:3px 10px;border-radius:8px;margin-left:6px}
+.fiche .nm{font:600 15px var(--f-display);letter-spacing:.05em}
+.fz{border:2.5px solid var(--fc);border-radius:8px;overflow:hidden;display:flex;flex-direction:column;cursor:pointer;background:#fff;padding:0;text-align:left;position:relative}
+.fz > b{background:var(--fc);color:#fff;font:700 13px var(--f-display);padding:4px 10px;text-align:center;letter-spacing:.04em}
+.fz > span{padding:8px 10px;font-size:12px;line-height:1.35;color:#333;flex:1}
+.fz:hover{outline:3px solid var(--neon);outline-offset:2px}
+.fz.seen::after,.fhz.seen::after{content:"✓";position:absolute;right:6px;bottom:4px;width:22px;height:22px;border-radius:50%;background:var(--violet);color:#fff;font:700 13px/22px var(--f-display);text-align:center}
+.fz.cur,.fhz.cur{outline:3px solid var(--neon);outline-offset:2px}
+.fz.obj{--fc:#2D7A4F} .fz.blo{--fc:#6B4A9E} .fz.how{--fc:#EE7A2E;grid-column:1/-1} .fz.sol{--fc:#1E4A6B} .fz.bon{--fc:#C86DDB}
+.fhz{border:0;background:transparent;padding:2px 4px;border-radius:8px;cursor:pointer;position:relative}
+.fhz:hover{outline:3px solid var(--neon)}
+.mini-blk{display:inline-block;background:var(--m-base);color:#fff;font-weight:700;border-radius:4px;padding:3px 10px;font-size:12px;margin:2px 0}
+.qr{width:52px;height:52px;margin:2px auto;display:block}
+.rules{display:flex;flex-direction:column;gap:8px;margin:0;padding:0;list-style:none}
+.rules li{display:flex;gap:12px;align-items:flex-start;font-size:19px;line-height:1.38}
+.rules li i{flex:none;width:28px;height:28px;border-radius:8px;background:var(--violet);color:#fff;font:800 15px/28px var(--f-display);text-align:center;font-style:normal}
+.v2note{font-size:18px;line-height:1.4;padding:10px 14px;border-radius:10px;background:#FFF1D6}
+
+/* ------- quiz ------- */
+.quiz{display:flex;flex-direction:column;gap:16px;flex:1}
+.quiz .q{font:600 31px/1.25 var(--f-display)}
+.opts{display:flex;flex-direction:column;gap:11px}
+.opt{text-align:left;font-size:23px;padding:11px 18px;border:1.5px solid var(--filet);border-radius:12px;background:#fff;display:flex;gap:14px;align-items:center}
+.opt:hover{border-color:var(--violet)}
+.opt .l{font:700 17px var(--f-code);width:34px;height:34px;flex:none;display:grid;place-items:center;border-radius:8px;background:var(--violet-clair);color:var(--violet)}
+.opt.good{background:var(--ok-soft);border-color:var(--ok)} .opt.bad{background:var(--ko-soft);border-color:var(--ko)}
+.opt[disabled]{cursor:default}
+.expl{font-size:20px;line-height:1.4;background:#FBFAFE;border:1.5px dashed var(--filet);border-radius:12px;padding:10px 14px}
+.counter{font:700 18px var(--f-code);color:var(--muted)}
+
+/* ------- fin ------- */
+.end{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;flex:1;align-items:center}
+.end .call{background:var(--violet);color:#fff;border-radius:18px;padding:34px 36px;display:flex;flex-direction:column;gap:16px;box-shadow:0 8px 0 rgba(27,16,48,.18)}
+.end .call h2{font-size:50px;color:#fff}
+.end .call p{font-size:24px;line-height:1.4;color:#EDE6FC}
+.end .call .neon{color:var(--ink);background:var(--neon);padding:0 8px;border-radius:6px}
+.memo{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.memo div{background:#F4F0FB;border-radius:10px;padding:12px 14px;font-size:17px;line-height:1.35}
+.memo b{font:700 19px var(--f-display);display:block}
+.credits{display:flex;gap:22px;align-items:center;border-top:1.5px solid var(--filet);padding-top:16px}
+.credits img{height:42px}
+.credits p{font-size:15px;line-height:1.5;color:var(--muted)}
+.credits p b{color:var(--ink)}
+</style>
+</head>
+<body>
+
+<div id="viewport">
+<div id="stage" role="region" aria-roledescription="diaporama" aria-label="Découvre la carte micro:bit">
+
+<!-- 1 · TITRE -->
+<section class="slide" id="s-title" data-name="Titre">
+  <img class="logo-es" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB3aWR0aD0iNTYwIiB6b29tQW5kUGFuPSJtYWduaWZ5IiB2aWV3Qm94PSIwIDAgNDIwIDEzNS4wMDAwMDMiIGhlaWdodD0iMTgwIiBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJ4TWlkWU1pZCBtZWV0IiB2ZXJzaW9uPSIxLjAiPjxkZWZzPjxnLz48Y2xpcFBhdGggaWQ9ImViN2UyYTYzOGIiPjxwYXRoIGQ9Ik0gNTcgNjkgTCAxMTYgNjkgTCAxMTYgMTA2LjExMzI4MSBMIDU3IDEwNi4xMTMyODEgWiBNIDU3IDY5ICIgY2xpcC1ydWxlPSJub256ZXJvIi8+PC9jbGlwUGF0aD48Y2xpcFBhdGggaWQ9IjIzZGRmNTRmZWEiPjxwYXRoIGQ9Ik0gNTcgNjkuNzUgTCAxMTUuOTI5Njg4IDY5Ljc1IEwgMTE1LjkyOTY4OCAxMDYuMTEzMjgxIEwgNTcgMTA2LjExMzI4MSBaIE0gNTcgNjkuNzUgIiBjbGlwLXJ1bGU9Im5vbnplcm8iLz48L2NsaXBQYXRoPjxjbGlwUGF0aCBpZD0iZWYyODgwZDFkOCI+PHBhdGggZD0iTSA4NS41MzkwNjIgNzIuOTkyMTg4IEMgNzcuOTkyMTg4IDY3LjgzNTkzOCA2Ny44MDg1OTQgNjkuMDc0MjE5IDYxLjY5OTIxOSA3NS44OTA2MjUgQyA1NS41OTc2NTYgODIuNzA3MDMxIDU1LjQ0OTIxOSA5My4wMDc4MTIgNjEuMzU5Mzc1IDk5Ljk5NjA5NCBDIDY3LjE3OTY4OCAxMDMuODYzMjgxIDc0LjE2NDA2MiAxMDYuMTE3MTg4IDgxLjY3MTg3NSAxMDYuMTE3MTg4IEMgOTYuNjg3NSAxMDYuMTE3MTg4IDEwOS42MDkzNzUgOTcuMTAxNTYyIDExNS4zNTE1NjIgODQuMTY3OTY5IEwgMTE1LjU3NDIxOSA4My42NTYyNSBDIDExNS45OTYwOTQgODIuNDY4NzUgMTE1LjgyNDIxOSA4MS4xMzI4MTIgMTE1LjA5NzY1NiA4MC4wNzgxMjUgQyAxMTQuMjYxNzE5IDc4Ljg2NzE4OCAxMTIuODI0MjE5IDc4LjIyNjU2MiAxMTEuMzcxMDk0IDc4LjQxMDE1NiBDIDEwOS45MTc5NjkgNzguNTkzNzUgMTA4LjY4MzU5NCA3OS41NzQyMTkgMTA4LjE3MTg3NSA4MC45NTMxMjUgQyAxMDIuMjkyOTY5IDg5LjgzOTg0NCA4OS45ODQzNzUgODkuOTg0Mzc1IDgwLjgxMjUgODcuMjczNDM4IEMgNjguODk4NDM4IDgzLjc1IDcyLjIyNjU2MiA2OS40NDkyMTkgODUuNTM5MDYyIDcyLjk5MjE4OCAiIGNsaXAtcnVsZT0ibm9uemVybyIvPjwvY2xpcFBhdGg+PGNsaXBQYXRoIGlkPSIwNWMwYjA5N2FkIj48cGF0aCBkPSJNIDE2LjI2OTUzMSAyMS45ODQzNzUgTCAxMTMgMjEuOTg0Mzc1IEwgMTEzIDEwMCBMIDE2LjI2OTUzMSAxMDAgWiBNIDE2LjI2OTUzMSAyMS45ODQzNzUgIiBjbGlwLXJ1bGU9Im5vbnplcm8iLz48L2NsaXBQYXRoPjxjbGlwUGF0aCBpZD0iNjZhMzYyOTEyOSI+PHBhdGggZD0iTSAxNi4zMDA3ODEgMjEuOTg0Mzc1IEwgMTEzIDIxLjk4NDM3NSBMIDExMyAxMDAgTCAxNi4zMDA3ODEgMTAwIFogTSAxNi4zMDA3ODEgMjEuOTg0Mzc1ICIgY2xpcC1ydWxlPSJub256ZXJvIi8+PC9jbGlwUGF0aD48Y2xpcFBhdGggaWQ9ImVlOWYxYzlhOWQiPjxwYXRoIGQ9Ik0gMzQuMTk1MzEyIDM3LjM4NjcxOSBDIDM3LjY0ODQzOCAzNy4zODY3MTkgNDAuNDQ1MzEyIDQwLjE5NTMxMiA0MC40NDUzMTIgNDMuNjYwMTU2IEMgNDAuNDQ1MzEyIDQ3LjEyNSAzNy42NDg0MzggNDkuOTMzNTk0IDM0LjE5NTMxMiA0OS45MzM1OTQgQyAzMC43NDYwOTQgNDkuOTMzNTk0IDI3Ljk0NTMxMiA0Ny4xMjUgMjcuOTQ1MzEyIDQzLjY2MDE1NiBDIDI3Ljk0MTQwNiA0MC4xOTUzMTIgMzAuNzQ2MDk0IDM3LjM4NjcxOSAzNC4xOTUzMTIgMzcuMzg2NzE5IE0gMjcuMDkzNzUgNjguNDY4NzUgQyAzMC41NDI5NjkgNjguNDY4NzUgMzMuMzM5ODQ0IDcxLjI3MzQzOCAzMy4zMzk4NDQgNzQuNzQyMTg4IEMgMzMuMzM5ODQ0IDc4LjIwNzAzMSAzMC41NDI5NjkgODEuMDExNzE5IDI3LjA5Mzc1IDgxLjAxMTcxOSBDIDIzLjY0MDYyNSA4MS4wMTE3MTkgMjAuODQzNzUgNzguMjAzMTI1IDIwLjg0Mzc1IDc0Ljc0MjE4OCBDIDIwLjg0Mzc1IDcxLjI3MzQzOCAyMy42NDA2MjUgNjguNDY4NzUgMjcuMDkzNzUgNjguNDY4NzUgWiBNIDIwLjI3MzQzOCA1MC43ODUxNTYgQyAyMi40NzI2NTYgNTAuNzg1MTU2IDI0LjI1IDUyLjU3NDIxOSAyNC4yNSA1NC43ODEyNSBDIDI0LjI1IDU2Ljk4NDM3NSAyMi40NzI2NTYgNTguNzczNDM4IDIwLjI3MzQzOCA1OC43NzM0MzggQyAxOC4wNzgxMjUgNTguNzczNDM4IDE2LjMwMDc4MSA1Ni45ODQzNzUgMTYuMzAwNzgxIDU0Ljc4MTI1IEMgMTYuMzAwNzgxIDUyLjU3NDIxOSAxOC4wODIwMzEgNTAuNzg1MTU2IDIwLjI3MzQzOCA1MC43ODUxNTYgWiBNIDQ1LjQxNDA2MiAyMS45ODQzNzUgQyA0Ny42MTMyODEgMjEuOTg0Mzc1IDQ5LjM5MDYyNSAyMy43NzM0MzggNDkuMzkwNjI1IDI1Ljk4MDQ2OSBDIDQ5LjM5MDYyNSAyOC4xODM1OTQgNDcuNjEzMjgxIDI5Ljk3MjY1NiA0NS40MTQwNjIgMjkuOTcyNjU2IEMgNDMuMjE0ODQ0IDI5Ljk3MjY1NiA0MS40Mzc1IDI4LjE4MzU5NCA0MS40Mzc1IDI1Ljk4MDQ2OSBDIDQxLjQzNzUgMjMuNzczNDM4IDQzLjIxNDg0NCAyMS45ODQzNzUgNDUuNDE0MDYyIDIxLjk4NDM3NSBaIE0gNjQuNjUyMzQ0IDczLjI0MjE4OCBDIDcwLjc1NzgxMiA2OC44NDc2NTYgNzkuMTA1NDY5IDY4LjU5NzY1NiA4NS41MzkwNjIgNzIuOTkyMTg4IEMgOTguMzc1IDc2LjQxNDA2MiAxMTMuMjE0ODQ0IDY4LjQ4MDQ2OSAxMTIuOTA2MjUgNTQuMzcxMDk0IEMgMTEyLjc1IDQ3LjA1MDc4MSAxMDguMzkwNjI1IDQyLjY5MTQwNiAxMDIuNjY0MDYyIDM4LjY5OTIxOSBDIDkwLjEzNjcxOSAyOS45NzI2NTYgNzMuNDY4NzUgMjkuOTE0MDYyIDYwLjg4MjgxMiAzOC41NTg1OTQgQyA2MS4yMTA5MzggMzQuNTY2NDA2IDU4LjA3NDIxOSAzMS4xNTIzNDQgNTQuMDg5ODQ0IDMxLjE1MjM0NCBDIDUwLjMyNDIxOSAzMS4xNTIzNDQgNDcuMjczNDM4IDM0LjIxNDg0NCA0Ny4yNzM0MzggMzcuOTk2MDk0IEMgNDcuMjczNDM4IDQxLjMxNjQwNiA0OS42Mjg5MDYgNDQuMDg1OTM4IDUyLjc1MzkwNiA0NC43MDcwMzEgTCA1Mi43NTc4MTIgNDQuNzA3MDMxIEMgNTMuMTM2NzE5IDQ0LjcwNzAzMSA1My41MDc4MTIgNDQuNzUgNTMuODU5Mzc1IDQ0LjgzNTkzOCBDIDU1Ljk5NjA5NCA0NS4zMzU5MzggNTcuNTgyMDMxIDQ3LjI1NzgxMiA1Ny41ODIwMzEgNDkuNTUwNzgxIEMgNTcuNTgyMDMxIDUzLjQxMDE1NiA1My4yNDYwOTQgNTUuNzg5MDYyIDQ5Ljk2NDg0NCA1My41IEMgNDguNDg0Mzc1IDUyLjQ2NDg0NCA0Ni41ODU5MzggNTEuODkwNjI1IDQ0LjczODI4MSA1MS44OTA2MjUgQyAzOS41ODU5MzggNTEuODkwNjI1IDM1LjQxMDE1NiA1Ni4wODIwMzEgMzUuNDEwMTU2IDYxLjI1MzkwNiBDIDM1LjQxMDE1NiA2Ni40MjU3ODEgMzkuNTg1OTM4IDcwLjYxNzE4OCA0NC43MzgyODEgNzAuNjE3MTg4IEwgNDQuODQzNzUgNzAuNTg1OTM4IEMgNDUuNDY0ODQ0IDcwLjQxNzk2OSA0Ni4xMTMyODEgNzAuMzQ3NjU2IDQ2Ljc2OTUzMSA3MC4zOTQ1MzEgQyA0OS43MzA0NjkgNzAuNjA1NDY5IDUyLjA2NjQwNiA3My4wNzgxMjUgNTIuMDY2NDA2IDc2LjEwMTU2MiBDIDUyLjA2NjQwNiA3OS43NzM0MzggNDguNzAzMTI1IDgyLjQxNzk2OSA0NS4yMjY1NjIgODEuNzA3MDMxIEMgNDUuMDA3ODEyIDgxLjY2NDA2MiA0NC43ODkwNjIgODEuNjA1NDY5IDQ0LjU3ODEyNSA4MS41MzkwNjIgQyA0NC4yMTA5MzggODEuNDYwOTM4IDQzLjgzMjAzMSA4MS40MjE4NzUgNDMuNDQxNDA2IDgxLjQyMTg3NSBDIDQwLjI5Mjk2OSA4MS40MjE4NzUgMzcuNzQyMTg4IDgzLjk4NDM3NSAzNy43NDIxODggODcuMTQ0NTMxIEMgMzcuNzQyMTg4IDkwLjMwNDY4OCA0MC4yOTI5NjkgOTIuODYzMjgxIDQzLjQ0MTQwNiA5Mi44NjMyODEgQyA0OS40ODQzNzUgOTIuODYzMjgxIDQ3LjkxNDA2MiA4NS4zODI4MTIgNTEuNzQyMTg4IDkwLjcxNDg0NCBDIDU0LjM1OTM3NSA5NC4zNjMyODEgNTcuNjIxMDk0IDk3LjUxMTcxOSA2MS4zNTkzNzUgOTkuOTk2MDk0IEMgNTguNjk1MzEyIDk2Ljg0Mzc1IDU3LjI2MTcxOSA5My4wMTU2MjUgNTcuMDUwNzgxIDg5LjE0MDYyNSBDIDU2Ljc0NjA5NCA4Ni44NTkzNzUgNTcuMTMyODEyIDg0LjA5NzY1NiA1OC4xODM1OTQgODEuNzA3MDMxIEMgNTcuMzAwNzgxIDg0LjA3NDIxOSA1Ni45MTc5NjkgODYuNTkzNzUgNTcuMDQ2ODc1IDg5LjA4OTg0NCBDIDUxLjk3MjY1NiAzMS44MDg1OTQgMTE1LjY2Nzk2OSA0NS43MzgyODEgOTQuNTE1NjI1IDYzLjI0MjE4OCBDIDkyLjg2MzI4MSA2NC42MDkzNzUgOTAuMjAzMTI1IDY0LjkyMTg3NSA4Ny4xNDA2MjUgNjQuODY3MTg4IEMgNzcuNDM3NSA2My4xOTkyMTkgNzAuNjk5MjE5IDY2Ljg0NzY1NiA2NC42NTIzNDQgNzMuMjQyMTg4IFogTSA2NC42NTIzNDQgNzMuMjQyMTg4ICIgY2xpcC1ydWxlPSJub256ZXJvIi8+PC9jbGlwUGF0aD48Y2xpcFBhdGggaWQ9ImI5ZmJkMjk5YWMiPjxyZWN0IHg9IjAiIHdpZHRoPSIyODkiIHk9IjAiIGhlaWdodD0iODMiLz48L2NsaXBQYXRoPjwvZGVmcz48ZyBjbGlwLXBhdGg9InVybCgjZWI3ZTJhNjM4YikiPjxwYXRoIGZpbGw9IiMwMDAwMDAiIGQ9Ik0gODUuNTM5MDYyIDcyLjk5MjE4OCBDIDc3Ljk5MjE4OCA2Ny44MzU5MzggNjcuODA4NTk0IDY5LjA3NDIxOSA2MS42OTkyMTkgNzUuODkwNjI1IEMgNTUuNTk3NjU2IDgyLjcwNzAzMSA1NS40NDkyMTkgOTMuMDA3ODEyIDYxLjM1OTM3NSA5OS45OTYwOTQgQyA2Ny4xNzk2ODggMTAzLjg2MzI4MSA3NC4xNjQwNjIgMTA2LjExNzE4OCA4MS42NzE4NzUgMTA2LjExNzE4OCBDIDk2LjY4NzUgMTA2LjExNzE4OCAxMDkuNjA5Mzc1IDk3LjEwMTU2MiAxMTUuMzUxNTYyIDg0LjE2Nzk2OSBMIDExNS41NzQyMTkgODMuNjU2MjUgQyAxMTUuOTk2MDk0IDgyLjQ2ODc1IDExNS44MjQyMTkgODEuMTMyODEyIDExNS4wOTc2NTYgODAuMDc4MTI1IEMgMTE0LjI2MTcxOSA3OC44NjcxODggMTEyLjgyNDIxOSA3OC4yMjY1NjIgMTExLjM3MTA5NCA3OC40MTAxNTYgQyAxMDkuOTE3OTY5IDc4LjU5Mzc1IDEwOC42ODM1OTQgNzkuNTc0MjE5IDEwOC4xNzE4NzUgODAuOTUzMTI1IEMgMTAyLjI5Mjk2OSA4OS44Mzk4NDQgODkuOTg0Mzc1IDg5Ljk4NDM3NSA4MC44MTI1IDg3LjI3MzQzOCBDIDY4Ljg5ODQzOCA4My43NSA3Mi4yMjY1NjIgNjkuNDQ5MjE5IDg1LjUzOTA2MiA3Mi45OTIxODggIiBmaWxsLW9wYWNpdHk9IjEiIGZpbGwtcnVsZT0iZXZlbm9kZCIvPjwvZz48ZyBjbGlwLXBhdGg9InVybCgjMjNkZGY1NGZlYSkiPjxnIGNsaXAtcGF0aD0idXJsKCNlZjI4ODBkMWQ4KSI+PHBhdGggZmlsbD0iIzAwMDAwMCIgZD0iTSA1NS40NTMxMjUgNjcuODM1OTM4IEwgMTE1Ljk5NjA5NCA2Ny44MzU5MzggTCAxMTUuOTk2MDk0IDEwNi4xMTcxODggTCA1NS40NTMxMjUgMTA2LjExNzE4OCBaIE0gNTUuNDUzMTI1IDY3LjgzNTkzOCAiIGZpbGwtb3BhY2l0eT0iMSIgZmlsbC1ydWxlPSJub256ZXJvIi8+PC9nPjwvZz48ZyBjbGlwLXBhdGg9InVybCgjMDVjMGIwOTdhZCkiPjxwYXRoIGZpbGw9IiMwMDAwMDAiIGQ9Ik0gMzQuMTk1MzEyIDM3LjM4NjcxOSBDIDM3LjY0ODQzOCAzNy4zODY3MTkgNDAuNDQ1MzEyIDQwLjE5NTMxMiA0MC40NDUzMTIgNDMuNjYwMTU2IEMgNDAuNDQ1MzEyIDQ3LjEyNSAzNy42NDg0MzggNDkuOTMzNTk0IDM0LjE5NTMxMiA0OS45MzM1OTQgQyAzMC43NDYwOTQgNDkuOTMzNTk0IDI3Ljk0NTMxMiA0Ny4xMjUgMjcuOTQ1MzEyIDQzLjY2MDE1NiBDIDI3Ljk0MTQwNiA0MC4xOTUzMTIgMzAuNzQ2MDk0IDM3LjM4NjcxOSAzNC4xOTUzMTIgMzcuMzg2NzE5IE0gMjcuMDkzNzUgNjguNDY4NzUgQyAzMC41NDI5NjkgNjguNDY4NzUgMzMuMzM5ODQ0IDcxLjI3MzQzOCAzMy4zMzk4NDQgNzQuNzQyMTg4IEMgMzMuMzM5ODQ0IDc4LjIwNzAzMSAzMC41NDI5NjkgODEuMDExNzE5IDI3LjA5Mzc1IDgxLjAxMTcxOSBDIDIzLjY0MDYyNSA4MS4wMTE3MTkgMjAuODQzNzUgNzguMjAzMTI1IDIwLjg0Mzc1IDc0Ljc0MjE4OCBDIDIwLjg0Mzc1IDcxLjI3MzQzOCAyMy42NDA2MjUgNjguNDY4NzUgMjcuMDkzNzUgNjguNDY4NzUgWiBNIDIwLjI3MzQzOCA1MC43ODUxNTYgQyAyMi40NzI2NTYgNTAuNzg1MTU2IDI0LjI1IDUyLjU3NDIxOSAyNC4yNSA1NC43ODEyNSBDIDI0LjI1IDU2Ljk4NDM3NSAyMi40NzI2NTYgNTguNzczNDM4IDIwLjI3MzQzOCA1OC43NzM0MzggQyAxOC4wNzgxMjUgNTguNzczNDM4IDE2LjMwMDc4MSA1Ni45ODQzNzUgMTYuMzAwNzgxIDU0Ljc4MTI1IEMgMTYuMzAwNzgxIDUyLjU3NDIxOSAxOC4wODIwMzEgNTAuNzg1MTU2IDIwLjI3MzQzOCA1MC43ODUxNTYgWiBNIDQ1LjQxNDA2MiAyMS45ODQzNzUgQyA0Ny42MTMyODEgMjEuOTg0Mzc1IDQ5LjM5MDYyNSAyMy43NzM0MzggNDkuMzkwNjI1IDI1Ljk4MDQ2OSBDIDQ5LjM5MDYyNSAyOC4xODM1OTQgNDcuNjEzMjgxIDI5Ljk3MjY1NiA0NS40MTQwNjIgMjkuOTcyNjU2IEMgNDMuMjE0ODQ0IDI5Ljk3MjY1NiA0MS40Mzc1IDI4LjE4MzU5NCA0MS40Mzc1IDI1Ljk4MDQ2OSBDIDQxLjQzNzUgMjMuNzczNDM4IDQzLjIxNDg0NCAyMS45ODQzNzUgNDUuNDE0MDYyIDIxLjk4NDM3NSBaIE0gNjQuNjUyMzQ0IDczLjI0MjE4OCBDIDcwLjc1NzgxMiA2OC44NDc2NTYgNzkuMTA1NDY5IDY4LjU5NzY1NiA4NS41MzkwNjIgNzIuOTkyMTg4IEMgOTguMzc1IDc2LjQxNDA2MiAxMTMuMjE0ODQ0IDY4LjQ4MDQ2OSAxMTIuOTA2MjUgNTQuMzcxMDk0IEMgMTEyLjc1IDQ3LjA1MDc4MSAxMDguMzkwNjI1IDQyLjY5MTQwNiAxMDIuNjY0MDYyIDM4LjY5OTIxOSBDIDkwLjEzNjcxOSAyOS45NzI2NTYgNzMuNDY4NzUgMjkuOTE0MDYyIDYwLjg4MjgxMiAzOC41NTg1OTQgQyA2MS4yMTA5MzggMzQuNTY2NDA2IDU4LjA3NDIxOSAzMS4xNTIzNDQgNTQuMDg5ODQ0IDMxLjE1MjM0NCBDIDUwLjMyNDIxOSAzMS4xNTIzNDQgNDcuMjczNDM4IDM0LjIxNDg0NCA0Ny4yNzM0MzggMzcuOTk2MDk0IEMgNDcuMjczNDM4IDQxLjMxNjQwNiA0OS42Mjg5MDYgNDQuMDg1OTM4IDUyLjc1MzkwNiA0NC43MDcwMzEgTCA1Mi43NTc4MTIgNDQuNzA3MDMxIEMgNTMuMTM2NzE5IDQ0LjcwNzAzMSA1My41MDc4MTIgNDQuNzUgNTMuODU5Mzc1IDQ0LjgzNTkzOCBDIDU1Ljk5NjA5NCA0NS4zMzU5MzggNTcuNTgyMDMxIDQ3LjI1NzgxMiA1Ny41ODIwMzEgNDkuNTUwNzgxIEMgNTcuNTgyMDMxIDUzLjQxMDE1NiA1My4yNDYwOTQgNTUuNzg5MDYyIDQ5Ljk2NDg0NCA1My41IEMgNDguNDg0Mzc1IDUyLjQ2NDg0NCA0Ni41ODU5MzggNTEuODkwNjI1IDQ0LjczODI4MSA1MS44OTA2MjUgQyAzOS41ODU5MzggNTEuODkwNjI1IDM1LjQxMDE1NiA1Ni4wODIwMzEgMzUuNDEwMTU2IDYxLjI1MzkwNiBDIDM1LjQxMDE1NiA2Ni40MjU3ODEgMzkuNTg1OTM4IDcwLjYxNzE4OCA0NC43MzgyODEgNzAuNjE3MTg4IEwgNDQuODQzNzUgNzAuNTg1OTM4IEMgNDUuNDY0ODQ0IDcwLjQxNzk2OSA0Ni4xMTMyODEgNzAuMzQ3NjU2IDQ2Ljc2OTUzMSA3MC4zOTQ1MzEgQyA0OS43MzA0NjkgNzAuNjA1NDY5IDUyLjA2NjQwNiA3My4wNzgxMjUgNTIuMDY2NDA2IDc2LjEwMTU2MiBDIDUyLjA2NjQwNiA3OS43NzM0MzggNDguNzAzMTI1IDgyLjQxNzk2OSA0NS4yMjY1NjIgODEuNzA3MDMxIEMgNDUuMDA3ODEyIDgxLjY2NDA2MiA0NC43ODkwNjIgODEuNjA1NDY5IDQ0LjU3ODEyNSA4MS41MzkwNjIgQyA0NC4yMTA5MzggODEuNDYwOTM4IDQzLjgzMjAzMSA4MS40MjE4NzUgNDMuNDQxNDA2IDgxLjQyMTg3NSBDIDQwLjI5Mjk2OSA4MS40MjE4NzUgMzcuNzQyMTg4IDgzLjk4NDM3NSAzNy43NDIxODggODcuMTQ0NTMxIEMgMzcuNzQyMTg4IDkwLjMwNDY4OCA0MC4yOTI5NjkgOTIuODYzMjgxIDQzLjQ0MTQwNiA5Mi44NjMyODEgQyA0OS40ODQzNzUgOTIuODYzMjgxIDQ3LjkxNDA2MiA4NS4zODI4MTIgNTEuNzQyMTg4IDkwLjcxNDg0NCBDIDU0LjM1OTM3NSA5NC4zNjMyODEgNTcuNjIxMDk0IDk3LjUxMTcxOSA2MS4zNTkzNzUgOTkuOTk2MDk0IEMgNTguNjk1MzEyIDk2Ljg0Mzc1IDU3LjI2MTcxOSA5My4wMTU2MjUgNTcuMDUwNzgxIDg5LjE0MDYyNSBDIDU2Ljc0NjA5NCA4Ni44NTkzNzUgNTcuMTMyODEyIDg0LjA5NzY1NiA1OC4xODM1OTQgODEuNzA3MDMxIEMgNTcuMzAwNzgxIDg0LjA3NDIxOSA1Ni45MTc5NjkgODYuNTkzNzUgNTcuMDQ2ODc1IDg5LjA4OTg0NCBDIDUxLjk3MjY1NiAzMS44MDg1OTQgMTE1LjY2Nzk2OSA0NS43MzgyODEgOTQuNTE1NjI1IDYzLjI0MjE4OCBDIDkyLjg2MzI4MSA2NC42MDkzNzUgOTAuMjAzMTI1IDY0LjkyMTg3NSA4Ny4xNDA2MjUgNjQuODY3MTg4IEMgNzcuNDM3NSA2My4xOTkyMTkgNzAuNjk5MjE5IDY2Ljg0NzY1NiA2NC42NTIzNDQgNzMuMjQyMTg4IFogTSA2NC42NTIzNDQgNzMuMjQyMTg4ICIgZmlsbC1vcGFjaXR5PSIxIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiLz48L2c+PGcgY2xpcC1wYXRoPSJ1cmwoIzY2YTM2MjkxMjkpIj48ZyBjbGlwLXBhdGg9InVybCgjZWU5ZjFjOWE5ZCkiPjxwYXRoIGZpbGw9IiMwMDAwMDAiIGQ9Ik0gMTYuMzAwNzgxIDIxLjk4NDM3NSBMIDExNS42Njc5NjkgMjEuOTg0Mzc1IEwgMTE1LjY2Nzk2OSA5OS45OTYwOTQgTCAxNi4zMDA3ODEgOTkuOTk2MDk0IFogTSAxNi4zMDA3ODEgMjEuOTg0Mzc1ICIgZmlsbC1vcGFjaXR5PSIxIiBmaWxsLXJ1bGU9Im5vbnplcm8iLz48L2c+PC9nPjxnIHRyYW5zZm9ybT0ibWF0cml4KDEsIDAsIDAsIDEsIDEyMywgMzEpIj48ZyBjbGlwLXBhdGg9InVybCgjYjlmYmQyOTlhYykiPjxnIGZpbGw9IiMwMDAwMDAiIGZpbGwtb3BhY2l0eT0iMSI+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMS4yNDI0MzUsIDY2Ljc2OTc4MykiPjxnPjxwYXRoIGQ9Ik0gMzEuNjI1IC0zNi44NzUgTCAyMS4zNDM3NSAtMzYuODc1IEwgMjEuMzQzNzUgLTQwLjgyODEyNSBDIDIxLjM0Mzc1IC00MS4yMzQzNzUgMjEuMTk1MzEyIC00MS41OTM3NSAyMC45MDYyNSAtNDEuOTA2MjUgQyAyMC42MjUgLTQyLjIxODc1IDIwLjI4MTI1IC00Mi4zNzUgMTkuODc1IC00Mi4zNzUgTCAxNS42MDkzNzUgLTQyLjM3NSBDIDE1LjIwMzEyNSAtNDIuMzc1IDE0Ljg1MTU2MiAtNDIuMjE4NzUgMTQuNTYyNSAtNDEuOTA2MjUgQyAxNC4yODEyNSAtNDEuNTkzNzUgMTQuMTQwNjI1IC00MS4yMzQzNzUgMTQuMTQwNjI1IC00MC44MjgxMjUgTCAxNC4xNDA2MjUgLTMxLjkzNzUgQyAxNC4xNDA2MjUgLTMxLjUxOTUzMSAxNC4yODEyNSAtMzEuMTU2MjUgMTQuNTYyNSAtMzAuODQzNzUgQyAxNC44NTE1NjIgLTMwLjUzOTA2MiAxNS4yMDMxMjUgLTMwLjM5MDYyNSAxNS42MDkzNzUgLTMwLjM5MDYyNSBMIDIyLjU3ODEyNSAtMzAuMzkwNjI1IEMgMjguOTYwOTM4IC0zMC4yODUxNTYgMzIuMTU2MjUgLTI2Ljg3ODkwNiAzMi4xNTYyNSAtMjAuMTcxODc1IEwgMzIuMTU2MjUgLTkuNDM3NSBDIDMyLjE1NjI1IC0yLjYzMjgxMiAyOC45NjA5MzggMC43NjU2MjUgMjIuNTc4MTI1IDAuNzY1NjI1IEwgMTMuNDUzMTI1IDAuNzY1NjI1IEMgNy4wNTQ2ODggMC43NjU2MjUgMy44NTkzNzUgLTIuNjMyODEyIDMuODU5Mzc1IC05LjQzNzUgTCAzLjg1OTM3NSAtMTQuNjA5Mzc1IEwgMTQuMTQwNjI1IC0xNC42MDkzNzUgTCAxNC4xNDA2MjUgLTkuMDQ2ODc1IEMgMTQuMTQwNjI1IC04LjYyODkwNiAxNC4yODEyNSAtOC4yNjU2MjUgMTQuNTYyNSAtNy45NTMxMjUgQyAxNC44NTE1NjIgLTcuNjQ4NDM4IDE1LjIwMzEyNSAtNy41IDE1LjYwOTM3NSAtNy41IEwgMjAuNDA2MjUgLTcuNSBDIDIwLjgyMDMxMiAtNy41IDIxLjE3MTg3NSAtNy42NDg0MzggMjEuNDUzMTI1IC03Ljk1MzEyNSBDIDIxLjczNDM3NSAtOC4yNjU2MjUgMjEuODc1IC04LjYyODkwNiAyMS44NzUgLTkuMDQ2ODc1IEwgMjEuODc1IC0xOC44NTkzNzUgQyAyMS44NzUgLTE5LjI3MzQzOCAyMS43MzQzNzUgLTE5LjYzMjgxMiAyMS40NTMxMjUgLTE5LjkzNzUgQyAyMS4xNzE4NzUgLTIwLjI1IDIwLjgyMDMxMiAtMjAuNDA2MjUgMjAuNDA2MjUgLTIwLjQwNjI1IEwgMTMuNDUzMTI1IC0yMC40MDYyNSBDIDcuMDU0Njg4IC0yMC40MDYyNSAzLjg1OTM3NSAtMjMuODA0Njg4IDMuODU5Mzc1IC0zMC42MDkzNzUgTCAzLjg1OTM3NSAtNDAuNTkzNzUgQyAzLjg1OTM3NSAtNDcuMzk0NTMxIDcuMDU0Njg4IC01MC43OTY4NzUgMTMuNDUzMTI1IC01MC43OTY4NzUgTCAyMi4wMzEyNSAtNTAuNzk2ODc1IEMgMjguNDI1NzgxIC01MC43OTY4NzUgMzEuNjI1IC00Ny4zOTQ1MzEgMzEuNjI1IC00MC41OTM3NSBaIE0gMzEuNjI1IC0zNi44NzUgIi8+PC9nPjwvZz48L2c+PGcgZmlsbD0iIzAwMDAwMCIgZmlsbC1vcGFjaXR5PSIxIj48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg0MC42Njc3MTMsIDY2Ljc2OTc4MykiPjxnPjxwYXRoIGQ9Ik0gMjIuNSAtOC4xODc1IEwgMjIuNSAtMTUuOTIxODc1IEwgMzIuNzgxMjUgLTE1LjkyMTg3NSBMIDMyLjc4MTI1IC05LjQzNzUgQyAzMi43ODEyNSAtMi42MzI4MTIgMjkuNTgyMDMxIDAuNzY1NjI1IDIzLjE4NzUgMC43NjU2MjUgTCAxMy40NTMxMjUgMC43NjU2MjUgQyA3LjA1NDY4OCAwLjc2NTYyNSAzLjg1OTM3NSAtMi42MzI4MTIgMy44NTkzNzUgLTkuNDM3NSBMIDMuODU5Mzc1IC00MC41OTM3NSBDIDMuODU5Mzc1IC00Ny4zOTQ1MzEgNy4wNTQ2ODggLTUwLjc5Njg3NSAxMy40NTMxMjUgLTUwLjc5Njg3NSBMIDIzLjE4NzUgLTUwLjc5Njg3NSBDIDI5LjU4MjAzMSAtNTAuNzk2ODc1IDMyLjc4MTI1IC00Ny4zOTQ1MzEgMzIuNzgxMjUgLTQwLjU5Mzc1IEwgMzIuNzgxMjUgLTM1Ljg3NSBMIDIyLjUgLTM1Ljg3NSBMIDIyLjUgLTQxLjkwNjI1IEMgMjIuNSAtNDIuMzEyNSAyMi4zNTE1NjIgLTQyLjY3MTg3NSAyMi4wNjI1IC00Mi45ODQzNzUgQyAyMS43ODEyNSAtNDMuMjk2ODc1IDIxLjQzNzUgLTQzLjQ1MzEyNSAyMS4wMzEyNSAtNDMuNDUzMTI1IEwgMTYuMTU2MjUgLTQzLjQ1MzEyNSBDIDE1Ljc1IC00My40NTMxMjUgMTUuMzk4NDM4IC00My4yOTY4NzUgMTUuMTA5Mzc1IC00Mi45ODQzNzUgQyAxNC44MjgxMjUgLTQyLjY3MTg3NSAxNC42ODc1IC00Mi4zMTI1IDE0LjY4NzUgLTQxLjkwNjI1IEwgMTQuNjg3NSAtOC4xODc1IEMgMTQuNjg3NSAtNy43ODEyNSAxNC44MjgxMjUgLTcuNDIxODc1IDE1LjEwOTM3NSAtNy4xMDkzNzUgQyAxNS4zOTg0MzggLTYuODA0Njg4IDE1Ljc1IC02LjY1NjI1IDE2LjE1NjI1IC02LjY1NjI1IEwgMjEuMDMxMjUgLTYuNjU2MjUgQyAyMS40Mzc1IC02LjY1NjI1IDIxLjc4MTI1IC02LjgwNDY4OCAyMi4wNjI1IC03LjEwOTM3NSBDIDIyLjM1MTU2MiAtNy40MjE4NzUgMjIuNSAtNy43ODEyNSAyMi41IC04LjE4NzUgWiBNIDIyLjUgLTguMTg3NSAiLz48L2c+PC9nPjwvZz48ZyBmaWxsPSIjMDAwMDAwIiBmaWxsLW9wYWNpdHk9IjEiPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDgwLjA5Mjk5LCA2Ni43Njk3ODMpIj48Zz48cGF0aCBkPSJNIDE0LjY4NzUgLTUwLjAxNTYyNSBMIDE0LjY4NzUgMCBMIDMuODU5Mzc1IDAgTCAzLjg1OTM3NSAtNTAuMDE1NjI1IFogTSAxNC42ODc1IC01MC4wMTU2MjUgIi8+PC9nPjwvZz48L2c+PGcgZmlsbD0iIzAwMDAwMCIgZmlsbC1vcGFjaXR5PSIxIj48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxMDIuOTc1MzAzLCA2Ni43Njk3ODMpIj48Zz48cGF0aCBkPSJNIDE0LjY4NzUgLTguOTY4NzUgTCAyNi42NzE4NzUgLTguOTY4NzUgTCAyNi42NzE4NzUgMCBMIDMuODU5Mzc1IDAgTCAzLjg1OTM3NSAtNTAuMDE1NjI1IEwgMjYuNjcxODc1IC01MC4wMTU2MjUgTCAyNi42NzE4NzUgLTQxLjIwMzEyNSBMIDE0LjY4NzUgLTQxLjIwMzEyNSBMIDE0LjY4NzUgLTI5LjQ1MzEyNSBMIDI1LjkwNjI1IC0yOS40NTMxMjUgTCAyNS45MDYyNSAtMjAuOTUzMTI1IEwgMTQuNjg3NSAtMjAuOTUzMTI1IFogTSAxNC42ODc1IC04Ljk2ODc1ICIvPjwvZz48L2c+PC9nPjxnIGZpbGw9IiMwMDAwMDAiIGZpbGwtb3BhY2l0eT0iMSI+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTM2LjA2MTcwMSwgNjYuNzY5NzgzKSI+PGc+PHBhdGggZD0iTSAzMi41NDY4NzUgMCBMIDIxLjcxODc1IDAgTCAyMS43MTg3NSAtNDEuNTE1NjI1IEMgMjEuNzE4NzUgLTQxLjkyOTY4OCAyMS41NzgxMjUgLTQyLjI4OTA2MiAyMS4yOTY4NzUgLTQyLjU5Mzc1IEMgMjEuMDE1NjI1IC00Mi45MDYyNSAyMC42NjQwNjIgLTQzLjA2MjUgMjAuMjUgLTQzLjA2MjUgTCAxNi4wNzgxMjUgLTQzLjA2MjUgQyAxNS42NzE4NzUgLTQzLjA2MjUgMTUuMzIwMzEyIC00Mi45MDYyNSAxNS4wMzEyNSAtNDIuNTkzNzUgQyAxNC43NSAtNDIuMjg5MDYyIDE0LjYwOTM3NSAtNDEuOTI5Njg4IDE0LjYwOTM3NSAtNDEuNTE1NjI1IEwgMTQuNjA5Mzc1IDAgTCAzLjc4MTI1IDAgTCAzLjc4MTI1IC00MC41OTM3NSBDIDMuNzgxMjUgLTQ3LjM5NDUzMSA2Ljk3NjU2MiAtNTAuNzk2ODc1IDEzLjM3NSAtNTAuNzk2ODc1IEwgMjIuOTY4NzUgLTUwLjc5Njg3NSBDIDI5LjM1MTU2MiAtNTAuNzk2ODc1IDMyLjU0Njg3NSAtNDcuMzk0NTMxIDMyLjU0Njg3NSAtNDAuNTkzNzUgWiBNIDMyLjU0Njg3NSAwICIvPjwvZz48L2c+PC9nPjxnIGZpbGw9IiMwMDAwMDAiIGZpbGwtb3BhY2l0eT0iMSI+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTc2LjAyODEwNiwgNjYuNzY5NzgzKSI+PGc+PHBhdGggZD0iTSAyMi41IC04LjE4NzUgTCAyMi41IC0xNS45MjE4NzUgTCAzMi43ODEyNSAtMTUuOTIxODc1IEwgMzIuNzgxMjUgLTkuNDM3NSBDIDMyLjc4MTI1IC0yLjYzMjgxMiAyOS41ODIwMzEgMC43NjU2MjUgMjMuMTg3NSAwLjc2NTYyNSBMIDEzLjQ1MzEyNSAwLjc2NTYyNSBDIDcuMDU0Njg4IDAuNzY1NjI1IDMuODU5Mzc1IC0yLjYzMjgxMiAzLjg1OTM3NSAtOS40Mzc1IEwgMy44NTkzNzUgLTQwLjU5Mzc1IEMgMy44NTkzNzUgLTQ3LjM5NDUzMSA3LjA1NDY4OCAtNTAuNzk2ODc1IDEzLjQ1MzEyNSAtNTAuNzk2ODc1IEwgMjMuMTg3NSAtNTAuNzk2ODc1IEMgMjkuNTgyMDMxIC01MC43OTY4NzUgMzIuNzgxMjUgLTQ3LjM5NDUzMSAzMi43ODEyNSAtNDAuNTkzNzUgTCAzMi43ODEyNSAtMzUuODc1IEwgMjIuNSAtMzUuODc1IEwgMjIuNSAtNDEuOTA2MjUgQyAyMi41IC00Mi4zMTI1IDIyLjM1MTU2MiAtNDIuNjcxODc1IDIyLjA2MjUgLTQyLjk4NDM3NSBDIDIxLjc4MTI1IC00My4yOTY4NzUgMjEuNDM3NSAtNDMuNDUzMTI1IDIxLjAzMTI1IC00My40NTMxMjUgTCAxNi4xNTYyNSAtNDMuNDUzMTI1IEMgMTUuNzUgLTQzLjQ1MzEyNSAxNS4zOTg0MzggLTQzLjI5Njg3NSAxNS4xMDkzNzUgLTQyLjk4NDM3NSBDIDE0LjgyODEyNSAtNDIuNjcxODc1IDE0LjY4NzUgLTQyLjMxMjUgMTQuNjg3NSAtNDEuOTA2MjUgTCAxNC42ODc1IC04LjE4NzUgQyAxNC42ODc1IC03Ljc4MTI1IDE0LjgyODEyNSAtNy40MjE4NzUgMTUuMTA5Mzc1IC03LjEwOTM3NSBDIDE1LjM5ODQzOCAtNi44MDQ2ODggMTUuNzUgLTYuNjU2MjUgMTYuMTU2MjUgLTYuNjU2MjUgTCAyMS4wMzEyNSAtNi42NTYyNSBDIDIxLjQzNzUgLTYuNjU2MjUgMjEuNzgxMjUgLTYuODA0Njg4IDIyLjA2MjUgLTcuMTA5Mzc1IEMgMjIuMzUxNTYyIC03LjQyMTg3NSAyMi41IC03Ljc4MTI1IDIyLjUgLTguMTg3NSBaIE0gMjIuNSAtOC4xODc1ICIvPjwvZz48L2c+PC9nPjxnIGZpbGw9IiMwMDAwMDAiIGZpbGwtb3BhY2l0eT0iMSI+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjE1LjQ1MzM4MywgNjYuNzY5NzgzKSI+PGc+PHBhdGggZD0iTSAxNC42ODc1IC04Ljk2ODc1IEwgMjYuNjcxODc1IC04Ljk2ODc1IEwgMjYuNjcxODc1IDAgTCAzLjg1OTM3NSAwIEwgMy44NTkzNzUgLTUwLjAxNTYyNSBMIDI2LjY3MTg3NSAtNTAuMDE1NjI1IEwgMjYuNjcxODc1IC00MS4yMDMxMjUgTCAxNC42ODc1IC00MS4yMDMxMjUgTCAxNC42ODc1IC0yOS40NTMxMjUgTCAyNS45MDYyNSAtMjkuNDUzMTI1IEwgMjUuOTA2MjUgLTIwLjk1MzEyNSBMIDE0LjY4NzUgLTIwLjk1MzEyNSBaIE0gMTQuNjg3NSAtOC45Njg3NSAiLz48L2c+PC9nPjwvZz48ZyBmaWxsPSIjMDAwMDAwIiBmaWxsLW9wYWNpdHk9IjEiPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDI0OC41Mzk3ODEsIDY2Ljc2OTc4MykiPjxnPjxwYXRoIGQ9Ik0gMzEuNjI1IC0zNi44NzUgTCAyMS4zNDM3NSAtMzYuODc1IEwgMjEuMzQzNzUgLTQwLjgyODEyNSBDIDIxLjM0Mzc1IC00MS4yMzQzNzUgMjEuMTk1MzEyIC00MS41OTM3NSAyMC45MDYyNSAtNDEuOTA2MjUgQyAyMC42MjUgLTQyLjIxODc1IDIwLjI4MTI1IC00Mi4zNzUgMTkuODc1IC00Mi4zNzUgTCAxNS42MDkzNzUgLTQyLjM3NSBDIDE1LjIwMzEyNSAtNDIuMzc1IDE0Ljg1MTU2MiAtNDIuMjE4NzUgMTQuNTYyNSAtNDEuOTA2MjUgQyAxNC4yODEyNSAtNDEuNTkzNzUgMTQuMTQwNjI1IC00MS4yMzQzNzUgMTQuMTQwNjI1IC00MC44MjgxMjUgTCAxNC4xNDA2MjUgLTMxLjkzNzUgQyAxNC4xNDA2MjUgLTMxLjUxOTUzMSAxNC4yODEyNSAtMzEuMTU2MjUgMTQuNTYyNSAtMzAuODQzNzUgQyAxNC44NTE1NjIgLTMwLjUzOTA2MiAxNS4yMDMxMjUgLTMwLjM5MDYyNSAxNS42MDkzNzUgLTMwLjM5MDYyNSBMIDIyLjU3ODEyNSAtMzAuMzkwNjI1IEMgMjguOTYwOTM4IC0zMC4yODUxNTYgMzIuMTU2MjUgLTI2Ljg3ODkwNiAzMi4xNTYyNSAtMjAuMTcxODc1IEwgMzIuMTU2MjUgLTkuNDM3NSBDIDMyLjE1NjI1IC0yLjYzMjgxMiAyOC45NjA5MzggMC43NjU2MjUgMjIuNTc4MTI1IDAuNzY1NjI1IEwgMTMuNDUzMTI1IDAuNzY1NjI1IEMgNy4wNTQ2ODggMC43NjU2MjUgMy44NTkzNzUgLTIuNjMyODEyIDMuODU5Mzc1IC05LjQzNzUgTCAzLjg1OTM3NSAtMTQuNjA5Mzc1IEwgMTQuMTQwNjI1IC0xNC42MDkzNzUgTCAxNC4xNDA2MjUgLTkuMDQ2ODc1IEMgMTQuMTQwNjI1IC04LjYyODkwNiAxNC4yODEyNSAtOC4yNjU2MjUgMTQuNTYyNSAtNy45NTMxMjUgQyAxNC44NTE1NjIgLTcuNjQ4NDM4IDE1LjIwMzEyNSAtNy41IDE1LjYwOTM3NSAtNy41IEwgMjAuNDA2MjUgLTcuNSBDIDIwLjgyMDMxMiAtNy41IDIxLjE3MTg3NSAtNy42NDg0MzggMjEuNDUzMTI1IC03Ljk1MzEyNSBDIDIxLjczNDM3NSAtOC4yNjU2MjUgMjEuODc1IC04LjYyODkwNiAyMS44NzUgLTkuMDQ2ODc1IEwgMjEuODc1IC0xOC44NTkzNzUgQyAyMS44NzUgLTE5LjI3MzQzOCAyMS43MzQzNzUgLTE5LjYzMjgxMiAyMS40NTMxMjUgLTE5LjkzNzUgQyAyMS4xNzE4NzUgLTIwLjI1IDIwLjgyMDMxMiAtMjAuNDA2MjUgMjAuNDA2MjUgLTIwLjQwNjI1IEwgMTMuNDUzMTI1IC0yMC40MDYyNSBDIDcuMDU0Njg4IC0yMC40MDYyNSAzLjg1OTM3NSAtMjMuODA0Njg4IDMuODU5Mzc1IC0zMC42MDkzNzUgTCAzLjg1OTM3NSAtNDAuNTkzNzUgQyAzLjg1OTM3NSAtNDcuMzk0NTMxIDcuMDU0Njg4IC01MC43OTY4NzUgMTMuNDUzMTI1IC01MC43OTY4NzUgTCAyMi4wMzEyNSAtNTAuNzk2ODc1IEMgMjguNDI1NzgxIC01MC43OTY4NzUgMzEuNjI1IC00Ny4zOTQ1MzEgMzEuNjI1IC00MC41OTM3NSBaIE0gMzEuNjI1IC0zNi44NzUgIi8+PC9nPjwvZz48L2c+PC9nPjwvZz48L3N2Zz4=" alt="eSCIENCES">
+  <div class="meta">S1 · FMTTN · Numérique</div>
+  <div class="title-wrap">
+    <div>
+      <div class="kicker">Avant les défis Code Challenge</div>
+      <h1 class="big">Découvre<br>la carte <span class="hl">micro:bit</span></h1>
+      <p class="subtitle">La carte, l’éditeur <b>MakeCode</b> et les défis : tout pour <span class="neon">bien démarrer</span>.</p>
+    </div>
+    <div class="title-board"><div class="mb" id="mb-title" style="--w:430px"></div></div>
+  </div>
+  <div class="title-foot"><span>Formation numérique · 1re secondaire · Seul ou à deux · ±45 min</span><span class="cc">CC BY-NC-SA</span></div>
+</section>
+
+<!-- 2 · TA MISSION -->
+<section class="slide" data-name="Ta mission" hidden>
+  <div class="head"><span class="tag">Ta mission</span></div>
+  <h2>Trois étapes, à ton rythme</h2>
+  <div class="steps3">
+    <div class="box"><span class="n">1</span><h3>La carte</h3><p>Ce qu’elle contient et ce qu’elle sait faire.</p></div>
+    <div class="box"><span class="n">2</span><h3>MakeCode</h3><p>L’éditeur pour la programmer avec des blocs.</p></div>
+    <div class="box last"><span class="n">3</span><h3>Les défis</h3><p>12 défis Code Challenge, du plus simple au plus corsé.</p></div>
+  </div>
+  <div class="box soft" style="display:flex;flex-direction:column;gap:14px">
+    <span class="label">Sur ta table</span>
+    <div class="kit">
+      <span><svg viewBox="0 0 26 26"><rect x="2" y="4" width="22" height="18" rx="3" fill="#23262D"/><g fill="#FF3B30"><rect x="8" y="9" width="1.6" height="3"/><rect x="12.2" y="9" width="1.6" height="3"/><rect x="16.4" y="9" width="1.6" height="3"/><rect x="10" y="14" width="1.6" height="3"/><rect x="14.4" y="14" width="1.6" height="3"/></g><rect x="4" y="19" width="18" height="3" fill="#D9A93B"/></svg>Une carte micro:bit</span>
+      <span><svg viewBox="0 0 26 26" fill="none" stroke="#1B1030" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="7" height="6" rx="1.5"/><path d="M6.5 9v5c0 4 3 6 7 6h3"/><rect x="16.5" y="17" width="7" height="6" rx="1.5"/></svg>Un câble USB</span>
+      <span><svg viewBox="0 0 26 26" fill="none" stroke="#1B1030" stroke-width="2" stroke-linejoin="round"><rect x="4" y="5" width="18" height="12" rx="2"/><path d="M1.5 21h23"/></svg>Un ordinateur</span>
+    </div>
+    <p class="small">Avance avec la flèche <kbd>→</kbd>. Fais chaque petite activité avant de passer à la suite.</p>
+  </div>
+</section>
+
+<!-- 3 · C'EST QUOI ? -->
+<section class="slide" data-name="C'est quoi ?" hidden>
+  <div class="head"><span class="tag">La carte</span></div>
+  <h2>Un mini-ordinateur <span class="neon">de poche</span></h2>
+  <div class="chain">
+    <div class="box e"><b>Entrées</b><span>Elle <b>capte</b> : boutons, lumière, mouvement, son…</span></div>
+    <div class="arr">→</div>
+    <div class="box t"><b>Processeur</b><span>Il <b>décide</b> en suivant ton programme.</span></div>
+    <div class="arr">→</div>
+    <div class="box s"><b>Sorties</b><span>Elle <b>agit</b> : allume des LED, joue un son…</span></div>
+  </div>
+  <div class="head" style="margin-top:4px"><span class="tag do">À toi</span><span class="lead" style="font-size:22px">Entrée ou sortie ?</span><span class="counter" id="sort-score" style="margin-left:auto"></span></div>
+  <div class="sort" id="sort"></div>
+</section>
+
+<!-- 4 · EXPLORE LA CARTE -->
+<section class="slide" data-name="Explore la carte" hidden>
+  <div class="head"><span class="tag do">Explore</span><span class="pill" id="ex-count">0 / 14 découvertes</span></div>
+  <div class="explore">
+    <div class="board-wrap">
+      <div class="toggle"><button class="btn on" id="face-av">Face avant</button><button class="btn" id="face-ar">Face arrière</button></div>
+      <svg id="board-av" viewBox="0 0 600 480" aria-label="Face avant de la carte">
+        <rect x="20" y="20" width="560" height="440" rx="34" fill="#23262D"/>
+        <rect x="270" y="52" width="60" height="30" rx="15" fill="none" stroke="#D9A93B" stroke-width="5"/>
+        <rect x="352" y="61" width="9" height="13" rx="2" fill="#FF3B30" opacity=".85"/>
+        <g id="av-leds"></g>
+        <rect x="48" y="186" width="74" height="74" rx="6" fill="#C9CCD3"/><circle cx="85" cy="223" r="22" fill="#14161A"/>
+        <text x="85" y="170" fill="#fff" font-family="Poppins" font-weight="700" font-size="26" text-anchor="middle">A</text>
+        <rect x="478" y="186" width="74" height="74" rx="6" fill="#C9CCD3"/><circle cx="515" cy="223" r="22" fill="#14161A"/>
+        <text x="515" y="170" fill="#fff" font-family="Poppins" font-weight="700" font-size="26" text-anchor="middle">B</text>
+        <g id="av-edge"></g>
+        <!-- zones cliquables -->
+        <rect class="hs" data-id="leds" x="185" y="100" width="230" height="230"/>
+        <rect class="hs" data-id="a" x="38" y="142" width="94" height="128"/>
+        <rect class="hs" data-id="b" x="468" y="142" width="94" height="128"/>
+        <rect class="hs" data-id="logo" x="258" y="40" width="84" height="54"/>
+        <rect class="hs" data-id="miclight" x="344" y="50" width="26" height="36"/>
+        <rect class="hs" data-id="pins" x="30" y="350" width="540" height="104"/>
+      </svg>
+      <svg id="board-ar" viewBox="0 0 600 480" aria-label="Face arrière de la carte" hidden>
+        <rect x="20" y="20" width="560" height="440" rx="34" fill="#2A2D35"/>
+        <!-- antenne -->
+        <path d="M60 60h40v20h-30v20h30v20h-30v20h40" fill="none" stroke="#D9A93B" stroke-width="4"/>
+        <!-- USB -->
+        <rect x="262" y="20" width="76" height="40" rx="4" fill="#B9BEC7" stroke="#8C929C" stroke-width="2"/><rect x="278" y="32" width="44" height="14" rx="3" fill="#6E747E"/>
+        <!-- reset -->
+        <rect x="200" y="30" width="34" height="26" rx="4" fill="#C9CCD3"/><circle cx="217" cy="43" r="8" fill="#14161A"/>
+        <!-- batterie -->
+        <rect x="430" y="28" width="68" height="40" rx="4" fill="#F1EEE6" stroke="#B8B2A2" stroke-width="2"/><rect x="442" y="38" width="16" height="20" fill="#B8B2A2"/><rect x="470" y="38" width="16" height="20" fill="#B8B2A2"/>
+        <!-- micro -->
+        <rect x="288" y="96" width="24" height="16" rx="3" fill="#9AA0AA"/><circle cx="300" cy="104" r="3" fill="#2A2D35"/>
+        <!-- processeur -->
+        <g transform="translate(250 160)"><rect width="100" height="100" rx="6" fill="#111216"/>
+          <g fill="#9AA0AA" id="pins-cpu"></g>
+          <circle cx="16" cy="16" r="4" fill="#3A3D45"/></g>
+        <!-- accéléromètre / boussole -->
+        <rect x="404" y="188" width="50" height="50" rx="4" fill="#111216"/><circle cx="414" cy="198" r="3" fill="#3A3D45"/>
+        <!-- haut-parleur -->
+        <circle cx="140" cy="230" r="44" fill="#111216"/><circle cx="140" cy="230" r="30" fill="none" stroke="#3A3D45" stroke-width="3"/><circle cx="140" cy="230" r="14" fill="#3A3D45"/>
+        <g id="ar-edge"></g>
+        <rect class="hs" data-id="usb" x="252" y="16" width="96" height="54"/>
+        <rect class="hs" data-id="reset" x="188" y="20" width="58" height="46"/>
+        <rect class="hs" data-id="batt" x="420" y="18" width="88" height="60"/>
+        <rect class="hs" data-id="mic" x="276" y="86" width="48" height="36"/>
+        <rect class="hs" data-id="cpu" x="238" y="148" width="124" height="124"/>
+        <rect class="hs" data-id="accel" x="392" y="176" width="74" height="74"/>
+        <rect class="hs" data-id="speaker" x="88" y="178" width="104" height="104"/>
+        <rect class="hs" data-id="radio" x="44" y="46" width="100" height="112"/>
+      </svg>
+    </div>
+    <div class="info">
+      <div class="box" id="ex-info" style="display:flex;flex-direction:column;gap:12px;min-height:250px">
+        <h3>Clique sur la carte</h3>
+        <p>Chaque partie a un rôle. Explore les deux faces : il y a <b>14 éléments</b> à découvrir.</p>
+      </div>
+      <div class="found" id="ex-found" aria-hidden="true"></div>
+      <p class="small">Prends aussi ta vraie carte : retrouve chaque élément dessus.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 5 · V1 OU V2 -->
+<section class="slide" data-name="V1 ou V2 ?" hidden>
+  <div class="head"><span class="tag do">Ta carte</span></div>
+  <h2>Ta carte : V1 ou V2 ?</h2>
+  <p class="lead">Il existe deux versions. La <b>V2</b> a en plus un <b>haut-parleur</b> et un <b>microphone</b>.<br>Retourne ta carte et regarde bien.</p>
+  <div class="vzone">
+    <div class="box vcard">
+      <svg viewBox="0 0 260 210" aria-hidden="true"><rect x="10" y="10" width="240" height="190" rx="18" fill="#2A2D35"/><circle cx="80" cy="100" r="34" fill="#111216"/><circle cx="80" cy="100" r="22" fill="none" stroke="#3A3D45" stroke-width="3"/><circle cx="80" cy="100" r="9" fill="#3A3D45"/><rect x="140" y="72" width="56" height="56" rx="5" fill="#111216"/><rect x="20" y="168" width="220" height="24" fill="#D9A93B"/>
+        <circle cx="80" cy="100" r="46" fill="none" stroke="#D4FF3D" stroke-width="5" stroke-dasharray="9 7"/></svg>
+      <p class="lead" style="font-size:23px">Vois-tu un <b>petit haut-parleur rond et noir</b> au dos ?</p>
+      <div class="toggle"><button class="btn" data-v="2">Oui</button><button class="btn" data-v="1">Non</button></div>
+    </div>
+    <div class="box soft" id="v-res" style="display:flex;flex-direction:column;gap:12px">
+      <span class="label">Résultat</span>
+      <p class="vres">Réponds à la question pour savoir quelle carte tu as.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 6 · DE L'ORDI À LA CARTE -->
+<section class="slide" data-name="De l'ordi à la carte" hidden>
+  <div class="head"><span class="tag">Comment ça marche ?</span></div>
+  <h2>De l’ordinateur à la carte</h2>
+  <div class="flow">
+    <div class="box"><svg viewBox="0 0 120 96" aria-hidden="true"><rect x="10" y="8" width="100" height="64" rx="6" fill="#fff" stroke="#1B1030" stroke-width="3"/><rect x="22" y="22" width="38" height="12" rx="3" fill="#00AA00"/><rect x="30" y="36" width="44" height="12" rx="3" fill="#1E90FF"/><rect x="22" y="50" width="30" height="10" rx="3" fill="#00AA00"/><path d="M2 84h116" stroke="#1B1030" stroke-width="4" stroke-linecap="round"/></svg>
+      <b>1. J’écris</b><span>Je crée mon programme dans <b>MakeCode</b>, dans le navigateur.</span></div>
+    <div class="arr">→</div>
+    <div class="box"><svg viewBox="0 0 120 96" aria-hidden="true"><rect x="38" y="10" width="44" height="30" rx="8" fill="#5B3FB8"/><path d="M50 22l10 10 10-10M60 32V14" stroke="#fff" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M60 46v14c0 10 8 14 18 14h22" stroke="#1B1030" stroke-width="4" fill="none" stroke-linecap="round"/><rect x="98" y="66" width="16" height="16" rx="3" fill="#B9BEC7" stroke="#1B1030" stroke-width="2"/></svg>
+      <b>2. J’envoie</b><span>Je clique sur <b>Télécharger</b>. Le câble USB transfère le programme.</span></div>
+    <div class="arr">→</div>
+    <div class="box"><div class="mb" id="mb-flow" style="--w:118px;margin:2px 0 6px"></div>
+      <b>3. La carte exécute</b><span>Le programme tourne sur la carte, sans l’ordinateur.</span></div>
+  </div>
+  <div class="box" style="display:flex;flex-direction:column;gap:12px">
+    <p class="lead" style="font-size:23px"><b>Question :</b> tu débranches ta carte, puis tu la rebranches. Ton programme…</p>
+    <div class="toggle" id="mem-q"><button class="btn" data-ok="0">a disparu</button><button class="btn" data-ok="1">est toujours là</button></div>
+    <p class="feedback" id="mem-fb"></p>
+  </div>
+</section>
+
+<!-- 7 · L'INTERFACE MAKECODE -->
+<section class="slide" data-name="L'interface MakeCode" hidden>
+  <div class="head"><span class="tag do">MakeCode</span><span class="pill">makecode.microbit.org</span></div>
+  <div class="mc-zone">
+    <div class="mc" id="mc">
+      <div class="top"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9H3z"/></svg>MakeCode
+        <div class="lang"><span class="on">Blocs</span><span>JavaScript</span><span>Python</span></div></div>
+      <div class="sim"><div class="mb" id="mb-mc" style="--w:180px"></div><div class="simctl"><i>▶</i><i>■</i><i>↻</i><i>♪</i></div></div>
+      <div class="tbx">
+        <div class="search">Rechercher…</div>
+        <div class="cat" style="--c:var(--m-base)"><i></i>Base</div>
+        <div class="cat" style="--c:var(--m-in)"><i></i>Entrée</div>
+        <div class="cat" style="--c:var(--m-mus)"><i></i>Musique</div>
+        <div class="cat" style="--c:var(--m-led)"><i></i>LED</div>
+        <div class="cat" style="--c:var(--m-radio)"><i></i>Radio</div>
+        <div class="cat" style="--c:var(--m-loop)"><i></i>Boucles</div>
+        <div class="cat" style="--c:var(--m-logic)"><i></i>Logique</div>
+        <div class="cat" style="--c:var(--m-var)"><i></i>Variables</div>
+        <div class="cat" style="--c:var(--m-math)"><i></i>Maths</div>
+      </div>
+      <div class="ws">
+        <div class="script"><div class="sbc" style="--b:var(--m-base)"><div class="sb arm-top ev">au démarrage</div><div class="mouth"><div class="bar"></div><div class="inner"></div></div><div class="sb arm-end infini"></div></div></div>
+        <div class="script"><div class="sbc" style="--b:var(--m-base)"><div class="sb arm-top ev">toujours</div><div class="mouth"><div class="bar"></div><div class="inner"></div></div><div class="sb arm-end infini"></div></div></div>
+      </div>
+      <div class="bot"><div class="dl">⬇ Télécharger</div><div class="name"><span>Sans titre</span><span>💾</span></div><div class="zoom"><i>↶</i><i>↷</i><i>−</i><i>+</i></div></div>
+      <!-- zones -->
+      <button class="zone" data-z="sim" style="left:4px;top:50px;width:222px;height:364px"><span class="nb">1</span></button>
+      <button class="zone" data-z="tbx" style="left:232px;top:50px;width:164px;height:364px"><span class="nb">2</span></button>
+      <button class="zone" data-z="ws" style="left:402px;top:50px;width:394px;height:364px"><span class="nb">3</span></button>
+      <button class="zone" data-z="dl" style="left:6px;top:422px;width:220px;height:44px"><span class="nb">4</span></button>
+      <button class="zone" data-z="name" style="left:230px;top:423px;width:212px;height:42px"><span class="nb">5</span></button>
+      <button class="zone" data-z="lang" style="left:288px;top:4px;width:224px;height:38px"><span class="nb">6</span></button>
+    </div>
+    <div class="quest">
+      <span class="label">Où se trouve…</span>
+      <p class="ask" id="mc-ask"></p>
+      <p class="feedback" id="mc-fb"></p>
+      <ol class="legend" id="mc-legend"></ol>
+    </div>
+  </div>
+</section>
+
+<!-- 8 · LES MENUS DE BLOCS -->
+<section class="slide" data-name="Les menus de blocs" hidden>
+  <div class="head"><span class="tag do">Les blocs</span><div class="dots" id="menu-dots" style="margin-left:auto"></div></div>
+  <h2>Chaque menu a <span class="neon">sa couleur</span></h2>
+  <div class="menus-zone">
+    <div class="toolbox" id="menu-tbx"></div>
+    <div class="col">
+      <p class="lead" style="font-size:23px">Dans quel menu se cache ce bloc ? Clique sur le bon menu.</p>
+      <div class="which-blk" id="menu-blk"></div>
+      <p class="feedback" id="menu-fb"></p>
+      <div class="box soft" id="menu-tip" hidden><p class="lead" style="font-size:21px">Astuce : <b>la couleur du bloc = la couleur de son menu.</b> Sur les fiches défis, la case « Blocs utiles » te montre ces menus.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 9 · AU DÉMARRAGE OU TOUJOURS -->
+<section class="slide" data-name="Au démarrage ou toujours ?" hidden>
+  <div class="head"><span class="tag do">Les blocs</span></div>
+  <h2>« au démarrage » ou « toujours » ?</h2>
+  <div class="loop-zone">
+    <div class="box">
+      <h3>Une seule fois</h3>
+      <div class="script"><div class="sbc" style="--b:var(--m-base)"><div class="sb arm-top ev">au démarrage</div><div class="mouth"><div class="bar"></div><div class="inner">
+        <div class="sb ln" id="d-l1">montrer l’icône <span class="ico" data-p="heart"></span></div>
+      </div></div><div class="sb arm-end infini"></div></div></div>
+      <p>S’exécute une fois, quand la carte s’allume.</p>
+      <button class="btn primary" id="run-start">▶ Tester</button>
+    </div>
+    <div class="box">
+      <h3>En boucle, à l’infini</h3>
+      <div class="script" style="--fs:17px"><div class="sbc" style="--b:var(--m-base)"><div class="sb arm-top ev">toujours</div><div class="mouth"><div class="bar"></div><div class="inner">
+        <div class="sb ln" id="t-l1">montrer l’icône <span class="ico" data-p="heart"></span></div>
+        <div class="sb ln" id="t-l2">pause (ms) <button class="sb-num" id="t-ms" title="Clique pour changer">500</button></div>
+        <div class="sb ln" id="t-l3">montrer l’icône <span class="ico" data-p="small"></span></div>
+        <div class="sb ln" id="t-l4">pause (ms) <span class="sb-num" id="t-ms2">500</span></div>
+      </div></div><div class="sb arm-end infini"></div></div></div>
+      <p>Clique sur <b>500</b> pour changer la durée. <b>1000 ms = 1 seconde.</b></p>
+      <button class="btn primary" id="run-loop">▶ Tester</button>
+    </div>
+    <div class="simcol"><div class="mb" id="mb-loop" style="--w:260px"></div><button class="btn" id="run-stop">■ Arrêter</button></div>
+  </div>
+</section>
+
+<!-- 10 · TON PREMIER PROGRAMME -->
+<section class="slide" data-name="Ton premier programme" hidden>
+  <div class="head"><span class="tag do">Sur ta carte</span><span class="pill" id="first-count">0 / 7</span></div>
+  <h2>Ton premier programme</h2>
+  <div class="first-zone">
+    <ol class="checks" id="checks">
+      <li><label><input type="checkbox"><span class="n">1</span><span>Ouvre <b>makecode.microbit.org</b> dans le navigateur.</span></label></li>
+      <li><label><input type="checkbox"><span class="n">2</span><span>Clique sur <b>Nouveau projet</b> et donne-lui ton prénom.</span></label></li>
+      <li><label><input type="checkbox"><span class="n">3</span><span>Dans <b>Base</b>, glisse <span class="blk-name">« afficher texte »</span> dans <span class="blk-name">« toujours »</span>.</span></label></li>
+      <li><label><input type="checkbox"><span class="n">4</span><span>Remplace « Hello! » par ton prénom. Regarde le <b>simulateur</b>.</span></label></li>
+      <li><label><input type="checkbox"><span class="n">5</span><span>Branche ta carte à l’ordinateur avec le <b>câble USB</b>.</span></label></li>
+      <li><label><input type="checkbox"><span class="n">6</span><span>Clique sur <b>Télécharger</b>. La 1re fois, choisis ta carte dans la liste et clique sur <b>Connecter</b>.</span></label></li>
+      <li><label><input type="checkbox"><span class="n">7</span><span>Ton prénom défile sur ta vraie carte ?</span></label></li>
+    </ol>
+    <div class="col">
+      <div class="name-in"><label for="pr">Ton prénom :</label><input id="pr" maxlength="14" autocomplete="off" placeholder="LOUNA"></div>
+      <div class="script" style="--fs:20px"><div class="sbc" style="--b:var(--m-base)"><div class="sb arm-top ev">toujours</div><div class="mouth"><div class="bar"></div><div class="inner">
+        <div class="sb">afficher texte <span class="sb-txt" id="pr-out">"Hello!"</span></div>
+      </div></div><div class="sb arm-end infini"></div></div></div>
+      <p class="feedback" id="pr-fb"></p>
+      <details class="help box"><summary>Ça ne marche pas ?</summary>
+        <ul>
+          <li>Vérifie le câble : bien enfoncé des deux côtés.</li>
+          <li>Un fichier <b>.hex</b> s’est téléchargé ? Glisse-le sur le lecteur <b>MICROBIT</b> dans l’explorateur.</li>
+          <li>Appuie sur le bouton <b>reset</b> au dos de la carte.</li>
+          <li>Toujours rien ? Lève la main.</li>
+        </ul>
+      </details>
+      <p class="feedback ok" id="first-ok"></p>
+    </div>
+  </div>
+</section>
+
+<!-- 11 · LES ÉVÉNEMENTS -->
+<section class="slide" data-name="Les événements" hidden>
+  <div class="head"><span class="tag do">Les blocs</span></div>
+  <h2>Quand il se passe <span class="neon">quelque chose</span>…</h2>
+  <div class="ev-zone">
+    <div class="col" style="gap:18px">
+      <p class="lead" style="font-size:22px">Un <b>événement</b>, c’est une action sur la carte : un bouton pressé, la carte secouée… Le programme <b>attend</b>, puis il réagit. Ces blocs sont dans le menu <b style="color:var(--m-in)">Entrée</b>.</p>
+      <div class="ev-scripts script" style="--fs:18px">
+        <div class="sbc" style="--b:var(--m-in)" id="ev-a"><div class="sb arm-top ev ln">quand le bouton <span class="sb-dd">A</span> est pressé</div><div class="mouth"><div class="bar"></div><div class="inner">
+          <div class="sb" style="--b:var(--m-base)">montrer l’icône <span class="ico" data-p="yes"></span></div></div></div><div class="sb arm-end infini"></div></div>
+        <div class="sbc" style="--b:var(--m-in)" id="ev-b"><div class="sb arm-top ev ln">quand le bouton <span class="sb-dd">B</span> est pressé</div><div class="mouth"><div class="bar"></div><div class="inner">
+          <div class="sb" style="--b:var(--m-base)">montrer l’icône <span class="ico" data-p="no"></span></div></div></div><div class="sb arm-end infini"></div></div>
+        <div class="sbc" style="--b:var(--m-in)" id="ev-s"><div class="sb arm-top ev ln">lorsque <span class="sb-dd">secouer</span></div><div class="mouth"><div class="bar"></div><div class="inner">
+          <div class="sb" style="--b:var(--m-base)">effacer l’écran</div></div></div><div class="sb arm-end infini"></div></div>
+      </div>
+    </div>
+    <div class="ev-sim">
+      <span class="label">Teste : clique sur A, sur B, puis secoue</span>
+      <div class="mb" id="mb-ev" style="--w:320px"></div>
+      <button class="btn primary" id="ev-shake">Secouer la carte</button>
+    </div>
+  </div>
+</section>
+
+<!-- 12 · DESSINER AVEC LES LED -->
+<section class="slide" data-name="Dessiner avec les LED" hidden>
+  <div class="head"><span class="tag do">Les blocs</span></div>
+  <h2>Dessine avec les 25 LED</h2>
+  <div class="draw-zone">
+    <div class="script" style="--fs:20px">
+      <div class="sb" style="flex-direction:column;align-items:flex-start;gap:10px;padding-top:10px">montrer LEDs<div class="ledgrid" id="ledgrid"></div></div>
+    </div>
+    <div class="col" style="gap:18px">
+      <p class="lead" style="font-size:23px">Avec le bloc <span class="blk-name">« montrer LEDs »</span>, tu allumes les cases une par une. Clique sur les cases pour <b>reproduire le modèle</b>.</p>
+      <div class="row" style="align-items:center;gap:40px">
+        <div class="model"><span class="label">Modèle</span><div class="mb" id="mb-model" style="--w:250px"></div></div>
+        <div class="model"><span class="label">Ta carte</span><div class="mb" id="mb-draw" style="--w:250px"></div></div>
+      </div>
+      <div class="row" style="gap:12px;align-items:center"><button class="btn primary" id="draw-check">Vérifier</button><button class="btn" id="draw-clear">Tout effacer</button></div>
+      <p class="feedback" id="draw-fb"></p>
+    </div>
+  </div>
+</section>
+
+<!-- 13 · LES CAPTEURS -->
+<section class="slide" data-name="Les capteurs" hidden>
+  <div class="head"><span class="tag do">Les capteurs</span></div>
+  <h2>La carte <span class="neon">mesure</span> ce qui l’entoure</h2>
+  <div class="sens-zone">
+    <div class="sens">
+      <div class="s"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="8" fill="#F5A623"/><g stroke="#F5A623" stroke-width="3" stroke-linecap="round"><path d="M20 3v5M20 32v5M3 20h5M32 20h5M8 8l3.5 3.5M28.5 28.5L32 32M8 32l3.5-3.5M28.5 11.5L32 8"/></g></svg><div><b>Lumière</b><span>« niveau d’intensité lumineuse » : de 0 (noir) à 255</span></div></div>
+      <div class="s"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="16" y="4" width="8" height="22" rx="4" fill="none" stroke="#E0299B" stroke-width="3"/><circle cx="20" cy="30" r="7" fill="#E0299B"/></svg><div><b>Température</b><span>« température (°C) » : en degrés Celsius</span></div></div>
+      <div class="s"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="14" y="4" width="12" height="20" rx="6" fill="#6C2BD9"/><path d="M9 19a11 11 0 0 0 22 0M20 30v6" stroke="#6C2BD9" stroke-width="3" fill="none" stroke-linecap="round"/></svg><div><b>Son <small>(V2)</small></b><span>« niveau sonore » : de 0 (silence) à 255</span></div></div>
+      <div class="s"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="10" y="9" width="20" height="22" rx="4" fill="#22C55E"/><path d="M4 14q-3 6 0 12M36 14q3 6 0 12" stroke="#22C55E" stroke-width="3" fill="none" stroke-linecap="round"/></svg><div><b>Mouvement</b><span>« lorsque secouer », « incliné à gauche »…</span></div></div>
+      <p class="small" style="font-size:17px">Dans le <b>simulateur</b>, un curseur apparaît pour faire varier la mesure.</p>
+    </div>
+    <div class="col">
+      <p class="lead" style="font-size:22px">Une <b>veilleuse</b> : dans le noir, toutes les LED s’allument. Bouge le curseur.</p>
+      <div class="night">
+        <div class="script" style="--fs:16px;--n:6px"><div class="sbc" style="--b:var(--m-base)"><div class="sb arm-top ev">toujours</div><div class="mouth"><div class="bar"></div><div class="inner">
+          <div class="sbc" style="--b:var(--m-logic)"><div class="sb arm-top">si <span class="sb-bool"><span class="sb-rep">niveau d’intensité lumineuse</span> &lt; <span class="sb-num">50</span></span> alors</div>
+            <div class="mouth"><div class="bar"></div><div class="inner"><div class="sb ln" id="n-on" style="--b:var(--m-base)">allumer toutes les LED</div></div></div>
+            <div class="sb arm-mid">sinon</div>
+            <div class="mouth"><div class="bar"></div><div class="inner"><div class="sb ln" id="n-off" style="--b:var(--m-base)">effacer l’écran</div></div></div>
+            <div class="sb arm-end"></div></div>
+        </div></div><div class="sb arm-end infini"></div></div></div>
+        <div class="mb" id="mb-night" style="--w:190px"></div>
+      </div>
+      <div class="slider box"><span class="label">Lumière autour de la carte</span><input type="range" id="lux" min="0" max="255" value="180" aria-label="Niveau de lumière"><div class="val"><span>🌙 noir</span><span id="lux-v">180</span><span>☀️ plein jour</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 14 · LES DÉFIS -->
+<section class="slide" data-name="Les défis" hidden>
+  <div class="head"><span class="tag">Code Challenge</span><span class="pill" id="f-count">0 / 7</span></div>
+  <div class="defi-zone">
+    <div class="fiche" id="fiche">
+      <div class="fh"><span class="brand">Code<br>Challenge</span>
+        <div class="ttl">
+          <button class="fhz" data-f="stars"><span class="stars"><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 20.9l1.6-7L2 9.2l7.1-.6z" fill="#F5A623"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 20.9l1.6-7L2 9.2l7.1-.6z" fill="#C9CCD3"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 20.9l1.6-7L2 9.2l7.1-.6z" fill="#C9CCD3"/></svg></span></button>
+          <button class="fhz" data-f="num"><span class="num">DÉFI #1</span> <span class="nm">LE CŒUR</span></button>
+        </div></div>
+      <button class="fz obj" data-f="obj"><b>OBJECTIF</b><span>Programme ta carte pour qu’elle affiche un cœur lumineux…</span></button>
+      <button class="fz blo" data-f="blo"><b>BLOCS UTILES</b><span><i class="mini-blk">Base</i></span></button>
+      <button class="fz how" data-f="how"><b>COMMENT ON FAIT ?</b><span>• Dans le menu Base, cherche le bloc « montrer l’icône ».<br>• Glisse-le dans « au démarrage ».<br>• Regarde le simulateur…</span></button>
+      <button class="fz sol" data-f="sol"><b>SOLUTION</b><span><svg class="qr" viewBox="0 0 21 21" aria-hidden="true"><rect width="21" height="21" fill="#fff"/><path fill="#1E4A6B" d="M0 0h7v7H0zM14 0h7v7h-7zM0 14h7v7H0z"/><path fill="#fff" d="M1 1h5v5H1zM15 1h5v5h-5zM1 15h5v5H1z"/><path fill="#1E4A6B" d="M2 2h3v3H2zM16 2h3v3h-3zM2 16h3v3H2zM9 1h2v2H9zM8 4h3v2H8zM9 8h3v2H9zM13 9h2v3h-2zM8 12h2v3H8zM11 14h3v2h-3zM15 13h2v2h-2zM17 16h3v2h-3zM14 18h2v3h-2zM10 17h2v3h-2zM1 9h3v2H1zM5 10h2v2H5zM18 9h3v2h-3z"/></svg></span></button>
+      <button class="fz bon" data-f="bon"><b>DÉFI BONUS</b><span>Tu as réussi du premier coup ? Essaie d’afficher un autre dessin !</span></button>
+    </div>
+    <div class="col" style="gap:16px">
+      <h2 style="font-size:40px">Comment lire une fiche défi ?</h2>
+      <div class="box soft" id="f-info" style="min-height:140px;display:flex;flex-direction:column;gap:8px">
+        <span class="label">Clique sur chaque partie de la fiche</span>
+        <p class="lead" style="font-size:21px">Il y en a 7. Chaque fiche défi est construite de la même façon.</p>
+      </div>
+      <ol class="rules">
+        <li><i>1</i><span>Fais les défis <b>dans l’ordre</b>, du n°1 au n°12.</span></li>
+        <li><i>2</i><span>Teste d’abord dans le <b>simulateur</b>, puis sur ta <b>carte</b>.</span></li>
+        <li><i>3</i><span>Le code QR sert à <b>vérifier</b> ton travail, pas à copier.</span></li>
+        <li><i>4</i><span>Fini avant les autres ? Attaque le <b>défi bonus</b>.</span></li>
+      </ol>
+      <p class="v2note" id="v2note">Les défis <b>8</b> (sonomètre) et <b>12</b> (musicien) demandent une <b>carte V2</b>.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 15 · TURBO-CHECK -->
+<section class="slide" data-name="Turbo-check" hidden>
+  <div class="head"><span class="tag do">Turbo-check</span><div class="dots" id="qdots"></div><span class="counter" id="qscore" style="margin-left:auto"></span></div>
+  <div class="quiz" id="quiz"></div>
+</section>
+
+<!-- 16 · PRÊT ! -->
+<section class="slide" data-name="Prêt pour les défis" hidden>
+  <div class="head"><span class="tag">Et maintenant ?</span></div>
+  <div class="end">
+    <div class="call">
+      <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#D4FF3D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 13V5.5a1.5 1.5 0 0 1 3 0V12M11 11.5v-2a1.5 1.5 0 0 1 3 0V12M14 10.5a1.5 1.5 0 0 1 3 0V12M17 11.5a1.5 1.5 0 0 1 3 0V16a6 6 0 0 1-6 6h-2c-2.8 0-4.5-.9-6-2.4L3.4 16.4a1.5 1.5 0 0 1 2.1-2.1L8 16.5"/></svg>
+      <h2>Tu es prêt !</h2>
+      <p>Lève la main et <span class="neon">demande la farde des 12 défis</span> à ton professeur.</p>
+      <p style="font-size:20px">Garde ta carte, ton câble et MakeCode ouverts : c’est parti !</p>
+    </div>
+    <div class="col">
+      <span class="label">À retenir</span>
+      <div class="memo">
+        <div><b>Entrées</b>boutons et capteurs : la carte capte.</div>
+        <div><b>Sorties</b>LED et son : la carte agit.</div>
+        <div><b>Simulateur</b>je teste avant d’envoyer.</div>
+        <div><b>Télécharger</b>j’envoie le programme sur la carte.</div>
+        <div><b>au démarrage</b>une seule fois.</div>
+        <div><b>toujours</b>en boucle, à l’infini.</div>
+        <div><b>Événement</b>la carte attend une action, puis réagit.</div>
+        <div><b>Couleur</b>la couleur du bloc = son menu.</div>
+      </div>
+    </div>
+  </div>
+  <div class="credits">
+    <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB3aWR0aD0iNTYwIiB6b29tQW5kUGFuPSJtYWduaWZ5IiB2aWV3Qm94PSIwIDAgNDIwIDEzNS4wMDAwMDMiIGhlaWdodD0iMTgwIiBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJ4TWlkWU1pZCBtZWV0IiB2ZXJzaW9uPSIxLjAiPjxkZWZzPjxnLz48Y2xpcFBhdGggaWQ9ImViN2UyYTYzOGIiPjxwYXRoIGQ9Ik0gNTcgNjkgTCAxMTYgNjkgTCAxMTYgMTA2LjExMzI4MSBMIDU3IDEwNi4xMTMyODEgWiBNIDU3IDY5ICIgY2xpcC1ydWxlPSJub256ZXJvIi8+PC9jbGlwUGF0aD48Y2xpcFBhdGggaWQ9IjIzZGRmNTRmZWEiPjxwYXRoIGQ9Ik0gNTcgNjkuNzUgTCAxMTUuOTI5Njg4IDY5Ljc1IEwgMTE1LjkyOTY4OCAxMDYuMTEzMjgxIEwgNTcgMTA2LjExMzI4MSBaIE0gNTcgNjkuNzUgIiBjbGlwLXJ1bGU9Im5vbnplcm8iLz48L2NsaXBQYXRoPjxjbGlwUGF0aCBpZD0iZWYyODgwZDFkOCI+PHBhdGggZD0iTSA4NS41MzkwNjIgNzIuOTkyMTg4IEMgNzcuOTkyMTg4IDY3LjgzNTkzOCA2Ny44MDg1OTQgNjkuMDc0MjE5IDYxLjY5OTIxOSA3NS44OTA2MjUgQyA1NS41OTc2NTYgODIuNzA3MDMxIDU1LjQ0OTIxOSA5My4wMDc4MTIgNjEuMzU5Mzc1IDk5Ljk5NjA5NCBDIDY3LjE3OTY4OCAxMDMuODYzMjgxIDc0LjE2NDA2MiAxMDYuMTE3MTg4IDgxLjY3MTg3NSAxMDYuMTE3MTg4IEMgOTYuNjg3NSAxMDYuMTE3MTg4IDEwOS42MDkzNzUgOTcuMTAxNTYyIDExNS4zNTE1NjIgODQuMTY3OTY5IEwgMTE1LjU3NDIxOSA4My42NTYyNSBDIDExNS45OTYwOTQgODIuNDY4NzUgMTE1LjgyNDIxOSA4MS4xMzI4MTIgMTE1LjA5NzY1NiA4MC4wNzgxMjUgQyAxMTQuMjYxNzE5IDc4Ljg2NzE4OCAxMTIuODI0MjE5IDc4LjIyNjU2MiAxMTEuMzcxMDk0IDc4LjQxMDE1NiBDIDEwOS45MTc5NjkgNzguNTkzNzUgMTA4LjY4MzU5NCA3OS41NzQyMTkgMTA4LjE3MTg3NSA4MC45NTMxMjUgQyAxMDIuMjkyOTY5IDg5LjgzOTg0NCA4OS45ODQzNzUgODkuOTg0Mzc1IDgwLjgxMjUgODcuMjczNDM4IEMgNjguODk4NDM4IDgzLjc1IDcyLjIyNjU2MiA2OS40NDkyMTkgODUuNTM5MDYyIDcyLjk5MjE4OCAiIGNsaXAtcnVsZT0ibm9uemVybyIvPjwvY2xpcFBhdGg+PGNsaXBQYXRoIGlkPSIwNWMwYjA5N2FkIj48cGF0aCBkPSJNIDE2LjI2OTUzMSAyMS45ODQzNzUgTCAxMTMgMjEuOTg0Mzc1IEwgMTEzIDEwMCBMIDE2LjI2OTUzMSAxMDAgWiBNIDE2LjI2OTUzMSAyMS45ODQzNzUgIiBjbGlwLXJ1bGU9Im5vbnplcm8iLz48L2NsaXBQYXRoPjxjbGlwUGF0aCBpZD0iNjZhMzYyOTEyOSI+PHBhdGggZD0iTSAxNi4zMDA3ODEgMjEuOTg0Mzc1IEwgMTEzIDIxLjk4NDM3NSBMIDExMyAxMDAgTCAxNi4zMDA3ODEgMTAwIFogTSAxNi4zMDA3ODEgMjEuOTg0Mzc1ICIgY2xpcC1ydWxlPSJub256ZXJvIi8+PC9jbGlwUGF0aD48Y2xpcFBhdGggaWQ9ImVlOWYxYzlhOWQiPjxwYXRoIGQ9Ik0gMzQuMTk1MzEyIDM3LjM4NjcxOSBDIDM3LjY0ODQzOCAzNy4zODY3MTkgNDAuNDQ1MzEyIDQwLjE5NTMxMiA0MC40NDUzMTIgNDMuNjYwMTU2IEMgNDAuNDQ1MzEyIDQ3LjEyNSAzNy42NDg0MzggNDkuOTMzNTk0IDM0LjE5NTMxMiA0OS45MzM1OTQgQyAzMC43NDYwOTQgNDkuOTMzNTk0IDI3Ljk0NTMxMiA0Ny4xMjUgMjcuOTQ1MzEyIDQzLjY2MDE1NiBDIDI3Ljk0MTQwNiA0MC4xOTUzMTIgMzAuNzQ2MDk0IDM3LjM4NjcxOSAzNC4xOTUzMTIgMzcuMzg2NzE5IE0gMjcuMDkzNzUgNjguNDY4NzUgQyAzMC41NDI5NjkgNjguNDY4NzUgMzMuMzM5ODQ0IDcxLjI3MzQzOCAzMy4zMzk4NDQgNzQuNzQyMTg4IEMgMzMuMzM5ODQ0IDc4LjIwNzAzMSAzMC41NDI5NjkgODEuMDExNzE5IDI3LjA5Mzc1IDgxLjAxMTcxOSBDIDIzLjY0MDYyNSA4MS4wMTE3MTkgMjAuODQzNzUgNzguMjAzMTI1IDIwLjg0Mzc1IDc0Ljc0MjE4OCBDIDIwLjg0Mzc1IDcxLjI3MzQzOCAyMy42NDA2MjUgNjguNDY4NzUgMjcuMDkzNzUgNjguNDY4NzUgWiBNIDIwLjI3MzQzOCA1MC43ODUxNTYgQyAyMi40NzI2NTYgNTAuNzg1MTU2IDI0LjI1IDUyLjU3NDIxOSAyNC4yNSA1NC43ODEyNSBDIDI0LjI1IDU2Ljk4NDM3NSAyMi40NzI2NTYgNTguNzczNDM4IDIwLjI3MzQzOCA1OC43NzM0MzggQyAxOC4wNzgxMjUgNTguNzczNDM4IDE2LjMwMDc4MSA1Ni45ODQzNzUgMTYuMzAwNzgxIDU0Ljc4MTI1IEMgMTYuMzAwNzgxIDUyLjU3NDIxOSAxOC4wODIwMzEgNTAuNzg1MTU2IDIwLjI3MzQzOCA1MC43ODUxNTYgWiBNIDQ1LjQxNDA2MiAyMS45ODQzNzUgQyA0Ny42MTMyODEgMjEuOTg0Mzc1IDQ5LjM5MDYyNSAyMy43NzM0MzggNDkuMzkwNjI1IDI1Ljk4MDQ2OSBDIDQ5LjM5MDYyNSAyOC4xODM1OTQgNDcuNjEzMjgxIDI5Ljk3MjY1NiA0NS40MTQwNjIgMjkuOTcyNjU2IEMgNDMuMjE0ODQ0IDI5Ljk3MjY1NiA0MS40Mzc1IDI4LjE4MzU5NCA0MS40Mzc1IDI1Ljk4MDQ2OSBDIDQxLjQzNzUgMjMuNzczNDM4IDQzLjIxNDg0NCAyMS45ODQzNzUgNDUuNDE0MDYyIDIxLjk4NDM3NSBaIE0gNjQuNjUyMzQ0IDczLjI0MjE4OCBDIDcwLjc1NzgxMiA2OC44NDc2NTYgNzkuMTA1NDY5IDY4LjU5NzY1NiA4NS41MzkwNjIgNzIuOTkyMTg4IEMgOTguMzc1IDc2LjQxNDA2MiAxMTMuMjE0ODQ0IDY4LjQ4MDQ2OSAxMTIuOTA2MjUgNTQuMzcxMDk0IEMgMTEyLjc1IDQ3LjA1MDc4MSAxMDguMzkwNjI1IDQyLjY5MTQwNiAxMDIuNjY0MDYyIDM4LjY5OTIxOSBDIDkwLjEzNjcxOSAyOS45NzI2NTYgNzMuNDY4NzUgMjkuOTE0MDYyIDYwLjg4MjgxMiAzOC41NTg1OTQgQyA2MS4yMTA5MzggMzQuNTY2NDA2IDU4LjA3NDIxOSAzMS4xNTIzNDQgNTQuMDg5ODQ0IDMxLjE1MjM0NCBDIDUwLjMyNDIxOSAzMS4xNTIzNDQgNDcuMjczNDM4IDM0LjIxNDg0NCA0Ny4yNzM0MzggMzcuOTk2MDk0IEMgNDcuMjczNDM4IDQxLjMxNjQwNiA0OS42Mjg5MDYgNDQuMDg1OTM4IDUyLjc1MzkwNiA0NC43MDcwMzEgTCA1Mi43NTc4MTIgNDQuNzA3MDMxIEMgNTMuMTM2NzE5IDQ0LjcwNzAzMSA1My41MDc4MTIgNDQuNzUgNTMuODU5Mzc1IDQ0LjgzNTkzOCBDIDU1Ljk5NjA5NCA0NS4zMzU5MzggNTcuNTgyMDMxIDQ3LjI1NzgxMiA1Ny41ODIwMzEgNDkuNTUwNzgxIEMgNTcuNTgyMDMxIDUzLjQxMDE1NiA1My4yNDYwOTQgNTUuNzg5MDYyIDQ5Ljk2NDg0NCA1My41IEMgNDguNDg0Mzc1IDUyLjQ2NDg0NCA0Ni41ODU5MzggNTEuODkwNjI1IDQ0LjczODI4MSA1MS44OTA2MjUgQyAzOS41ODU5MzggNTEuODkwNjI1IDM1LjQxMDE1NiA1Ni4wODIwMzEgMzUuNDEwMTU2IDYxLjI1MzkwNiBDIDM1LjQxMDE1NiA2Ni40MjU3ODEgMzkuNTg1OTM4IDcwLjYxNzE4OCA0NC43MzgyODEgNzAuNjE3MTg4IEwgNDQuODQzNzUgNzAuNTg1OTM4IEMgNDUuNDY0ODQ0IDcwLjQxNzk2OSA0Ni4xMTMyODEgNzAuMzQ3NjU2IDQ2Ljc2OTUzMSA3MC4zOTQ1MzEgQyA0OS43MzA0NjkgNzAuNjA1NDY5IDUyLjA2NjQwNiA3My4wNzgxMjUgNTIuMDY2NDA2IDc2LjEwMTU2MiBDIDUyLjA2NjQwNiA3OS43NzM0MzggNDguNzAzMTI1IDgyLjQxNzk2OSA0NS4yMjY1NjIgODEuNzA3MDMxIEMgNDUuMDA3ODEyIDgxLjY2NDA2MiA0NC43ODkwNjIgODEuNjA1NDY5IDQ0LjU3ODEyNSA4MS41MzkwNjIgQyA0NC4yMTA5MzggODEuNDYwOTM4IDQzLjgzMjAzMSA4MS40MjE4NzUgNDMuNDQxNDA2IDgxLjQyMTg3NSBDIDQwLjI5Mjk2OSA4MS40MjE4NzUgMzcuNzQyMTg4IDgzLjk4NDM3NSAzNy43NDIxODggODcuMTQ0NTMxIEMgMzcuNzQyMTg4IDkwLjMwNDY4OCA0MC4yOTI5NjkgOTIuODYzMjgxIDQzLjQ0MTQwNiA5Mi44NjMyODEgQyA0OS40ODQzNzUgOTIuODYzMjgxIDQ3LjkxNDA2MiA4NS4zODI4MTIgNTEuNzQyMTg4IDkwLjcxNDg0NCBDIDU0LjM1OTM3NSA5NC4zNjMyODEgNTcuNjIxMDk0IDk3LjUxMTcxOSA2MS4zNTkzNzUgOTkuOTk2MDk0IEMgNTguNjk1MzEyIDk2Ljg0Mzc1IDU3LjI2MTcxOSA5My4wMTU2MjUgNTcuMDUwNzgxIDg5LjE0MDYyNSBDIDU2Ljc0NjA5NCA4Ni44NTkzNzUgNTcuMTMyODEyIDg0LjA5NzY1NiA1OC4xODM1OTQgODEuNzA3MDMxIEMgNTcuMzAwNzgxIDg0LjA3NDIxOSA1Ni45MTc5NjkgODYuNTkzNzUgNTcuMDQ2ODc1IDg5LjA4OTg0NCBDIDUxLjk3MjY1NiAzMS44MDg1OTQgMTE1LjY2Nzk2OSA0NS43MzgyODEgOTQuNTE1NjI1IDYzLjI0MjE4OCBDIDkyLjg2MzI4MSA2NC42MDkzNzUgOTAuMjAzMTI1IDY0LjkyMTg3NSA4Ny4xNDA2MjUgNjQuODY3MTg4IEMgNzcuNDM3NSA2My4xOTkyMTkgNzAuNjk5MjE5IDY2Ljg0NzY1NiA2NC42NTIzNDQgNzMuMjQyMTg4IFogTSA2NC42NTIzNDQgNzMuMjQyMTg4ICIgY2xpcC1ydWxlPSJub256ZXJvIi8+PC9jbGlwUGF0aD48Y2xpcFBhdGggaWQ9ImI5ZmJkMjk5YWMiPjxyZWN0IHg9IjAiIHdpZHRoPSIyODkiIHk9IjAiIGhlaWdodD0iODMiLz48L2NsaXBQYXRoPjwvZGVmcz48ZyBjbGlwLXBhdGg9InVybCgjZWI3ZTJhNjM4YikiPjxwYXRoIGZpbGw9IiMwMDAwMDAiIGQ9Ik0gODUuNTM5MDYyIDcyLjk5MjE4OCBDIDc3Ljk5MjE4OCA2Ny44MzU5MzggNjcuODA4NTk0IDY5LjA3NDIxOSA2MS42OTkyMTkgNzUuODkwNjI1IEMgNTUuNTk3NjU2IDgyLjcwNzAzMSA1NS40NDkyMTkgOTMuMDA3ODEyIDYxLjM1OTM3NSA5OS45OTYwOTQgQyA2Ny4xNzk2ODggMTAzLjg2MzI4MSA3NC4xNjQwNjIgMTA2LjExNzE4OCA4MS42NzE4NzUgMTA2LjExNzE4OCBDIDk2LjY4NzUgMTA2LjExNzE4OCAxMDkuNjA5Mzc1IDk3LjEwMTU2MiAxMTUuMzUxNTYyIDg0LjE2Nzk2OSBMIDExNS41NzQyMTkgODMuNjU2MjUgQyAxMTUuOTk2MDk0IDgyLjQ2ODc1IDExNS44MjQyMTkgODEuMTMyODEyIDExNS4wOTc2NTYgODAuMDc4MTI1IEMgMTE0LjI2MTcxOSA3OC44NjcxODggMTEyLjgyNDIxOSA3OC4yMjY1NjIgMTExLjM3MTA5NCA3OC40MTAxNTYgQyAxMDkuOTE3OTY5IDc4LjU5Mzc1IDEwOC42ODM1OTQgNzkuNTc0MjE5IDEwOC4xNzE4NzUgODAuOTUzMTI1IEMgMTAyLjI5Mjk2OSA4OS44Mzk4NDQgODkuOTg0Mzc1IDg5Ljk4NDM3NSA4MC44MTI1IDg3LjI3MzQzOCBDIDY4Ljg5ODQzOCA4My43NSA3Mi4yMjY1NjIgNjkuNDQ5MjE5IDg1LjUzOTA2MiA3Mi45OTIxODggIiBmaWxsLW9wYWNpdHk9IjEiIGZpbGwtcnVsZT0iZXZlbm9kZCIvPjwvZz48ZyBjbGlwLXBhdGg9InVybCgjMjNkZGY1NGZlYSkiPjxnIGNsaXAtcGF0aD0idXJsKCNlZjI4ODBkMWQ4KSI+PHBhdGggZmlsbD0iIzAwMDAwMCIgZD0iTSA1NS40NTMxMjUgNjcuODM1OTM4IEwgMTE1Ljk5NjA5NCA2Ny44MzU5MzggTCAxMTUuOTk2MDk0IDEwNi4xMTcxODggTCA1NS40NTMxMjUgMTA2LjExNzE4OCBaIE0gNTUuNDUzMTI1IDY3LjgzNTkzOCAiIGZpbGwtb3BhY2l0eT0iMSIgZmlsbC1ydWxlPSJub256ZXJvIi8+PC9nPjwvZz48ZyBjbGlwLXBhdGg9InVybCgjMDVjMGIwOTdhZCkiPjxwYXRoIGZpbGw9IiMwMDAwMDAiIGQ9Ik0gMzQuMTk1MzEyIDM3LjM4NjcxOSBDIDM3LjY0ODQzOCAzNy4zODY3MTkgNDAuNDQ1MzEyIDQwLjE5NTMxMiA0MC40NDUzMTIgNDMuNjYwMTU2IEMgNDAuNDQ1MzEyIDQ3LjEyNSAzNy42NDg0MzggNDkuOTMzNTk0IDM0LjE5NTMxMiA0OS45MzM1OTQgQyAzMC43NDYwOTQgNDkuOTMzNTk0IDI3Ljk0NTMxMiA0Ny4xMjUgMjcuOTQ1MzEyIDQzLjY2MDE1NiBDIDI3Ljk0MTQwNiA0MC4xOTUzMTIgMzAuNzQ2MDk0IDM3LjM4NjcxOSAzNC4xOTUzMTIgMzcuMzg2NzE5IE0gMjcuMDkzNzUgNjguNDY4NzUgQyAzMC41NDI5NjkgNjguNDY4NzUgMzMuMzM5ODQ0IDcxLjI3MzQzOCAzMy4zMzk4NDQgNzQuNzQyMTg4IEMgMzMuMzM5ODQ0IDc4LjIwNzAzMSAzMC41NDI5NjkgODEuMDExNzE5IDI3LjA5Mzc1IDgxLjAxMTcxOSBDIDIzLjY0MDYyNSA4MS4wMTE3MTkgMjAuODQzNzUgNzguMjAzMTI1IDIwLjg0Mzc1IDc0Ljc0MjE4OCBDIDIwLjg0Mzc1IDcxLjI3MzQzOCAyMy42NDA2MjUgNjguNDY4NzUgMjcuMDkzNzUgNjguNDY4NzUgWiBNIDIwLjI3MzQzOCA1MC43ODUxNTYgQyAyMi40NzI2NTYgNTAuNzg1MTU2IDI0LjI1IDUyLjU3NDIxOSAyNC4yNSA1NC43ODEyNSBDIDI0LjI1IDU2Ljk4NDM3NSAyMi40NzI2NTYgNTguNzczNDM4IDIwLjI3MzQzOCA1OC43NzM0MzggQyAxOC4wNzgxMjUgNTguNzczNDM4IDE2LjMwMDc4MSA1Ni45ODQzNzUgMTYuMzAwNzgxIDU0Ljc4MTI1IEMgMTYuMzAwNzgxIDUyLjU3NDIxOSAxOC4wODIwMzEgNTAuNzg1MTU2IDIwLjI3MzQzOCA1MC43ODUxNTYgWiBNIDQ1LjQxNDA2MiAyMS45ODQzNzUgQyA0Ny42MTMyODEgMjEuOTg0Mzc1IDQ5LjM5MDYyNSAyMy43NzM0MzggNDkuMzkwNjI1IDI1Ljk4MDQ2OSBDIDQ5LjM5MDYyNSAyOC4xODM1OTQgNDcuNjEzMjgxIDI5Ljk3MjY1NiA0NS40MTQwNjIgMjkuOTcyNjU2IEMgNDMuMjE0ODQ0IDI5Ljk3MjY1NiA0MS40Mzc1IDI4LjE4MzU5NCA0MS40Mzc1IDI1Ljk4MDQ2OSBDIDQxLjQzNzUgMjMuNzczNDM4IDQzLjIxNDg0NCAyMS45ODQzNzUgNDUuNDE0MDYyIDIxLjk4NDM3NSBaIE0gNjQuNjUyMzQ0IDczLjI0MjE4OCBDIDcwLjc1NzgxMiA2OC44NDc2NTYgNzkuMTA1NDY5IDY4LjU5NzY1NiA4NS41MzkwNjIgNzIuOTkyMTg4IEMgOTguMzc1IDc2LjQxNDA2MiAxMTMuMjE0ODQ0IDY4LjQ4MDQ2OSAxMTIuOTA2MjUgNTQuMzcxMDk0IEMgMTEyLjc1IDQ3LjA1MDc4MSAxMDguMzkwNjI1IDQyLjY5MTQwNiAxMDIuNjY0MDYyIDM4LjY5OTIxOSBDIDkwLjEzNjcxOSAyOS45NzI2NTYgNzMuNDY4NzUgMjkuOTE0MDYyIDYwLjg4MjgxMiAzOC41NTg1OTQgQyA2MS4yMTA5MzggMzQuNTY2NDA2IDU4LjA3NDIxOSAzMS4xNTIzNDQgNTQuMDg5ODQ0IDMxLjE1MjM0NCBDIDUwLjMyNDIxOSAzMS4xNTIzNDQgNDcuMjczNDM4IDM0LjIxNDg0NCA0Ny4yNzM0MzggMzcuOTk2MDk0IEMgNDcuMjczNDM4IDQxLjMxNjQwNiA0OS42Mjg5MDYgNDQuMDg1OTM4IDUyLjc1MzkwNiA0NC43MDcwMzEgTCA1Mi43NTc4MTIgNDQuNzA3MDMxIEMgNTMuMTM2NzE5IDQ0LjcwNzAzMSA1My41MDc4MTIgNDQuNzUgNTMuODU5Mzc1IDQ0LjgzNTkzOCBDIDU1Ljk5NjA5NCA0NS4zMzU5MzggNTcuNTgyMDMxIDQ3LjI1NzgxMiA1Ny41ODIwMzEgNDkuNTUwNzgxIEMgNTcuNTgyMDMxIDUzLjQxMDE1NiA1My4yNDYwOTQgNTUuNzg5MDYyIDQ5Ljk2NDg0NCA1My41IEMgNDguNDg0Mzc1IDUyLjQ2NDg0NCA0Ni41ODU5MzggNTEuODkwNjI1IDQ0LjczODI4MSA1MS44OTA2MjUgQyAzOS41ODU5MzggNTEuODkwNjI1IDM1LjQxMDE1NiA1Ni4wODIwMzEgMzUuNDEwMTU2IDYxLjI1MzkwNiBDIDM1LjQxMDE1NiA2Ni40MjU3ODEgMzkuNTg1OTM4IDcwLjYxNzE4OCA0NC43MzgyODEgNzAuNjE3MTg4IEwgNDQuODQzNzUgNzAuNTg1OTM4IEMgNDUuNDY0ODQ0IDcwLjQxNzk2OSA0Ni4xMTMyODEgNzAuMzQ3NjU2IDQ2Ljc2OTUzMSA3MC4zOTQ1MzEgQyA0OS43MzA0NjkgNzAuNjA1NDY5IDUyLjA2NjQwNiA3My4wNzgxMjUgNTIuMDY2NDA2IDc2LjEwMTU2MiBDIDUyLjA2NjQwNiA3OS43NzM0MzggNDguNzAzMTI1IDgyLjQxNzk2OSA0NS4yMjY1NjIgODEuNzA3MDMxIEMgNDUuMDA3ODEyIDgxLjY2NDA2MiA0NC43ODkwNjIgODEuNjA1NDY5IDQ0LjU3ODEyNSA4MS41MzkwNjIgQyA0NC4yMTA5MzggODEuNDYwOTM4IDQzLjgzMjAzMSA4MS40MjE4NzUgNDMuNDQxNDA2IDgxLjQyMTg3NSBDIDQwLjI5Mjk2OSA4MS40MjE4NzUgMzcuNzQyMTg4IDgzLjk4NDM3NSAzNy43NDIxODggODcuMTQ0NTMxIEMgMzcuNzQyMTg4IDkwLjMwNDY4OCA0MC4yOTI5NjkgOTIuODYzMjgxIDQzLjQ0MTQwNiA5Mi44NjMyODEgQyA0OS40ODQzNzUgOTIuODYzMjgxIDQ3LjkxNDA2MiA4NS4zODI4MTIgNTEuNzQyMTg4IDkwLjcxNDg0NCBDIDU0LjM1OTM3NSA5NC4zNjMyODEgNTcuNjIxMDk0IDk3LjUxMTcxOSA2MS4zNTkzNzUgOTkuOTk2MDk0IEMgNTguNjk1MzEyIDk2Ljg0Mzc1IDU3LjI2MTcxOSA5My4wMTU2MjUgNTcuMDUwNzgxIDg5LjE0MDYyNSBDIDU2Ljc0NjA5NCA4Ni44NTkzNzUgNTcuMTMyODEyIDg0LjA5NzY1NiA1OC4xODM1OTQgODEuNzA3MDMxIEMgNTcuMzAwNzgxIDg0LjA3NDIxOSA1Ni45MTc5NjkgODYuNTkzNzUgNTcuMDQ2ODc1IDg5LjA4OTg0NCBDIDUxLjk3MjY1NiAzMS44MDg1OTQgMTE1LjY2Nzk2OSA0NS43MzgyODEgOTQuNTE1NjI1IDYzLjI0MjE4OCBDIDkyLjg2MzI4MSA2NC42MDkzNzUgOTAuMjAzMTI1IDY0LjkyMTg3NSA4Ny4xNDA2MjUgNjQuODY3MTg4IEMgNzcuNDM3NSA2My4xOTkyMTkgNzAuNjk5MjE5IDY2Ljg0NzY1NiA2NC42NTIzNDQgNzMuMjQyMTg4IFogTSA2NC42NTIzNDQgNzMuMjQyMTg4ICIgZmlsbC1vcGFjaXR5PSIxIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiLz48L2c+PGcgY2xpcC1wYXRoPSJ1cmwoIzY2YTM2MjkxMjkpIj48ZyBjbGlwLXBhdGg9InVybCgjZWU5ZjFjOWE5ZCkiPjxwYXRoIGZpbGw9IiMwMDAwMDAiIGQ9Ik0gMTYuMzAwNzgxIDIxLjk4NDM3NSBMIDExNS42Njc5NjkgMjEuOTg0Mzc1IEwgMTE1LjY2Nzk2OSA5OS45OTYwOTQgTCAxNi4zMDA3ODEgOTkuOTk2MDk0IFogTSAxNi4zMDA3ODEgMjEuOTg0Mzc1ICIgZmlsbC1vcGFjaXR5PSIxIiBmaWxsLXJ1bGU9Im5vbnplcm8iLz48L2c+PC9nPjxnIHRyYW5zZm9ybT0ibWF0cml4KDEsIDAsIDAsIDEsIDEyMywgMzEpIj48ZyBjbGlwLXBhdGg9InVybCgjYjlmYmQyOTlhYykiPjxnIGZpbGw9IiMwMDAwMDAiIGZpbGwtb3BhY2l0eT0iMSI+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMS4yNDI0MzUsIDY2Ljc2OTc4MykiPjxnPjxwYXRoIGQ9Ik0gMzEuNjI1IC0zNi44NzUgTCAyMS4zNDM3NSAtMzYuODc1IEwgMjEuMzQzNzUgLTQwLjgyODEyNSBDIDIxLjM0Mzc1IC00MS4yMzQzNzUgMjEuMTk1MzEyIC00MS41OTM3NSAyMC45MDYyNSAtNDEuOTA2MjUgQyAyMC42MjUgLTQyLjIxODc1IDIwLjI4MTI1IC00Mi4zNzUgMTkuODc1IC00Mi4zNzUgTCAxNS42MDkzNzUgLTQyLjM3NSBDIDE1LjIwMzEyNSAtNDIuMzc1IDE0Ljg1MTU2MiAtNDIuMjE4NzUgMTQuNTYyNSAtNDEuOTA2MjUgQyAxNC4yODEyNSAtNDEuNTkzNzUgMTQuMTQwNjI1IC00MS4yMzQzNzUgMTQuMTQwNjI1IC00MC44MjgxMjUgTCAxNC4xNDA2MjUgLTMxLjkzNzUgQyAxNC4xNDA2MjUgLTMxLjUxOTUzMSAxNC4yODEyNSAtMzEuMTU2MjUgMTQuNTYyNSAtMzAuODQzNzUgQyAxNC44NTE1NjIgLTMwLjUzOTA2MiAxNS4yMDMxMjUgLTMwLjM5MDYyNSAxNS42MDkzNzUgLTMwLjM5MDYyNSBMIDIyLjU3ODEyNSAtMzAuMzkwNjI1IEMgMjguOTYwOTM4IC0zMC4yODUxNTYgMzIuMTU2MjUgLTI2Ljg3ODkwNiAzMi4xNTYyNSAtMjAuMTcxODc1IEwgMzIuMTU2MjUgLTkuNDM3NSBDIDMyLjE1NjI1IC0yLjYzMjgxMiAyOC45NjA5MzggMC43NjU2MjUgMjIuNTc4MTI1IDAuNzY1NjI1IEwgMTMuNDUzMTI1IDAuNzY1NjI1IEMgNy4wNTQ2ODggMC43NjU2MjUgMy44NTkzNzUgLTIuNjMyODEyIDMuODU5Mzc1IC05LjQzNzUgTCAzLjg1OTM3NSAtMTQuNjA5Mzc1IEwgMTQuMTQwNjI1IC0xNC42MDkzNzUgTCAxNC4xNDA2MjUgLTkuMDQ2ODc1IEMgMTQuMTQwNjI1IC04LjYyODkwNiAxNC4yODEyNSAtOC4yNjU2MjUgMTQuNTYyNSAtNy45NTMxMjUgQyAxNC44NTE1NjIgLTcuNjQ4NDM4IDE1LjIwMzEyNSAtNy41IDE1LjYwOTM3NSAtNy41IEwgMjAuNDA2MjUgLTcuNSBDIDIwLjgyMDMxMiAtNy41IDIxLjE3MTg3NSAtNy42NDg0MzggMjEuNDUzMTI1IC03Ljk1MzEyNSBDIDIxLjczNDM3NSAtOC4yNjU2MjUgMjEuODc1IC04LjYyODkwNiAyMS44NzUgLTkuMDQ2ODc1IEwgMjEuODc1IC0xOC44NTkzNzUgQyAyMS44NzUgLTE5LjI3MzQzOCAyMS43MzQzNzUgLTE5LjYzMjgxMiAyMS40NTMxMjUgLTE5LjkzNzUgQyAyMS4xNzE4NzUgLTIwLjI1IDIwLjgyMDMxMiAtMjAuNDA2MjUgMjAuNDA2MjUgLTIwLjQwNjI1IEwgMTMuNDUzMTI1IC0yMC40MDYyNSBDIDcuMDU0Njg4IC0yMC40MDYyNSAzLjg1OTM3NSAtMjMuODA0Njg4IDMuODU5Mzc1IC0zMC42MDkzNzUgTCAzLjg1OTM3NSAtNDAuNTkzNzUgQyAzLjg1OTM3NSAtNDcuMzk0NTMxIDcuMDU0Njg4IC01MC43OTY4NzUgMTMuNDUzMTI1IC01MC43OTY4NzUgTCAyMi4wMzEyNSAtNTAuNzk2ODc1IEMgMjguNDI1NzgxIC01MC43OTY4NzUgMzEuNjI1IC00Ny4zOTQ1MzEgMzEuNjI1IC00MC41OTM3NSBaIE0gMzEuNjI1IC0zNi44NzUgIi8+PC9nPjwvZz48L2c+PGcgZmlsbD0iIzAwMDAwMCIgZmlsbC1vcGFjaXR5PSIxIj48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg0MC42Njc3MTMsIDY2Ljc2OTc4MykiPjxnPjxwYXRoIGQ9Ik0gMjIuNSAtOC4xODc1IEwgMjIuNSAtMTUuOTIxODc1IEwgMzIuNzgxMjUgLTE1LjkyMTg3NSBMIDMyLjc4MTI1IC05LjQzNzUgQyAzMi43ODEyNSAtMi42MzI4MTIgMjkuNTgyMDMxIDAuNzY1NjI1IDIzLjE4NzUgMC43NjU2MjUgTCAxMy40NTMxMjUgMC43NjU2MjUgQyA3LjA1NDY4OCAwLjc2NTYyNSAzLjg1OTM3NSAtMi42MzI4MTIgMy44NTkzNzUgLTkuNDM3NSBMIDMuODU5Mzc1IC00MC41OTM3NSBDIDMuODU5Mzc1IC00Ny4zOTQ1MzEgNy4wNTQ2ODggLTUwLjc5Njg3NSAxMy40NTMxMjUgLTUwLjc5Njg3NSBMIDIzLjE4NzUgLTUwLjc5Njg3NSBDIDI5LjU4MjAzMSAtNTAuNzk2ODc1IDMyLjc4MTI1IC00Ny4zOTQ1MzEgMzIuNzgxMjUgLTQwLjU5Mzc1IEwgMzIuNzgxMjUgLTM1Ljg3NSBMIDIyLjUgLTM1Ljg3NSBMIDIyLjUgLTQxLjkwNjI1IEMgMjIuNSAtNDIuMzEyNSAyMi4zNTE1NjIgLTQyLjY3MTg3NSAyMi4wNjI1IC00Mi45ODQzNzUgQyAyMS43ODEyNSAtNDMuMjk2ODc1IDIxLjQzNzUgLTQzLjQ1MzEyNSAyMS4wMzEyNSAtNDMuNDUzMTI1IEwgMTYuMTU2MjUgLTQzLjQ1MzEyNSBDIDE1Ljc1IC00My40NTMxMjUgMTUuMzk4NDM4IC00My4yOTY4NzUgMTUuMTA5Mzc1IC00Mi45ODQzNzUgQyAxNC44MjgxMjUgLTQyLjY3MTg3NSAxNC42ODc1IC00Mi4zMTI1IDE0LjY4NzUgLTQxLjkwNjI1IEwgMTQuNjg3NSAtOC4xODc1IEMgMTQuNjg3NSAtNy43ODEyNSAxNC44MjgxMjUgLTcuNDIxODc1IDE1LjEwOTM3NSAtNy4xMDkzNzUgQyAxNS4zOTg0MzggLTYuODA0Njg4IDE1Ljc1IC02LjY1NjI1IDE2LjE1NjI1IC02LjY1NjI1IEwgMjEuMDMxMjUgLTYuNjU2MjUgQyAyMS40Mzc1IC02LjY1NjI1IDIxLjc4MTI1IC02LjgwNDY4OCAyMi4wNjI1IC03LjEwOTM3NSBDIDIyLjM1MTU2MiAtNy40MjE4NzUgMjIuNSAtNy43ODEyNSAyMi41IC04LjE4NzUgWiBNIDIyLjUgLTguMTg3NSAiLz48L2c+PC9nPjwvZz48ZyBmaWxsPSIjMDAwMDAwIiBmaWxsLW9wYWNpdHk9IjEiPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDgwLjA5Mjk5LCA2Ni43Njk3ODMpIj48Zz48cGF0aCBkPSJNIDE0LjY4NzUgLTUwLjAxNTYyNSBMIDE0LjY4NzUgMCBMIDMuODU5Mzc1IDAgTCAzLjg1OTM3NSAtNTAuMDE1NjI1IFogTSAxNC42ODc1IC01MC4wMTU2MjUgIi8+PC9nPjwvZz48L2c+PGcgZmlsbD0iIzAwMDAwMCIgZmlsbC1vcGFjaXR5PSIxIj48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxMDIuOTc1MzAzLCA2Ni43Njk3ODMpIj48Zz48cGF0aCBkPSJNIDE0LjY4NzUgLTguOTY4NzUgTCAyNi42NzE4NzUgLTguOTY4NzUgTCAyNi42NzE4NzUgMCBMIDMuODU5Mzc1IDAgTCAzLjg1OTM3NSAtNTAuMDE1NjI1IEwgMjYuNjcxODc1IC01MC4wMTU2MjUgTCAyNi42NzE4NzUgLTQxLjIwMzEyNSBMIDE0LjY4NzUgLTQxLjIwMzEyNSBMIDE0LjY4NzUgLTI5LjQ1MzEyNSBMIDI1LjkwNjI1IC0yOS40NTMxMjUgTCAyNS45MDYyNSAtMjAuOTUzMTI1IEwgMTQuNjg3NSAtMjAuOTUzMTI1IFogTSAxNC42ODc1IC04Ljk2ODc1ICIvPjwvZz48L2c+PC9nPjxnIGZpbGw9IiMwMDAwMDAiIGZpbGwtb3BhY2l0eT0iMSI+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTM2LjA2MTcwMSwgNjYuNzY5NzgzKSI+PGc+PHBhdGggZD0iTSAzMi41NDY4NzUgMCBMIDIxLjcxODc1IDAgTCAyMS43MTg3NSAtNDEuNTE1NjI1IEMgMjEuNzE4NzUgLTQxLjkyOTY4OCAyMS41NzgxMjUgLTQyLjI4OTA2MiAyMS4yOTY4NzUgLTQyLjU5Mzc1IEMgMjEuMDE1NjI1IC00Mi45MDYyNSAyMC42NjQwNjIgLTQzLjA2MjUgMjAuMjUgLTQzLjA2MjUgTCAxNi4wNzgxMjUgLTQzLjA2MjUgQyAxNS42NzE4NzUgLTQzLjA2MjUgMTUuMzIwMzEyIC00Mi45MDYyNSAxNS4wMzEyNSAtNDIuNTkzNzUgQyAxNC43NSAtNDIuMjg5MDYyIDE0LjYwOTM3NSAtNDEuOTI5Njg4IDE0LjYwOTM3NSAtNDEuNTE1NjI1IEwgMTQuNjA5Mzc1IDAgTCAzLjc4MTI1IDAgTCAzLjc4MTI1IC00MC41OTM3NSBDIDMuNzgxMjUgLTQ3LjM5NDUzMSA2Ljk3NjU2MiAtNTAuNzk2ODc1IDEzLjM3NSAtNTAuNzk2ODc1IEwgMjIuOTY4NzUgLTUwLjc5Njg3NSBDIDI5LjM1MTU2MiAtNTAuNzk2ODc1IDMyLjU0Njg3NSAtNDcuMzk0NTMxIDMyLjU0Njg3NSAtNDAuNTkzNzUgWiBNIDMyLjU0Njg3NSAwICIvPjwvZz48L2c+PC9nPjxnIGZpbGw9IiMwMDAwMDAiIGZpbGwtb3BhY2l0eT0iMSI+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTc2LjAyODEwNiwgNjYuNzY5NzgzKSI+PGc+PHBhdGggZD0iTSAyMi41IC04LjE4NzUgTCAyMi41IC0xNS45MjE4NzUgTCAzMi43ODEyNSAtMTUuOTIxODc1IEwgMzIuNzgxMjUgLTkuNDM3NSBDIDMyLjc4MTI1IC0yLjYzMjgxMiAyOS41ODIwMzEgMC43NjU2MjUgMjMuMTg3NSAwLjc2NTYyNSBMIDEzLjQ1MzEyNSAwLjc2NTYyNSBDIDcuMDU0Njg4IDAuNzY1NjI1IDMuODU5Mzc1IC0yLjYzMjgxMiAzLjg1OTM3NSAtOS40Mzc1IEwgMy44NTkzNzUgLTQwLjU5Mzc1IEMgMy44NTkzNzUgLTQ3LjM5NDUzMSA3LjA1NDY4OCAtNTAuNzk2ODc1IDEzLjQ1MzEyNSAtNTAuNzk2ODc1IEwgMjMuMTg3NSAtNTAuNzk2ODc1IEMgMjkuNTgyMDMxIC01MC43OTY4NzUgMzIuNzgxMjUgLTQ3LjM5NDUzMSAzMi43ODEyNSAtNDAuNTkzNzUgTCAzMi43ODEyNSAtMzUuODc1IEwgMjIuNSAtMzUuODc1IEwgMjIuNSAtNDEuOTA2MjUgQyAyMi41IC00Mi4zMTI1IDIyLjM1MTU2MiAtNDIuNjcxODc1IDIyLjA2MjUgLTQyLjk4NDM3NSBDIDIxLjc4MTI1IC00My4yOTY4NzUgMjEuNDM3NSAtNDMuNDUzMTI1IDIxLjAzMTI1IC00My40NTMxMjUgTCAxNi4xNTYyNSAtNDMuNDUzMTI1IEMgMTUuNzUgLTQzLjQ1MzEyNSAxNS4zOTg0MzggLTQzLjI5Njg3NSAxNS4xMDkzNzUgLTQyLjk4NDM3NSBDIDE0LjgyODEyNSAtNDIuNjcxODc1IDE0LjY4NzUgLTQyLjMxMjUgMTQuNjg3NSAtNDEuOTA2MjUgTCAxNC42ODc1IC04LjE4NzUgQyAxNC42ODc1IC03Ljc4MTI1IDE0LjgyODEyNSAtNy40MjE4NzUgMTUuMTA5Mzc1IC03LjEwOTM3NSBDIDE1LjM5ODQzOCAtNi44MDQ2ODggMTUuNzUgLTYuNjU2MjUgMTYuMTU2MjUgLTYuNjU2MjUgTCAyMS4wMzEyNSAtNi42NTYyNSBDIDIxLjQzNzUgLTYuNjU2MjUgMjEuNzgxMjUgLTYuODA0Njg4IDIyLjA2MjUgLTcuMTA5Mzc1IEMgMjIuMzUxNTYyIC03LjQyMTg3NSAyMi41IC03Ljc4MTI1IDIyLjUgLTguMTg3NSBaIE0gMjIuNSAtOC4xODc1ICIvPjwvZz48L2c+PC9nPjxnIGZpbGw9IiMwMDAwMDAiIGZpbGwtb3BhY2l0eT0iMSI+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjE1LjQ1MzM4MywgNjYuNzY5NzgzKSI+PGc+PHBhdGggZD0iTSAxNC42ODc1IC04Ljk2ODc1IEwgMjYuNjcxODc1IC04Ljk2ODc1IEwgMjYuNjcxODc1IDAgTCAzLjg1OTM3NSAwIEwgMy44NTkzNzUgLTUwLjAxNTYyNSBMIDI2LjY3MTg3NSAtNTAuMDE1NjI1IEwgMjYuNjcxODc1IC00MS4yMDMxMjUgTCAxNC42ODc1IC00MS4yMDMxMjUgTCAxNC42ODc1IC0yOS40NTMxMjUgTCAyNS45MDYyNSAtMjkuNDUzMTI1IEwgMjUuOTA2MjUgLTIwLjk1MzEyNSBMIDE0LjY4NzUgLTIwLjk1MzEyNSBaIE0gMTQuNjg3NSAtOC45Njg3NSAiLz48L2c+PC9nPjwvZz48ZyBmaWxsPSIjMDAwMDAwIiBmaWxsLW9wYWNpdHk9IjEiPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDI0OC41Mzk3ODEsIDY2Ljc2OTc4MykiPjxnPjxwYXRoIGQ9Ik0gMzEuNjI1IC0zNi44NzUgTCAyMS4zNDM3NSAtMzYuODc1IEwgMjEuMzQzNzUgLTQwLjgyODEyNSBDIDIxLjM0Mzc1IC00MS4yMzQzNzUgMjEuMTk1MzEyIC00MS41OTM3NSAyMC45MDYyNSAtNDEuOTA2MjUgQyAyMC42MjUgLTQyLjIxODc1IDIwLjI4MTI1IC00Mi4zNzUgMTkuODc1IC00Mi4zNzUgTCAxNS42MDkzNzUgLTQyLjM3NSBDIDE1LjIwMzEyNSAtNDIuMzc1IDE0Ljg1MTU2MiAtNDIuMjE4NzUgMTQuNTYyNSAtNDEuOTA2MjUgQyAxNC4yODEyNSAtNDEuNTkzNzUgMTQuMTQwNjI1IC00MS4yMzQzNzUgMTQuMTQwNjI1IC00MC44MjgxMjUgTCAxNC4xNDA2MjUgLTMxLjkzNzUgQyAxNC4xNDA2MjUgLTMxLjUxOTUzMSAxNC4yODEyNSAtMzEuMTU2MjUgMTQuNTYyNSAtMzAuODQzNzUgQyAxNC44NTE1NjIgLTMwLjUzOTA2MiAxNS4yMDMxMjUgLTMwLjM5MDYyNSAxNS42MDkzNzUgLTMwLjM5MDYyNSBMIDIyLjU3ODEyNSAtMzAuMzkwNjI1IEMgMjguOTYwOTM4IC0zMC4yODUxNTYgMzIuMTU2MjUgLTI2Ljg3ODkwNiAzMi4xNTYyNSAtMjAuMTcxODc1IEwgMzIuMTU2MjUgLTkuNDM3NSBDIDMyLjE1NjI1IC0yLjYzMjgxMiAyOC45NjA5MzggMC43NjU2MjUgMjIuNTc4MTI1IDAuNzY1NjI1IEwgMTMuNDUzMTI1IDAuNzY1NjI1IEMgNy4wNTQ2ODggMC43NjU2MjUgMy44NTkzNzUgLTIuNjMyODEyIDMuODU5Mzc1IC05LjQzNzUgTCAzLjg1OTM3NSAtMTQuNjA5Mzc1IEwgMTQuMTQwNjI1IC0xNC42MDkzNzUgTCAxNC4xNDA2MjUgLTkuMDQ2ODc1IEMgMTQuMTQwNjI1IC04LjYyODkwNiAxNC4yODEyNSAtOC4yNjU2MjUgMTQuNTYyNSAtNy45NTMxMjUgQyAxNC44NTE1NjIgLTcuNjQ4NDM4IDE1LjIwMzEyNSAtNy41IDE1LjYwOTM3NSAtNy41IEwgMjAuNDA2MjUgLTcuNSBDIDIwLjgyMDMxMiAtNy41IDIxLjE3MTg3NSAtNy42NDg0MzggMjEuNDUzMTI1IC03Ljk1MzEyNSBDIDIxLjczNDM3NSAtOC4yNjU2MjUgMjEuODc1IC04LjYyODkwNiAyMS44NzUgLTkuMDQ2ODc1IEwgMjEuODc1IC0xOC44NTkzNzUgQyAyMS44NzUgLTE5LjI3MzQzOCAyMS43MzQzNzUgLTE5LjYzMjgxMiAyMS40NTMxMjUgLTE5LjkzNzUgQyAyMS4xNzE4NzUgLTIwLjI1IDIwLjgyMDMxMiAtMjAuNDA2MjUgMjAuNDA2MjUgLTIwLjQwNjI1IEwgMTMuNDUzMTI1IC0yMC40MDYyNSBDIDcuMDU0Njg4IC0yMC40MDYyNSAzLjg1OTM3NSAtMjMuODA0Njg4IDMuODU5Mzc1IC0zMC42MDkzNzUgTCAzLjg1OTM3NSAtNDAuNTkzNzUgQyAzLjg1OTM3NSAtNDcuMzk0NTMxIDcuMDU0Njg4IC01MC43OTY4NzUgMTMuNDUzMTI1IC01MC43OTY4NzUgTCAyMi4wMzEyNSAtNTAuNzk2ODc1IEMgMjguNDI1NzgxIC01MC43OTY4NzUgMzEuNjI1IC00Ny4zOTQ1MzEgMzEuNjI1IC00MC41OTM3NSBaIE0gMzEuNjI1IC0zNi44NzUgIi8+PC9nPjwvZz48L2c+PC9nPjwvZz48L3N2Zz4=" alt="eSCIENCES">
+    <p><b>Ressource créée par Tommy Berben, eSCIENCES.be</b> · Défis Code Challenge d’après <i>50 activités avec la carte micro:bit</i> (D. Nibart) · Mise en page et code réalisés avec l’aide de l’IA (Claude, Anthropic) · <b>Licence CC BY-NC-SA 4.0</b></p>
+    <span class="cc">CC BY-NC-SA</span>
+  </div>
+</section>
+
+</div>
+</div>
+
+<nav id="bar" aria-label="Navigation du diaporama">
+  <button id="prev" aria-label="Diapo précédente">←</button>
+  <span id="count">1 / 16</span>
+  <button id="next" aria-label="Diapo suivante">→</button>
+  <div id="bits" class="bits-prog" aria-label="Progression"></div>
+  <span class="hint">Flèches du clavier pour avancer</span>
+  <button id="fs">Plein écran</button>
+</nav>
+
+<script>
+/* Dessin des blocs : chaque bloc reçoit un fond SVG (encoche en haut, tenon en bas,
+   contour plus foncé). Les blocs d'événement (.ev) ont le dessus plat, comme dans MakeCode. */
+(function(){
+  const NEON='#D4FF3D',NEON_D='#8FB000';
+  function hex(c){c=(c||'').trim();if(c.startsWith('rgb')){const m=c.match(/\d+/g);return m.slice(0,3).map(Number)}
+    if(c[0]!=='#')return [30,144,255];if(c.length===4)c='#'+c[1]+c[1]+c[2]+c[2]+c[3]+c[3];return [1,3,5].map(i=>parseInt(c.substr(i,2),16))}
+  function dark(c){return 'rgb('+hex(c).map(v=>Math.round(v*.74)).join(',')+')'}
+  function num(el,prop,def){const v=parseFloat(getComputedStyle(el).getPropertyValue(prop));return isNaN(v)?def:v}
+  function paint(el){
+    const w=el.offsetWidth,h=el.offsetHeight;if(!w||!h)return;
+    const cs=getComputedStyle(el);
+    const on=el.classList.contains('ln')&&el.classList.contains('on');
+    const base=cs.getPropertyValue('--b').trim()||'#1E90FF';
+    const fill=on?NEON:base, stroke=on?NEON_D:dark(fill);
+    const sbc=el.parentElement&&el.parentElement.classList.contains('sbc')?el.parentElement:null;
+    const bar=sbc?num(sbc,'--bar',16):0;
+    const n=num(el,'--n',7), nw=28;
+    const ev=el.classList.contains('ev'), top=el.classList.contains('arm-top'), mid=el.classList.contains('arm-mid'), end=el.classList.contains('arm-end'), inf=el.classList.contains('infini');
+    let tx=14, bx=14, nt=n, nb=n, rt=5, rb=5;
+    if(ev){nt=0}
+    if(top){bx=bar+14;rb=0}
+    if(mid){tx=bar+14;bx=bar+14;rt=0;rb=0}
+    if(end){tx=bar+14;bx=14;rt=0;if(inf){nb=0;rb=6}}
+    const s=.75, W=w-s, B=h-nb-s, H=h-s;
+    let d=rt?`M${s} ${rt} Q${s} ${s} ${rt} ${s}`:`M${s} ${s}`;
+    if(nt>0)d+=` L${tx} ${s} L${tx+nw*.22} ${nt} L${tx+nw*.78} ${nt} L${tx+nw} ${s}`;
+    d+=` L${W-5} ${s} Q${W} ${s} ${W} 5 L${W} ${B-5} Q${W} ${B} ${W-5} ${B}`;
+    if(nb>0)d+=` L${bx+nw} ${B} L${bx+nw*.78} ${H} L${bx+nw*.22} ${H} L${bx} ${B}`;
+    d+=rb?` L${rb} ${B} Q${s} ${B} ${s} ${B-rb} Z`:` L${s} ${B} Z`;
+    let joins='';
+    const cover=(y)=>`<rect x="1.5" y="${y-1.2}" width="${bar-1.5}" height="2.4" fill="${fill}"/>`;
+    if(top)joins+=cover(B);
+    if(mid){joins+=cover(s);joins+=cover(B)}
+    if(end)joins+=cover(s);
+    const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><path d="${d}" fill="${fill}" stroke="${stroke}" stroke-width="1.5" stroke-linejoin="round"/>${joins}</svg>`;
+    el.style.background='url("data:image/svg+xml,'+encodeURIComponent(svg)+'") no-repeat 0 0 / 100% 100%';
+    if(sbc){sbc.style.setProperty('--bd',dark(base))}
+  }
+  window.paintBlocks=function(root){(root||document).querySelectorAll('.sb').forEach(paint)};
+  const stage=document.getElementById('stage');
+  const mo=new MutationObserver(list=>{
+    const todo=new Set();
+    list.forEach(m=>{
+      if(m.type==='attributes'){
+        if(m.attributeName==='hidden'&&!m.target.hidden){m.target.querySelectorAll('.sb').forEach(e=>todo.add(e))}
+        else if(m.target.classList&&m.target.classList.contains('sb'))todo.add(m.target);
+      }else{
+        const t=m.target.nodeType===1?m.target:m.target.parentElement;
+        const c=t&&t.closest?t.closest('.sb'):null;if(c){todo.add(c);c.closest('.sbc')&&c.closest('.sbc').querySelectorAll('.sb').forEach(e=>todo.add(e))}
+        m.addedNodes.forEach(nd=>{if(nd.nodeType!==1)return;if(nd.classList.contains('sb'))todo.add(nd);nd.querySelectorAll('.sb').forEach(e=>todo.add(e))});
+      }
+    });
+    requestAnimationFrame(()=>todo.forEach(paint));
+  });
+  mo.observe(stage,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['class','hidden']});
+  const all=()=>window.paintBlocks(document);
+  all();addEventListener('load',all);
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(all);
+})();
+</script>
+
+<script>
+(function(){
+  const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+
+  /* ---------- motifs 5×5 ---------- */
+  const P={
+    heart:'0101011111111110111000100',
+    small:'0000001010011100010000000',
+    happy:'0000001010000001000101110',
+    yes:  '0000000001000101010001000',
+    no:   '1000101010001000101010001',
+    up:   '0010001110101010010000100',
+    full: '1111111111111111111111111',
+    none: '0000000000000000000000000'
+  };
+  /* petites icônes dans les blocs */
+  $$('.ico').forEach(el=>{const p=P[el.dataset.p]||P.none;el.innerHTML=[...p].map(c=>'<i'+(c==='1'?' class="on"':'')+'></i>').join('')});
+
+  /* ---------- carte miniature ---------- */
+  function board(id,opt){
+    opt=opt||{};
+    const el=document.getElementById(id);
+    const tagB=opt.buttons?'button':'span';
+    el.innerHTML='<span class="logo"></span><div class="leds">'+'<i class="led"></i>'.repeat(25)+'</div>'+
+      '<'+tagB+' class="bt ba"'+(opt.buttons?' type="button" aria-label="Bouton A"':'')+'><b>A</b></'+tagB+'>'+
+      '<'+tagB+' class="bt bb"'+(opt.buttons?' type="button" aria-label="Bouton B"':'')+'><b>B</b></'+tagB+'>'+
+      '<div class="edge"><i></i><i></i><i></i><i></i><i></i></div>';
+    const leds=[...el.querySelectorAll('.led')];
+    const api={el,
+      show(p){p=P[p]||p;leds.forEach((l,i)=>l.classList.toggle('on',p[i]==='1'))},
+      clear(){api.show(P.none)},
+      get(){return leds.map(l=>l.classList.contains('on')?'1':'0').join('')},
+      a:el.querySelector('.ba'),b:el.querySelector('.bb')};
+    return api;
+  }
+
+  /* ---------- diaporama ---------- */
+  const stage=$('#stage'), vp=$('#viewport'), slides=$$('.slide');
+  let cur=0;
+  function fit(){const W=vp.clientWidth,H=vp.clientHeight,s=Math.min(W/1280,H/720);
+    stage.style.transform='scale('+s+')';stage.style.left=((W-1280*s)/2)+'px';stage.style.top=((H-720*s)/2)+'px'}
+  addEventListener('resize',fit);fit();
+  const onLeave=[];
+  function go(i){
+    i=Math.max(0,Math.min(slides.length-1,i));
+    if(i===cur&&!slides[i].hidden)return;
+    onLeave.forEach(f=>f());
+    slides[cur].hidden=true;cur=i;
+    const s=slides[cur];s.hidden=false;s.classList.remove('enter');void s.offsetWidth;s.classList.add('enter');
+    $('#count').textContent=(cur+1)+' / '+slides.length;
+    $$('#bits button').forEach((b,k)=>{b.classList.toggle('on',k<cur);b.classList.toggle('ici',k===cur)});
+    try{history.replaceState(null,'','#diapo-'+(cur+1))}catch(e){}
+  }
+  slides.forEach((s,k)=>{const b=document.createElement('button');b.type='button';b.title=(k+1)+'. '+(s.dataset.name||'');b.setAttribute('aria-label','Diapo '+(k+1)+' : '+(s.dataset.name||''));b.onclick=()=>go(k);$('#bits').appendChild(b)});
+  $('#prev').onclick=()=>go(cur-1);$('#next').onclick=()=>go(cur+1);
+  $('#fs').onclick=()=>{try{if(document.fullscreenElement)document.exitFullscreen();else{const p=document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen();if(p&&p.catch)p.catch(()=>{})}}catch(e){}};
+  document.addEventListener('keydown',e=>{
+    const t=e.target.tagName||'';if(t==='INPUT')return;
+    if(['ArrowRight','PageDown'].includes(e.key)){e.preventDefault();go(cur+1)}
+    else if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();go(cur-1)}
+    else if(e.key===' '&&t!=='BUTTON'&&t!=='SUMMARY'){e.preventDefault();go(cur+1)}
+    else if(e.key==='Home')go(0);else if(e.key==='End')go(slides.length-1);
+  });
+  const m=/^#diapo-(\d+)$/.exec(location.hash);
+  slides.forEach(s=>s.hidden=true);slides[0].hidden=false;go(m?(+m[1]-1):0);
+  $('#count').textContent=(cur+1)+' / '+slides.length;
+  const wait=ms=>new Promise(r=>setTimeout(r,ms));
+
+  /* ---------- 1. titre : cœur qui bat ---------- */
+  const bt=board('mb-title');let beat=0;
+  setInterval(()=>{bt.show(beat++%2?'small':'heart')},700);bt.show('heart');
+  board('mb-flow').show('happy');
+  board('mb-mc').show('heart');
+
+  /* ---------- 3. entrée ou sortie ---------- */
+  const items=[['Bouton A','E'],['Écran LED','S'],['Microphone','E'],['Haut-parleur','S'],['Capteur de température','E'],['Accéléromètre (mouvement)','E'],['Logo tactile','E'],['Broche qui allume une lampe','S']];
+  const sortRes={};
+  items.forEach(([nm,ans],k)=>{
+    const d=document.createElement('div');d.className='it';
+    d.innerHTML='<span class="nm"></span><button class="btn" data-a="E">Entrée</button><button class="btn" data-a="S">Sortie</button>';
+    d.querySelector('.nm').textContent=nm;
+    d.querySelectorAll('button').forEach(b=>b.onclick=()=>{
+      const ok=b.dataset.a===ans;sortRes[k]=ok;d.className='it '+(ok?'ok':'ko');
+      d.querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.classList.add('on');
+      const n=Object.keys(sortRes).length,g=Object.values(sortRes).filter(Boolean).length;
+      $('#sort-score').textContent=g+' / '+items.length+(n===items.length&&g===items.length?' · Parfait !':'');
+    });
+    $('#sort').appendChild(d);
+  });
+
+  /* ---------- 4. explorer la carte ---------- */
+  (function(){
+    const g=$('#av-leds');let h='';
+    for(let r=0;r<5;r++)for(let c=0;c<5;c++)h+=`<rect x="${213+c*40}" y="${125+r*40}" width="14" height="24" rx="2" fill="#FF3B30"/>`;
+    g.innerHTML=h;
+    const edge=(x,lbl)=>`<rect x="${x}" y="368" width="74" height="74" rx="6" fill="#D9A93B"/><circle cx="${x+37}" cy="398" r="17" fill="#23262D"/><text x="${x+37}" y="436" fill="#23262D" font-family="Poppins" font-weight="800" font-size="15" text-anchor="middle">${lbl}</text>`;
+    let e='<rect x="46" y="440" width="508" height="20" fill="#D9A93B"/>';
+    for(let x=50;x<550;x+=8)e+=`<rect x="${x}" y="440" width="4" height="20" fill="#B38A2C"/>`;
+    e+=edge(40,'0')+edge(160,'1')+edge(280,'2')+edge(398,'3V')+edge(492,'GND');
+    $('#av-edge').innerHTML=e;
+    let e2='<rect x="50" y="420" width="500" height="40" fill="#D9A93B"/>';
+    for(let x=54;x<546;x+=8)e2+=`<rect x="${x}" y="420" width="4" height="40" fill="#B38A2C"/>`;
+    $('#ar-edge').innerHTML=e2;
+    let p='';for(let i=0;i<8;i++){const o=10+i*11;p+=`<rect x="${o}" y="-6" width="5" height="6"/><rect x="${o}" y="100" width="5" height="6"/><rect x="-6" y="${o}" width="6" height="5"/><rect x="100" y="${o}" width="6" height="5"/>`}
+    $('#pins-cpu').innerHTML=p;
+  })();
+  const PARTS={
+    leds:['Écran LED','25 petites lumières (5 × 5) pour afficher des dessins, du texte et des nombres. Bonus : elles mesurent aussi la lumière !','Défis 1 à 4, 7'],
+    a:['Bouton A','Appuie dessus pour déclencher une action dans ton programme.','Défi 5'],
+    b:['Bouton B','Un deuxième bouton. A et B ensemble, ça compte comme un troisième bouton : A+B.','Défi 5'],
+    logo:['Logo tactile (V2)','Pose ton doigt dessus : il fonctionne comme un bouton tactile.',''],
+    miclight:['Voyant du micro (V2)','Cette petite lumière s’allume quand le microphone écoute.','Défi 8'],
+    pins:['Broches','Pour brancher d’autres composants avec des pinces crocodile : lampe, moteur, capteur… 0, 1 et 2 servent aux entrées et sorties ; 3V et GND donnent le courant.',''],
+    usb:['Port micro-USB','Le câble relie la carte à l’ordinateur : il l’alimente et transfère le programme.',''],
+    reset:['Bouton reset','Relance le programme depuis le début.',''],
+    batt:['Connecteur batterie','Pour brancher le boîtier à piles : la carte fonctionne sans ordinateur.',''],
+    mic:['Microphone (V2)','Il mesure le bruit autour de la carte.','Défi 8'],
+    cpu:['Processeur','Le cerveau de la carte : il exécute ton programme. Il contient aussi un capteur de température.','Défi 9'],
+    accel:['Accéléromètre et boussole','Il sent quand tu secoues, inclines ou fais tomber la carte. La boussole, elle, trouve le nord.','Défis 6, 10, 11'],
+    speaker:['Haut-parleur (V2)','Il joue des sons et des mélodies.','Défi 12'],
+    radio:['Antenne radio et Bluetooth','Les cartes peuvent s’envoyer des messages sans fil.','']
+  };
+  const seen=new Set(),ids=Object.keys(PARTS);
+  ids.forEach(()=>$('#ex-found').appendChild(document.createElement('i')));
+  $$('.hs').forEach(h=>{h.setAttribute('tabindex','0');h.setAttribute('role','button');h.setAttribute('aria-label',PARTS[h.dataset.id][0]);
+    const act=()=>{const [t,txt,df]=PARTS[h.dataset.id];seen.add(h.dataset.id);
+      $$('.hs').forEach(x=>x.classList.remove('cur'));h.classList.add('cur','seen');
+      const box=$('#ex-info');box.innerHTML='<h3></h3><p></p>'+(df?'<span class="defi"></span>':'');
+      box.querySelector('h3').textContent=t;box.querySelector('p').textContent=txt;if(df)box.querySelector('.defi').textContent='Utile pour : '+df;
+      $('#ex-count').textContent=seen.size+' / 14 découvertes'+(seen.size===14?' ✓':'');
+      $$('#ex-found i').forEach((i,k)=>i.classList.toggle('on',k<seen.size));
+      if(seen.size===14){const p=document.createElement('p');p.className='feedback ok';p.textContent='Bravo, tu as tout découvert !';box.appendChild(p)}
+    };
+    h.addEventListener('click',act);h.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();act()}});
+  });
+  const face=back=>{$('#board-av').toggleAttribute('hidden',back);$('#board-ar').toggleAttribute('hidden',!back);$('#face-ar').classList.toggle('on',back);$('#face-av').classList.toggle('on',!back)};
+  $('#face-av').onclick=()=>face(false);$('#face-ar').onclick=()=>face(true);
+
+  /* ---------- 5. V1 / V2 ---------- */
+  let version=null;
+  $$('[data-v]').forEach(b=>b.onclick=()=>{
+    version=b.dataset.v;$$('[data-v]').forEach(x=>x.classList.toggle('on',x===b));
+    const r=$('#v-res');
+    r.innerHTML=version==='2'
+      ?'<span class="label">Résultat</span><h3 style="font-size:40px">Carte V2</h3><p class="vres">Ta carte a tout : haut-parleur, microphone et logo tactile. Tu pourras faire les <b>12 défis</b> sur ta carte.</p>'
+      :'<span class="label">Résultat</span><h3 style="font-size:40px">Carte V1</h3><p class="vres">Pas de haut-parleur ni de microphone. Les défis <b>8</b> et <b>12</b> marchent dans le <b>simulateur</b>. Pour les tester en vrai, demande une carte V2 à ton professeur.</p>';
+    $('#v2note').innerHTML=version==='2'
+      ?'Ta carte est une <b>V2</b> : tous les défis fonctionnent dessus.'
+      :'Ta carte est une <b>V1</b> : fais les défis <b>8</b> et <b>12</b> dans le simulateur, puis demande une carte V2 pour les tester.';
+  });
+
+  /* ---------- 6. mémoire ---------- */
+  $$('#mem-q button').forEach(b=>b.onclick=()=>{
+    const ok=b.dataset.ok==='1',fb=$('#mem-fb');
+    $$('#mem-q button').forEach(x=>x.classList.remove('good','bad'));b.classList.add(ok?'good':'bad');
+    fb.className='feedback '+(ok?'ok':'ko');
+    fb.textContent=ok?'Exact ! La carte garde le dernier programme reçu, jusqu’au prochain téléchargement.':'Non : la carte garde son programme, même débranchée. Il est remplacé seulement au prochain téléchargement.';
+  });
+
+  /* ---------- 7. interface MakeCode ---------- */
+  const Z=[['sim','le simulateur ?','Simulateur','pour tester ton programme à l’écran'],
+           ['tbx','les menus de blocs ?','Menus de blocs','les blocs rangés par couleur'],
+           ['ws','l’espace de travail ?','Espace de travail','là où tu assembles tes blocs'],
+           ['dl','le bouton pour envoyer le programme sur la carte ?','Télécharger','envoie le programme sur la carte'],
+           ['name','le nom du projet ?','Nom du projet','pour retrouver ton travail'],
+           ['lang','le choix du langage ?','Langage','blocs, JavaScript ou Python']];
+  let zi=0;
+  function drawZ(){
+    const L=$('#mc-legend');L.innerHTML='';
+    Z.forEach((z,k)=>{const li=document.createElement('li');if(k<zi)li.className='ok';li.innerHTML='<span class="k">'+(k+1)+'</span><span>'+(k<zi?'<b>'+z[2]+'</b> : '+z[3]:'?')+'</span>';L.appendChild(li)});
+    $('#mc-ask').textContent=zi<Z.length?(zi+1)+'. '+Z[zi][1]:'Tu connais MakeCode !';
+  }
+  $$('.zone').forEach(b=>b.onclick=()=>{
+    if(zi>=Z.length)return;const fb=$('#mc-fb');
+    if(b.dataset.z===Z[zi][0]){b.classList.add('found');zi++;fb.className='feedback ok';fb.textContent=zi<Z.length?'Trouvé !':'Bravo, tout est trouvé !';drawZ()}
+    else if(!b.classList.contains('found')){b.classList.remove('wrong');void b.offsetWidth;b.classList.add('wrong');fb.className='feedback ko';fb.textContent='Pas ici. Cherche encore.'}
+  });
+  drawZ();
+
+  /* ---------- 8. menus ---------- */
+  const MENUS=[['Base','--m-base'],['Entrée','--m-in'],['Musique','--m-mus'],['LED','--m-led'],['Radio','--m-radio'],['Boucles','--m-loop'],['Logique','--m-logic'],['Variables','--m-var'],['Maths','--m-math']];
+  const BLKS=[
+    ['Base','montrer l’icône <span class="ico" data-p="heart"></span>'],
+    ['Entrée','quand le bouton <span class="sb-dd">A</span> est pressé'],
+    ['Boucles','répéter <span class="sb-num">4</span> fois'],
+    ['Musique','jouer mélodie <span class="sb-dd">♫ ♪ ♫</span>'],
+    ['Maths','choisir au hasard de <span class="sb-num">0</span> à <span class="sb-num">10</span>'],
+    ['Variables','définir <span class="sb-dd">Pas</span> à <span class="sb-num">0</span>'],
+    ['Logique','si <span class="sb-num">vrai</span> alors'],
+    ['LED','tracer graphique en barres de <span class="sb-num">0</span> jusqu’à <span class="sb-num">0</span>']
+  ];
+  let bi=0,bres=[];
+  const tbx=$('#menu-tbx');
+  MENUS.forEach(([nm,v])=>{const b=document.createElement('button');b.className='cat';b.style.setProperty('--c','var('+v+')');b.innerHTML='<i></i>'+nm;b.dataset.m=nm;tbx.appendChild(b);
+    b.onclick=()=>{
+      if(bi>=BLKS.length||bres[bi]!==undefined)return;
+      const ok=nm===BLKS[bi][0];bres[bi]=ok;const fb=$('#menu-fb');
+      $$('#menu-tbx .cat').forEach(x=>x.classList.remove('good','bad'));
+      b.classList.add(ok?'good':'bad');if(!ok)tbx.querySelector('[data-m="'+BLKS[bi][0]+'"]').classList.add('good');
+      fb.className='feedback '+(ok?'ok':'ko');fb.textContent=ok?'Oui ! Menu '+nm+'.':'Non, il est dans '+BLKS[bi][0]+'. Regarde sa couleur.';
+      drawDots();
+      setTimeout(()=>{bi++;$$('#menu-tbx .cat').forEach(x=>x.classList.remove('good','bad'));drawBlk()},1300);
+    }});
+  function drawDots(){const d=$('#menu-dots');d.innerHTML='';BLKS.forEach((_,k)=>{const i=document.createElement('i');if(bres[k]===true)i.className='ok';else if(bres[k]===false)i.className='ko';else if(k===bi)i.className='cur';d.appendChild(i)})}
+  function drawBlk(){
+    const z=$('#menu-blk');drawDots();
+    if(bi>=BLKS.length){const g=bres.filter(Boolean).length;z.innerHTML='<p class="lead" style="font-size:30px;font-family:var(--f-display);font-weight:700">Score : '+g+' / '+BLKS.length+'</p>';
+      $('#menu-fb').textContent='';$('#menu-tip').hidden=false;
+      const r=document.createElement('button');r.className='btn';r.textContent='Recommencer';r.style.marginLeft='20px';r.onclick=()=>{bi=0;bres=[];$('#menu-tip').hidden=true;drawBlk()};z.appendChild(r);return}
+    const [menu,html]=BLKS[bi];const v=MENUS.find(x=>x[0]===menu)[1];
+    z.innerHTML='<div class="script" style="--fs:22px"><div class="sb" style="--b:var('+v+')">'+html+'</div></div>';
+    z.querySelectorAll('.ico').forEach(el=>{el.innerHTML=[...P[el.dataset.p]].map(c=>'<i'+(c==='1'?' class="on"':'')+'></i>').join('')});
+    $('#menu-fb').textContent='';
+  }
+  drawBlk();
+
+  /* ---------- 9. au démarrage / toujours ---------- */
+  const bl=board('mb-loop');let runId=0;
+  const hl=(ids,on)=>ids.forEach(i=>{const e=document.getElementById(i);if(e)e.classList.toggle('on',on)});
+  const allL=['d-l1','t-l1','t-l2','t-l3','t-l4'];
+  function stopLoop(){runId++;hl(allL,false)}
+  onLeave.push(stopLoop);
+  $('#run-start').onclick=async()=>{stopLoop();const id=runId;bl.clear();await wait(250);if(id!==runId)return;hl(['d-l1'],true);bl.show('heart');await wait(600);if(id===runId)hl(['d-l1'],false)};
+  $('#run-loop').onclick=async()=>{stopLoop();const id=runId;bl.clear();
+    while(id===runId){const ms=+$('#t-ms').textContent;
+      for(const [l,act] of [['t-l1',()=>bl.show('heart')],['t-l2',null],['t-l3',()=>bl.show('small')],['t-l4',null]]){
+        if(id!==runId)return;hl(allL,false);hl([l],true);if(act){act();await wait(160)}else await wait(ms)}
+    }};
+  $('#run-stop').onclick=()=>{stopLoop();bl.clear()};
+  const MS=[200,500,1000];
+  $('#t-ms').onclick=()=>{const v=MS[(MS.indexOf(+$('#t-ms').textContent)+1)%MS.length];$('#t-ms').textContent=v;$('#t-ms2').textContent=v};
+
+  /* ---------- 10. premier programme ---------- */
+  const cks=$$('#checks input');
+  cks.forEach(c=>c.onchange=()=>{const n=cks.filter(x=>x.checked).length;$('#first-count').textContent=n+' / 7';
+    $('#first-ok').textContent=n===7?'Bravo ! Ton premier programme tourne sur ta carte.':''});
+  $('#pr').oninput=()=>{
+    const v=$('#pr').value.trim().toUpperCase(),fb=$('#pr-fb');
+    $('#pr-out').textContent='"'+(v||'Hello!')+'"';
+    const plain=v.normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+    if(plain!==v){fb.className='feedback ko';fb.textContent='Attention : la carte ne connaît pas les accents. Écris '+plain+'.'}
+    else if(/[ÇÆŒ]/.test(v)){fb.className='feedback ko';fb.textContent='Attention : évite les lettres spéciales, la carte ne les connaît pas.'}
+    else{fb.textContent=''}
+  };
+
+  /* ---------- 11. événements ---------- */
+  const be=board('mb-ev',{buttons:true});
+  const flash=id=>{const e=document.querySelector('#'+id+' > .arm-top');e.classList.add('on');setTimeout(()=>e.classList.remove('on'),700)};
+  be.a.onclick=()=>{be.show('yes');flash('ev-a')};
+  be.b.onclick=()=>{be.show('no');flash('ev-b')};
+  $('#ev-shake').onclick=()=>{be.el.classList.remove('shake');void be.el.offsetWidth;be.el.classList.add('shake');be.clear();flash('ev-s')};
+
+  /* ---------- 12. dessiner ---------- */
+  board('mb-model').show('up');
+  const bd=board('mb-draw');
+  const lg=$('#ledgrid');
+  for(let i=0;i<25;i++){const b=document.createElement('button');b.type='button';b.setAttribute('aria-label','LED '+(i%5+1)+', ligne '+(Math.floor(i/5)+1));
+    b.onclick=()=>{b.classList.toggle('on');bd.show([...lg.children].map(x=>x.classList.contains('on')?'1':'0').join(''));$('#draw-fb').textContent=''};lg.appendChild(b)}
+  $('#draw-clear').onclick=()=>{[...lg.children].forEach(x=>x.classList.remove('on'));bd.clear();$('#draw-fb').textContent=''};
+  $('#draw-check').onclick=()=>{
+    const g=bd.get(),t=P.up,fb=$('#draw-fb');let diff=0;for(let i=0;i<25;i++)if(g[i]!==t[i])diff++;
+    if(!diff){fb.className='feedback ok';fb.textContent='Parfait ! Dans MakeCode, ça marche exactement comme ça.'}
+    else{fb.className='feedback ko';fb.textContent=diff+' case'+(diff>1?'s ne sont pas':' n’est pas')+' comme sur le modèle.'}
+  };
+
+  /* ---------- 13. veilleuse ---------- */
+  const bn=board('mb-night');
+  function night(){const v=+$('#lux').value;$('#lux-v').textContent=v;const dark=v<50;bn.show(dark?'full':'none');
+    $('#n-on').classList.toggle('on',dark);$('#n-off').classList.toggle('on',!dark)}
+  $('#lux').oninput=night;night();
+
+  /* ---------- 14. fiche défi ---------- */
+  const F={stars:['Le niveau de difficulté','Une, deux ou trois étoiles : les défis deviennent de plus en plus difficiles.'],
+    num:['Le numéro et le nom du défi','Fais les défis dans l’ordre, du n°1 au n°12.'],
+    obj:['Objectif','Ce que ta carte doit réussir à faire. Lis-le bien avant de commencer.'],
+    blo:['Blocs utiles','Les menus de couleur où se cachent les bons blocs.'],
+    how:['Comment on fait ?','Les étapes pas à pas. Certaines fiches ont aussi un « coup de pouce ».'],
+    sol:['Solution','Un code QR à scanner pour vérifier ton travail, une fois que tu as essayé.'],
+    bon:['Défi bonus','Une épreuve en plus pour aller plus loin quand le défi est réussi.']};
+  const fseen=new Set();
+  $$('[data-f]').forEach(b=>b.onclick=()=>{
+    const [t,x]=F[b.dataset.f];fseen.add(b.dataset.f);
+    $$('[data-f]').forEach(y=>y.classList.remove('cur'));b.classList.add('cur','seen');
+    $('#f-info').innerHTML='<span class="label"></span><p class="lead" style="font-size:22px"></p>';
+    $('#f-info .label').textContent=t;$('#f-info p').textContent=x;
+    $('#f-count').textContent=fseen.size+' / 7'+(fseen.size===7?' ✓':'');
+  });
+
+  /* ---------- 15. turbo-check ---------- */
+  const Q=[
+    {q:'Quel est le « cerveau » de la carte micro:bit ?',o:['L’écran LED','Le processeur','Le port USB'],a:1,e:'Le processeur exécute ton programme.'},
+    {q:'Le bouton A est…',o:['une entrée','une sortie','un haut-parleur'],a:0,e:'Il capte une action : c’est une entrée. Les LED et le son sont des sorties.'},
+    {q:'Où vois-tu ton programme fonctionner avant de l’envoyer sur la carte ?',o:['Dans les menus de blocs','Dans le simulateur','Dans le nom du projet'],a:1,e:'Le simulateur, à gauche dans MakeCode, imite la carte.'},
+    {q:'Le bloc « quand le bouton A est pressé » est mauve. Dans quel menu le trouver ?',o:['Base','Entrée','Boucles'],a:1,e:'Mauve = Entrée. La couleur du bloc te donne son menu.'},
+    {q:'Tu veux une animation qui se répète sans s’arrêter. Tu utilises…',o:['« au démarrage »','« toujours »','« effacer l’écran »'],a:1,e:'« toujours » répète son contenu à l’infini.'},
+    {q:'Pour faire défiler « école » sur la carte, tu écris…',o:['école','ecole','ÉCOLE'],a:1,e:'La carte ne connaît pas les accents.'},
+    {q:'Comment envoies-tu ton programme sur la carte ?',o:['Câble USB + bouton Télécharger','Copier-coller','En secouant la carte'],a:0,e:'Le bouton Télécharger et le câble USB transfèrent le programme.'},
+    {q:'Ton défi est réussi avant la fin. Tu…',o:['scannes toutes les solutions','attaques le défi bonus','attends sans rien faire'],a:1,e:'Le défi bonus est là pour aller plus loin.'}
+  ];
+  let qi=0,res=[];
+  function drawQ(){
+    const dots=$('#qdots');dots.innerHTML='';Q.forEach((_,k)=>{const i=document.createElement('i');if(res[k]===true)i.className='ok';else if(res[k]===false)i.className='ko';else if(k===qi)i.className='cur';dots.appendChild(i)});
+    const good=res.filter(x=>x).length;$('#qscore').textContent=good+' / '+Q.length;
+    const z=$('#quiz');z.innerHTML='';
+    if(qi>=Q.length){
+      z.innerHTML='<p class="q" style="font-size:52px">Score : '+good+' / '+Q.length+'</p><p class="lead">'+(good===Q.length?'Parfait ! Tu es prêt pour les défis.':good>=Q.length-2?'Bien joué ! Relis les notions ratées, puis passe à la suite.':'Reprends quelques diapos et retente ta chance.')+'</p>';
+      const b=document.createElement('button');b.className='btn primary';b.textContent='Recommencer';b.style.alignSelf='flex-start';b.onclick=()=>{qi=0;res=[];drawQ()};z.appendChild(b);return}
+    const it=Q[qi];
+    const p=document.createElement('p');p.className='q';p.textContent=(qi+1)+'. '+it.q;z.appendChild(p);
+    const os=document.createElement('div');os.className='opts';z.appendChild(os);
+    const ex=document.createElement('div');
+    it.o.forEach((t,k)=>{const b=document.createElement('button');b.className='opt';b.innerHTML='<span class="l">'+'ABC'[k]+'</span><span></span>';b.lastChild.textContent=t;
+      b.onclick=()=>{if(res[qi]!==undefined)return;res[qi]=(k===it.a);
+        $$('#quiz .opt').forEach((o,j)=>{o.disabled=true;if(j===it.a)o.classList.add('good');else if(j===k)o.classList.add('bad')});
+        ex.className='expl';ex.innerHTML='<b>'+(k===it.a?'Exact ! ':'Pas tout à fait. ')+'</b>';ex.appendChild(document.createTextNode(it.e));
+        const nx=document.createElement('button');nx.className='btn primary';nx.textContent=qi<Q.length-1?'Question suivante':'Voir mon score';nx.style.alignSelf='flex-start';nx.onclick=()=>{qi++;drawQ()};z.appendChild(nx);
+        $('#qscore').textContent=res.filter(x=>x).length+' / '+Q.length;$$('#qdots i')[qi].className=res[qi]?'ok':'ko';
+      };os.appendChild(b)});
+    z.appendChild(ex);
+  }
+  drawQ();
+})();
+</script>
+</body>
+</html>
