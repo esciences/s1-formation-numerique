@@ -188,6 +188,12 @@ button.sb-num:hover{outline:3px solid var(--neon)}
 .hs.seen{stroke:var(--violet);stroke-dasharray:7 6}
 .hs.cur{stroke:var(--neon);stroke-dasharray:none;fill:rgba(212,255,61,.3)}
 .toggle{display:flex;gap:10px}
+.hand{position:absolute;left:272px;top:252px;width:84px;height:84px;pointer-events:none;z-index:3;animation:tap 1.6s ease-in-out infinite;filter:drop-shadow(0 4px 0 rgba(27,16,48,.25))}
+.hand svg{width:100%;height:100%;overflow:visible}
+.hand .ripple{fill:none;stroke:var(--neon);stroke-width:4;opacity:0;animation:ripple 1.6s ease-out infinite}
+@keyframes tap{0%,100%{transform:translate(0,0)}45%{transform:translate(-6px,-10px) scale(1.04)}55%{transform:translate(0,0) scale(.92)}}
+@keyframes ripple{0%,50%{opacity:0;r:4}55%{opacity:1;r:6}90%{opacity:0;r:22}100%{opacity:0}}
+.hand.gone{opacity:0;transition:opacity .3s}
 .info{display:flex;flex-direction:column;gap:12px}
 .info h3{font-size:32px}
 .info p{font-size:21px;line-height:1.45}
@@ -240,6 +246,10 @@ button.sb-num:hover{outline:3px solid var(--neon)}
 .zone.wrong{animation:nope .35s;border-color:var(--ko)}
 @keyframes nope{30%{transform:translateX(-5px)}60%{transform:translateX(5px)}}
 .quest{display:flex;flex-direction:column;gap:14px}
+.go-mc{margin-top:auto;display:flex;align-items:center;justify-content:center;gap:12px;background:var(--violet);color:#fff;text-decoration:none;font:700 24px var(--f-display);padding:16px 20px;border-radius:12px;box-shadow:0 5px 0 #4A1A9E}
+.go-mc:hover{background:#5A20BE}.go-mc:active{transform:translateY(3px);box-shadow:0 2px 0 #4A1A9E}
+.go-mc span{color:var(--neon)}
+.go-mc.inline{margin-top:0;align-self:flex-start;font-size:20px;padding:10px 18px}
 .quest .ask{font:700 27px/1.25 var(--f-display)}
 .legend{display:flex;flex-direction:column;gap:7px;margin:0;padding:0;list-style:none}
 .legend li{font-size:18px;line-height:1.3;display:flex;gap:10px;align-items:baseline;color:var(--muted)}
@@ -270,6 +280,12 @@ button.sb-num:hover{outline:3px solid var(--neon)}
 
 /* ------- premier programme ------- */
 .first-zone{display:grid;grid-template-columns:1.15fr 1fr;gap:30px;flex:1;min-height:0}
+.conn{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;flex:1;min-height:0}
+.conn figure{margin:0;position:relative;display:flex;flex-direction:column;gap:12px;background:#fff;border:1.5px solid var(--filet);border-radius:12px;padding:16px}
+.conn img{width:100%;height:255px;object-fit:contain;border-radius:8px;background:#F7F6FA;border:1px solid var(--filet)}
+.conn figcaption{font-size:19px;line-height:1.4}
+.conn .n,.n4{position:absolute;top:-12px;left:-12px;width:40px;height:40px;border-radius:10px;background:var(--neon);color:var(--ink);font:800 21px/40px var(--f-display);text-align:center;box-shadow:0 3px 0 rgba(27,16,48,.2);z-index:1}
+.n4{position:static;flex:none}
 .checks{display:flex;flex-direction:column;gap:8px;margin:0;padding:0;list-style:none}
 .checks label{display:flex;gap:14px;align-items:flex-start;font-size:20px;line-height:1.35;padding:8px 14px;border-radius:10px;border:1.5px solid var(--filet);cursor:pointer;background:#fff}
 .checks input{width:24px;height:24px;flex:none;accent-color:var(--violet);margin:1px 0 0}
@@ -414,6 +430,7 @@ button.sb-num:hover{outline:3px solid var(--neon)}
   <div class="head"><span class="tag do">Explore</span><span class="pill" id="ex-count">0 / 14 découvertes</span></div>
   <div class="explore">
     <div class="board-wrap">
+      <div class="hand" id="hand" aria-hidden="true"><svg viewBox="0 0 64 64"><circle class="ripple" cx="22" cy="12" r="10"/><path d="M18 30V10a4 4 0 0 1 8 0v16M26 24v-4a4 4 0 0 1 8 0v6M34 24a4 4 0 0 1 8 0v4M42 28a4 4 0 0 1 8 0v12c0 10-7 18-17 18h-4c-6 0-9-2-13-6l-9-9a4 4 0 0 1 6-6l5 5" fill="#fff" stroke="#1B1030" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
       <div class="toggle"><button class="btn on" id="face-av">Face avant</button><button class="btn" id="face-ar">Face arrière</button></div>
       <svg id="board-av" viewBox="0 0 600 480" aria-label="Face avant de la carte">
         <rect x="20" y="20" width="560" height="440" rx="34" fill="#23262D"/>
@@ -436,11 +453,11 @@ button.sb-num:hover{outline:3px solid var(--neon)}
       <svg id="board-ar" viewBox="0 0 600 480" aria-label="Face arrière de la carte" hidden>
         <rect x="20" y="20" width="560" height="440" rx="34" fill="#2A2D35"/>
         <!-- antenne -->
-        <path d="M60 60h40v20h-30v20h30v20h-30v20h40" fill="none" stroke="#D9A93B" stroke-width="4"/>
+        <path d="M60 60h40v20h-30v20h30v20h-30v20h40" fill="none" stroke="#D9A93B" stroke-width="4" transform="rotate(-45 85 110)"/>
         <!-- USB -->
         <rect x="262" y="20" width="76" height="40" rx="4" fill="#B9BEC7" stroke="#8C929C" stroke-width="2"/><rect x="278" y="32" width="44" height="14" rx="3" fill="#6E747E"/>
         <!-- reset -->
-        <rect x="200" y="30" width="34" height="26" rx="4" fill="#C9CCD3"/><circle cx="217" cy="43" r="8" fill="#14161A"/>
+        <rect x="360" y="30" width="34" height="26" rx="4" fill="#C9CCD3"/><circle cx="377" cy="43" r="8" fill="#14161A"/>
         <!-- batterie -->
         <rect x="430" y="28" width="68" height="40" rx="4" fill="#F1EEE6" stroke="#B8B2A2" stroke-width="2"/><rect x="442" y="38" width="16" height="20" fill="#B8B2A2"/><rect x="470" y="38" width="16" height="20" fill="#B8B2A2"/>
         <!-- micro -->
@@ -455,19 +472,19 @@ button.sb-num:hover{outline:3px solid var(--neon)}
         <g transform="translate(300 245) rotate(45)"><rect x="-40" y="-40" width="80" height="80" rx="5" fill="#111216"/><circle r="12" fill="#3A3D45"/></g>
         <g id="ar-edge"></g>
         <rect class="hs" data-id="usb" x="252" y="16" width="96" height="54"/>
-        <rect class="hs" data-id="reset" x="188" y="20" width="58" height="46"/>
+        <rect class="hs" data-id="reset" x="350" y="20" width="56" height="46"/>
         <rect class="hs" data-id="batt" x="420" y="18" width="88" height="60"/>
         <rect class="hs" data-id="mic" x="276" y="86" width="48" height="36"/>
         <rect class="hs" data-id="cpu" x="80" y="178" width="124" height="124"/>
         <rect class="hs" data-id="accel" x="392" y="176" width="74" height="74"/>
         <rect class="hs" data-id="speaker" x="236" y="181" width="128" height="128"/>
-        <rect class="hs" data-id="radio" x="44" y="46" width="100" height="112"/>
+        <rect class="hs" data-id="radio" x="36" y="40" width="104" height="128"/>
       </svg>
     </div>
     <div class="info">
       <div class="box" id="ex-info" style="display:flex;flex-direction:column;gap:12px;min-height:250px">
-        <h3>Clique sur la carte</h3>
-        <p>Chaque partie a un rôle. Explore les deux faces : il y a <b>14 éléments</b> à découvrir.</p>
+        <h3>👆 Clique sur les éléments de la carte</h3>
+        <p>Boutons, écran, broches… Chaque élément a un rôle. Explore la <b>face avant</b> puis la <b>face arrière</b> : il y a <b>14 éléments</b> à découvrir.</p>
       </div>
       <div class="found" id="ex-found" aria-hidden="true"></div>
       <p class="small">Prends aussi ta vraie carte : retrouve chaque élément dessus.</p>
@@ -509,8 +526,8 @@ button.sb-num:hover{outline:3px solid var(--neon)}
       <b>3. La carte exécute</b><span>Le programme tourne sur la carte, sans l’ordinateur.</span></div>
   </div>
   <div class="box" style="display:flex;flex-direction:column;gap:12px">
-    <p class="lead" style="font-size:23px"><b>Question :</b> tu débranches ta carte, puis tu la rebranches. Ton programme…</p>
-    <div class="toggle" id="mem-q"><button class="btn" data-ok="0">a disparu</button><button class="btn" data-ok="1">est toujours là</button></div>
+    <p class="lead" style="font-size:23px"><b>Question :</b> tu débranches ta carte, puis tu la rebranches. Ton programme est-il toujours dans la carte ?</p>
+    <div class="toggle" id="mem-q"><button class="btn" data-ok="1">Oui, il est toujours là</button><button class="btn" data-ok="0">Non, il a disparu</button></div>
     <p class="feedback" id="mem-fb"></p>
   </div>
 </section>
@@ -553,6 +570,7 @@ button.sb-num:hover{outline:3px solid var(--neon)}
       <p class="ask" id="mc-ask"></p>
       <p class="feedback" id="mc-fb"></p>
       <ol class="legend" id="mc-legend"></ol>
+      <a class="go-mc" href="https://makecode.microbit.org/" target="_blank" rel="noopener">Ouvrir MakeCode <span>↗</span></a>
     </div>
   </div>
 </section>
@@ -602,34 +620,50 @@ button.sb-num:hover{outline:3px solid var(--neon)}
 
 <!-- 10 · TON PREMIER PROGRAMME -->
 <section class="slide" data-name="Ton premier programme" hidden>
-  <div class="head"><span class="tag do">Sur ta carte</span><span class="pill" id="first-count">0 / 7</span></div>
+  <div class="head"><span class="tag do">Dans MakeCode</span><span class="pill" id="first-count">0 / 4</span></div>
   <h2>Ton premier programme</h2>
   <div class="first-zone">
-    <ol class="checks" id="checks">
-      <li><label><input type="checkbox"><span class="n">1</span><span>Ouvre <b>makecode.microbit.org</b> dans le navigateur.</span></label></li>
-      <li><label><input type="checkbox"><span class="n">2</span><span>Clique sur <b>Nouveau projet</b> et donne-lui ton prénom.</span></label></li>
-      <li><label><input type="checkbox"><span class="n">3</span><span>Dans <b>Base</b>, glisse <span class="blk-name">« afficher texte »</span> dans <span class="blk-name">« toujours »</span>.</span></label></li>
-      <li><label><input type="checkbox"><span class="n">4</span><span>Remplace « Hello! » par ton prénom. Regarde le <b>simulateur</b>.</span></label></li>
-      <li><label><input type="checkbox"><span class="n">5</span><span>Branche ta carte à l’ordinateur avec le <b>câble USB</b>.</span></label></li>
-      <li><label><input type="checkbox"><span class="n">6</span><span>Clique sur <b>Télécharger</b>. La 1re fois, choisis ta carte dans la liste et clique sur <b>Connecter</b>.</span></label></li>
-      <li><label><input type="checkbox"><span class="n">7</span><span>Ton prénom défile sur ta vraie carte ?</span></label></li>
-    </ol>
+    <div class="col">
+      <ol class="checks" id="checks">
+        <li><label><input type="checkbox"><span class="n">1</span><span>Ouvre <b>MakeCode</b> avec le bouton ci-dessous.</span></label></li>
+        <li><label><input type="checkbox"><span class="n">2</span><span>Clique sur <b>Nouveau projet</b> et donne-lui ton prénom.</span></label></li>
+        <li><label><input type="checkbox"><span class="n">3</span><span>Dans <b>Base</b>, glisse <span class="blk-name">« afficher texte »</span> dans <span class="blk-name">« toujours »</span>.</span></label></li>
+        <li><label><input type="checkbox"><span class="n">4</span><span>Remplace « Hello! » par ton prénom. Regarde le <b>simulateur</b> : ton prénom défile.</span></label></li>
+      </ol>
+      <a class="go-mc inline" href="https://makecode.microbit.org/" target="_blank" rel="noopener">Ouvrir MakeCode <span>↗</span></a>
+    </div>
     <div class="col">
       <div class="name-in"><label for="pr">Ton prénom :</label><input id="pr" maxlength="14" autocomplete="off" placeholder="LOUNA"></div>
       <div class="script" style="--fs:20px"><div class="sbc" style="--b:var(--m-base)"><div class="sb arm-top ev">toujours</div><div class="mouth"><div class="bar"></div><div class="inner">
         <div class="sb">afficher texte <span class="sb-txt" id="pr-out">"Hello!"</span></div>
       </div></div><div class="sb arm-end infini"></div></div></div>
       <p class="feedback" id="pr-fb"></p>
-      <details class="help box"><summary>Ça ne marche pas ?</summary>
-        <ul>
-          <li>Vérifie le câble : bien enfoncé des deux côtés.</li>
-          <li>Un fichier <b>.hex</b> s’est téléchargé ? Glisse-le sur le lecteur <b>MICROBIT</b> dans l’explorateur.</li>
-          <li>Appuie sur le bouton <b>reset</b> au dos de la carte.</li>
-          <li>Toujours rien ? Lève la main.</li>
-        </ul>
-      </details>
       <p class="feedback ok" id="first-ok"></p>
     </div>
+  </div>
+</section>
+
+<!-- 11 · CONNECTER LA CARTE -->
+<section class="slide" data-name="Connecte ta carte" hidden>
+  <div class="head"><span class="tag do">Sur ta carte</span><span class="pill">À faire une seule fois</span></div>
+  <h2>Connecte ta carte à MakeCode</h2>
+  <div class="conn">
+    <figure><span class="n">1</span><img src="img/microbit-connexion-2.png" alt="Menu ouvert à côté du bouton Télécharger : Connecter l'appareil, Télécharger en tant que fichier, Aide"><figcaption>Branche ta carte avec le <b>câble USB</b>. Clique sur <b>•••</b> à côté de Télécharger, puis sur <b>Connecter l’appareil</b>.</figcaption></figure>
+    <figure><span class="n">2</span><img src="img/microbit-connexion-1.png" alt="Fenêtre « Connectez votre micro:bit à votre ordinateur » avec le bouton Suivant"><figcaption>Une fenêtre s’ouvre. Clique sur <b>Suivant</b>.</figcaption></figure>
+    <figure><span class="n">3</span><img src="img/microbit-connexion-3.png" alt="Fenêtre « Associer votre micro:bit à votre navigateur » avec le bouton Associer"><figcaption>Clique sur <b>Associer</b>, choisis <b>BBC micro:bit CMSIS-DAP</b> puis clique sur <b>Connecter</b>.</figcaption></figure>
+  </div>
+  <div class="row" style="gap:20px;align-items:flex-start">
+    <div class="box soft grow" style="display:flex;gap:16px;align-items:center">
+      <span class="n4">4</span><p class="lead" style="font-size:21px">Clique sur <b>Télécharger</b> : ton prénom défile sur ta vraie carte ! Ensuite, chaque clic sur Télécharger envoie directement le programme.</p>
+    </div>
+    <details class="help box" style="width:430px;flex:none"><summary>Ça ne marche pas ?</summary>
+      <ul>
+        <li>Vérifie le câble : bien enfoncé des deux côtés.</li>
+        <li>Un fichier <b>.hex</b> s’est téléchargé ? Glisse-le sur le lecteur <b>MICROBIT</b> dans l’explorateur.</li>
+        <li>Appuie sur le bouton <b>reset</b> au dos de la carte.</li>
+        <li>Toujours rien ? Lève la main.</li>
+      </ul>
+    </details>
   </div>
 </section>
 
@@ -781,7 +815,7 @@ button.sb-num:hover{outline:3px solid var(--neon)}
 
 <nav id="bar" aria-label="Navigation du diaporama">
   <button id="prev" aria-label="Diapo précédente">←</button>
-  <span id="count">1 / 16</span>
+  <span id="count">1 / 17</span>
   <button id="next" aria-label="Diapo suivante">→</button>
   <div id="bits" class="bits-prog" aria-label="Progression"></div>
   <span class="hint">Flèches du clavier pour avancer</span>
@@ -925,7 +959,8 @@ button.sb-num:hover{outline:3px solid var(--neon)}
   board('mb-mc').show('heart');
 
   /* ---------- 3. entrée ou sortie ---------- */
-  const items=[['Bouton A','E'],['Écran LED','S'],['Microphone','E'],['Haut-parleur','S'],['Capteur de température','E'],['Accéléromètre (mouvement)','E'],['Logo tactile','E'],['Broche qui allume une lampe','S']];
+  const items=[['Écran LED','S'],['Bouton A','E'],['Haut-parleur','S'],['Lampe branchée sur une broche','S'],['Microphone','E'],['Moteur branché sur une broche','S'],['Accéléromètre (mouvement)','E'],['Buzzer branché sur une broche','S']];
+  for(let i=items.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[items[i],items[j]]=[items[j],items[i]]}
   const sortRes={};
   items.forEach(([nm,ans],k)=>{
     const d=document.createElement('div');d.className='it';
@@ -975,7 +1010,7 @@ button.sb-num:hover{outline:3px solid var(--neon)}
   const seen=new Set(),ids=Object.keys(PARTS);
   ids.forEach(()=>$('#ex-found').appendChild(document.createElement('i')));
   $$('.hs').forEach(h=>{h.setAttribute('tabindex','0');h.setAttribute('role','button');h.setAttribute('aria-label',PARTS[h.dataset.id][0]);
-    const act=()=>{const [t,txt,df]=PARTS[h.dataset.id];seen.add(h.dataset.id);
+    const act=()=>{const [t,txt,df]=PARTS[h.dataset.id];seen.add(h.dataset.id);$('#hand').classList.add('gone');
       $$('.hs').forEach(x=>x.classList.remove('cur'));h.classList.add('cur','seen');
       const box=$('#ex-info');box.innerHTML='<h3></h3><p></p>'+(df?'<span class="defi"></span>':'');
       box.querySelector('h3').textContent=t;box.querySelector('p').textContent=txt;if(df)box.querySelector('.defi').textContent='Utile pour : '+df;
@@ -1084,8 +1119,8 @@ button.sb-num:hover{outline:3px solid var(--neon)}
 
   /* ---------- 10. premier programme ---------- */
   const cks=$$('#checks input');
-  cks.forEach(c=>c.onchange=()=>{const n=cks.filter(x=>x.checked).length;$('#first-count').textContent=n+' / 7';
-    $('#first-ok').textContent=n===7?'Bravo ! Ton premier programme tourne sur ta carte.':''});
+  cks.forEach(c=>c.onchange=()=>{const n=cks.filter(x=>x.checked).length;$('#first-count').textContent=n+' / 4';
+    $('#first-ok').textContent=n===4?'Bravo ! Passe à la suite pour l’envoyer sur ta carte.':''});
   $('#pr').oninput=()=>{
     const v=$('#pr').value.trim().toUpperCase(),fb=$('#pr-fb');
     $('#pr-out').textContent='"'+(v||'Hello!')+'"';
