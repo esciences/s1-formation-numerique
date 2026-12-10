@@ -373,6 +373,130 @@ button.sb-num:hover{outline:3px solid var(--neon)}
 .credits img{height:42px}
 .credits p{font-size:15px;line-height:1.5;color:var(--muted)}
 .credits p b{color:var(--ink)}
+
+/* ------- badges « où je travaille » ------- */
+.ou{display:inline-flex;gap:8px;flex-wrap:wrap}
+.badge{display:inline-flex;align-items:center;gap:7px;font:700 15px/1 var(--f-display);padding:6px 13px 6px 9px;border-radius:999px;border:2px solid transparent;white-space:nowrap}
+.badge svg{width:18px;height:18px;flex:none}
+.b-lis{background:#fff;border-color:var(--filet);color:var(--muted)}
+.b-ici{background:var(--neon);border-color:var(--ink);color:var(--ink)}
+.b-mc{background:#5B3FB8;color:#fff}
+.b-carte{background:var(--pcb);color:#fff}
+.ou-legende{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
+.ou-legende .item{display:flex;align-items:center;gap:8px;font-size:17px;color:var(--muted)}
+.tag::before{background:var(--violet)!important;outline:0!important}
+
+/* ------- connexion ------- */
+.conn4{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;flex:1;min-height:0}
+.conn4 figure{margin:0;position:relative;display:flex;flex-direction:column;gap:10px;background:#fff;border:1.5px solid var(--filet);border-radius:12px;padding:14px}
+.conn4 .vis,.conn4 img{width:100%;height:190px;object-fit:contain;border-radius:8px;background:#F7F6FA;border:1px solid var(--filet);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.conn4 figcaption{font-size:18px;line-height:1.38}
+.conn4 .n{position:absolute;top:-12px;left:-12px;width:40px;height:40px;border-radius:10px;background:var(--neon);color:var(--ink);font:800 21px/40px var(--f-display);text-align:center;box-shadow:0 3px 0 rgba(27,16,48,.2);z-index:1}
+.conn4 .b-mini{position:absolute;top:10px;right:10px}
+.mc-home{width:100%;height:100%;display:flex;flex-direction:column}
+.mc-home .t{height:34px;background:#5B3FB8;color:#fff;font:700 14px var(--f-body);display:flex;align-items:center;padding:0 12px;gap:8px}
+.mc-home .c{flex:1;display:flex;align-items:center;justify-content:center;gap:14px}
+.mc-home .np{width:110px;height:100px;border-radius:10px;background:#fff;border:3px solid var(--neon);box-shadow:0 0 0 3px var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font:700 14px var(--f-body);color:#5B3FB8}
+.mc-home .np b{font-size:36px;line-height:1}
+.mc-home .old{width:80px;height:80px;border-radius:10px;background:#E9E5F3}
+
+/* ------- capteurs interactifs ------- */
+.sens button.s{background:#fff;text-align:left;cursor:pointer;font:inherit;color:inherit}
+.sens button.s:hover{border-color:var(--violet)}
+.sens button.s.on{border:2px solid var(--violet);background:var(--violet-clair);box-shadow:0 3px 0 rgba(108,43,217,.25)}
+.sb-in{width:68px;border:0;border-radius:999px;background:#fff;color:#3A3550;text-align:center;font:inherit;font-weight:700;padding:1px 6px;-moz-appearance:textfield}
+.sb-in::-webkit-inner-spin-button,.sb-in::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.sb-in:focus,.sb-in:hover{outline:3px solid var(--neon)}
+.sb-op{border:0;border-radius:6px;background:rgba(0,0,0,.2);color:#fff;font:inherit;font-weight:800;padding:1px 10px;cursor:pointer}
+.sb-op:hover{outline:3px solid var(--neon)}
+.why{display:inline-flex;align-items:center;gap:6px;border:2px solid var(--violet);background:#fff;color:var(--violet);border-radius:999px;padding:2px 12px;font:700 14px var(--f-display);cursor:pointer}
+.why:hover{background:var(--violet-clair)}
+.why b{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--violet);color:#fff;font-size:13px}
+.slider .top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+#s-expl{font-size:17px;padding:8px 12px}
+.slide[data-name="Les capteurs"]{gap:14px}
+.slide[data-name="Les capteurs"] h2{font-size:40px}
+.slide[data-name="Les capteurs"] .sens-zone .col{gap:10px}
+.slide[data-name="Les capteurs"] .slider.box{padding:10px 16px}
+.slide[data-name="Les capteurs"] .sens .s{padding:8px 14px}
+#s-expl b.oui{color:var(--ok)} #s-expl b.non{color:var(--ko)}
+
+/* ------- popup 255 ------- */
+dialog.pop{border:0;border-radius:18px;padding:26px 28px;max-width:520px;width:calc(100% - 32px);color:var(--ink);font-family:var(--f-body);box-shadow:0 20px 50px rgba(27,16,48,.35)}
+dialog.pop::backdrop{background:rgba(27,16,48,.45)}
+dialog.pop h3{font:800 28px var(--f-display);margin:0 0 8px}
+dialog.pop p{font-size:18px;line-height:1.45}
+.bits8{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;margin:16px 0 6px}
+.bits8 button{width:100%;height:52px;border-radius:8px;border:2px solid var(--violet);background:#fff;color:var(--violet);font:800 24px var(--f-code);cursor:pointer;padding:0}
+.bits8 button.on{background:var(--violet);color:#fff}
+.bits8 small{display:block;text-align:center;font:600 11px var(--f-code);color:var(--muted)}
+.val8{display:flex;align-items:baseline;justify-content:center;gap:10px;margin:8px 0 6px}
+.val8 b{font:800 44px var(--f-display);color:var(--violet);min-width:3ch;text-align:center}
+.val8 span{font-size:17px;color:var(--muted)}
+.pop .foot{display:flex;justify-content:flex-end;margin-top:14px}
+
+/* ------- défis numériques ------- */
+.dz{display:grid;grid-template-columns:640px 1fr;gap:30px;flex:1;min-height:0}
+.ecran2{display:grid;grid-template-columns:340px 1fr;gap:8px;background:#2B2540;border-radius:14px;padding:8px;height:600px}
+.win{background:#fff;border-radius:8px;overflow:hidden;display:flex;flex-direction:column;min-height:0}
+.wbar{height:24px;background:#EDE9F5;display:flex;align-items:center;gap:5px;padding:0 8px;font:700 11px var(--f-body);color:var(--muted);flex:none}
+.wbar i{width:8px;height:8px;border-radius:50%;background:#CFC6E3}
+.wbar span{margin-left:6px}
+.dp{display:flex;flex-direction:column;gap:6px;padding:0 0 6px;font-size:12px;line-height:1.3;flex:1;min-height:0;background:#F8F6FC}
+.dp .hb{background:var(--violet);color:#fff;display:flex;align-items:center;gap:6px;padding:6px 8px;font:700 10px var(--f-display);letter-spacing:.05em}
+.dp .hb .sp{flex:1}
+.dp .hb .mk{background:var(--neon);color:var(--ink);border-radius:4px;padding:2px 6px}
+.dp .hb .ls{border:1.5px solid #fff;border-radius:4px;padding:1px 6px}
+.pz{position:relative;display:block;width:auto;margin:0 8px;text-align:left;background:#fff;border:1.5px solid var(--filet);border-radius:8px;padding:6px 8px;cursor:pointer;font:inherit;color:inherit}
+.pz:hover{outline:3px solid var(--neon);outline-offset:1px}
+.pz.cur{outline:3px solid var(--neon);outline-offset:1px;background:#FCFFEA}
+.pz.seen::after{content:"✓";position:absolute;right:-6px;top:-6px;width:20px;height:20px;border-radius:50%;background:var(--violet);color:#fff;font:700 12px/20px var(--f-display);text-align:center}
+.pz .lb{display:block;font:700 9px var(--f-display);letter-spacing:.09em;text-transform:uppercase;margin-bottom:3px}
+.pz.flat{background:transparent;border-color:transparent;padding:3px 4px}
+.dp .row1{display:flex;align-items:center;justify-content:space-between;margin:6px 8px 0;gap:6px}
+.dp .row1 .pz{margin:0}
+.dp .nm{font:800 10px var(--f-display);background:var(--ink);color:#fff;border-radius:4px;padding:2px 6px;margin-right:4px}
+.dp .st{color:#F5A623;font-size:13px;letter-spacing:1px}.dp .st i{color:#DCD4EA;font-style:normal}
+.dp .ok{font:700 10px var(--f-display);color:var(--ok);border:1.5px solid var(--ok);border-radius:5px;padding:2px 6px}
+.dp h4{font:800 19px var(--f-display);margin:2px 12px 0}
+.dp .ob{display:flex;align-items:center;gap:8px;border-left:4px solid var(--violet)}
+.mini5{display:inline-grid;grid-template-columns:repeat(5,5px);gap:2px;padding:4px;background:var(--pcb);border-radius:4px;flex:none}
+.mini5 i{width:5px;height:6px;border-radius:1px;background:#4A4E58}.mini5 i.on{background:#FF3B30}
+.dp .chip{display:inline-block;background:var(--m-base);color:#fff;font-weight:700;border-radius:4px;padding:1px 8px;font-size:11px}
+.dp .stp{display:flex;gap:6px;align-items:flex-start;margin-top:3px}
+.dp .stp b{flex:none;width:16px;height:16px;border-radius:50%;background:var(--ambre);font:800 10px/16px var(--f-display);text-align:center}
+.dp .stp.done b{background:var(--ok);color:#fff}
+.dp .stp.done{color:var(--muted)}
+.dp .bsol{display:inline-block;border:1.5px solid var(--ok);color:var(--ok);border-radius:5px;padding:2px 8px;font:700 11px var(--f-display)}
+.dp .bo{border-left:4px solid var(--magenta)}
+.dp .navb{margin-top:auto;display:flex;justify-content:space-between;align-items:center;padding:6px 8px 0;border-top:1px solid var(--filet);font:700 10px var(--f-display);color:var(--violet)}
+.dp .navb .s{background:var(--violet);color:#fff;border-radius:4px;padding:3px 8px}
+.wmc{display:flex;flex-direction:column;flex:1;min-height:0}
+.wmc .t{height:28px;background:#5B3FB8;color:#fff;font:700 12px var(--f-body);display:flex;align-items:center;padding:0 10px;flex:none}
+.wmc .bd{flex:1;display:grid;grid-template-columns:100px 1fr;min-height:0}
+.wmc .sm{background:#EEEAF7;display:flex;align-items:flex-start;justify-content:center;padding-top:40px}
+.wmc .ws{overflow:hidden;background:#F7F6FA;background-image:radial-gradient(#D9D3E6 1px,transparent 1px);background-size:14px 14px;padding:14px 10px}
+.wmc .ws .script{--fs:11px;--n:5px}
+.wmc .ws .sb{min-height:calc(26px + 5px);padding:4px 9px calc(4px + 5px)}
+.wmc .ft{height:34px;border-top:1px solid #E6E1F0;display:flex;align-items:center;padding:0 8px;flex:none}
+.wmc .ft span{background:#5B3FB8;color:#fff;border-radius:5px;font:700 11px var(--f-body);padding:5px 12px}
+
+/* ------- turbo-check (5 d'affilée) ------- */
+.qhead{display:flex;align-items:center;gap:14px}
+.qrule{font-size:19px;color:var(--muted)}
+.qwin{display:flex;flex-direction:column;gap:16px;align-items:flex-start}
+.qwin .big5{font:800 64px/1 var(--f-display);color:var(--violet)}
+#lock-msg{font-size:19px;font-weight:700;color:var(--ko)}
+#lock-msg.secoue{animation:nope .4s}
+#bar #next.verrou{background:#B9AED1;border-color:#B9AED1}
+#bar .bits-prog button.verrou{border-style:dashed;opacity:.5}
+
+/* ------- fin ------- */
+.cote2{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:#2B2540;border-radius:12px;padding:6px;height:150px}
+.cote2 div{border-radius:7px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font:700 17px var(--f-display);text-align:center}
+.cote2 .g{background:#fff;color:var(--violet)}
+.cote2 .d{background:#5B3FB8;color:#fff}
+.cote2 small{font:600 13px var(--f-body);opacity:.8}
 </style>
 </head>
 <body>
@@ -396,7 +520,7 @@ button.sb-num:hover{outline:3px solid var(--neon)}
 </section>
 
 <!-- 2 · TA MISSION -->
-<section class="slide" data-name="Ta mission" hidden>
+<section class="slide" data-name="Ta mission" data-ou="lis" hidden>
   <div class="head"><span class="tag">Ta mission</span></div>
   <h2>Trois étapes, à ton rythme</h2>
   <div class="steps3">
@@ -411,12 +535,13 @@ button.sb-num:hover{outline:3px solid var(--neon)}
       <span><svg viewBox="0 0 26 26" fill="none" stroke="#1B1030" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="7" height="6" rx="1.5"/><path d="M6.5 9v5c0 4 3 6 7 6h3"/><rect x="16.5" y="17" width="7" height="6" rx="1.5"/></svg>Un câble USB</span>
       <span><svg viewBox="0 0 26 26" fill="none" stroke="#1B1030" stroke-width="2" stroke-linejoin="round"><rect x="4" y="5" width="18" height="12" rx="2"/><path d="M1.5 21h23"/></svg>Un ordinateur</span>
     </div>
-    <p class="small">Avance avec la flèche <kbd>→</kbd>. Fais chaque petite activité avant de passer à la suite.</p>
+    <p class="small">Avance avec la flèche <kbd>→</kbd>. En haut de chaque diapo, un badge te dit <b>où travailler</b> :</p>
+    <div class="ou-legende" id="ou-legende"></div>
   </div>
 </section>
 
 <!-- 3 · C'EST QUOI ? -->
-<section class="slide" data-name="C'est quoi ?" hidden>
+<section class="slide" data-name="C'est quoi ?" data-ou="lis ici" hidden>
   <div class="head"><span class="tag">La carte</span></div>
   <h2>Un mini-ordinateur <span class="neon">de poche</span></h2>
   <div class="chain">
@@ -426,13 +551,13 @@ button.sb-num:hover{outline:3px solid var(--neon)}
     <div class="arr">→</div>
     <div class="box s"><b>Sorties</b><span>Elle <b>agit</b> : allume des LED, joue un son…</span></div>
   </div>
-  <div class="head" style="margin-top:4px"><span class="tag do">À toi</span><span class="lead" style="font-size:22px">Entrée ou sortie ?</span><span class="counter" id="sort-score" style="margin-left:auto"></span></div>
+  <div class="head" style="margin-top:4px"><span class="lead" style="font-size:22px"><b>À toi :</b> entrée ou sortie ?</span><span class="counter" id="sort-score" style="margin-left:auto"></span></div>
   <div class="sort" id="sort"></div>
 </section>
 
 <!-- 4 · EXPLORE LA CARTE -->
-<section class="slide" data-name="Explore la carte" hidden>
-  <div class="head"><span class="tag do">Explore</span><span class="pill" id="ex-count">0 / 14 découvertes</span></div>
+<section class="slide" data-name="Explore la carte" data-ou="ici carte" hidden>
+  <div class="head"><span class="tag">La carte</span><span class="pill" id="ex-count">0 / 14 découvertes</span></div>
   <div class="explore">
     <div class="board-wrap">
       <div class="hand" id="hand" aria-hidden="true"><svg viewBox="0 0 64 64"><circle class="ripple" cx="22" cy="6" r="10"/><path d="M18 36V10Q18 5 22 5Q26 5 26 10V24Q26 20 30 20Q34 20 34 24V27Q34 23 38 23Q42 23 42 27V30Q42 26 46 26Q50 26 50 30V44Q50 58 36 58H28Q22 58 18 53L8 42Q5 38 9 35Q12 33 15 36L18 39Z" fill="#fff" stroke="#1B1030" stroke-width="3" stroke-linejoin="round"/><path d="M26 25v7M34 28v5M42 31v4" stroke="#1B1030" stroke-width="2.5" stroke-linecap="round"/></svg></div>
@@ -498,8 +623,8 @@ button.sb-num:hover{outline:3px solid var(--neon)}
 </section>
 
 <!-- 5 · V1 OU V2 -->
-<section class="slide" data-name="V1 ou V2 ?" hidden>
-  <div class="head"><span class="tag do">Ta carte</span></div>
+<section class="slide" data-name="V1 ou V2 ?" data-ou="carte ici" hidden>
+  <div class="head"><span class="tag">La carte</span></div>
   <h2>Ta carte : V1 ou V2 ?</h2>
   <p class="lead">Il existe deux versions. La <b>V2</b> a en plus un <b>haut-parleur</b> et un <b>microphone</b>.<br>Retourne ta carte et regarde bien.</p>
   <div class="vzone">
@@ -517,7 +642,7 @@ button.sb-num:hover{outline:3px solid var(--neon)}
 </section>
 
 <!-- 6 · DE L'ORDI À LA CARTE -->
-<section class="slide" data-name="De l'ordi à la carte" hidden>
+<section class="slide" data-name="De l'ordi à la carte" data-ou="lis ici" hidden>
   <div class="head"><span class="tag">Comment ça marche ?</span></div>
   <h2>De l’ordinateur à la carte</h2>
   <div class="flow">
@@ -538,8 +663,8 @@ button.sb-num:hover{outline:3px solid var(--neon)}
 </section>
 
 <!-- 7 · L'INTERFACE MAKECODE -->
-<section class="slide" data-name="L'interface MakeCode" hidden>
-  <div class="head"><span class="tag do">MakeCode</span><span class="pill">makecode.microbit.org</span></div>
+<section class="slide" data-name="L'interface MakeCode" data-ou="ici" hidden>
+  <div class="head"><span class="tag">MakeCode</span><span class="pill">makecode.microbit.org</span></div>
   <div class="mc-zone">
     <div class="mc" id="mc">
       <div class="top"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9H3z"/></svg>MakeCode
@@ -581,8 +706,8 @@ button.sb-num:hover{outline:3px solid var(--neon)}
 </section>
 
 <!-- 8 · LES MENUS DE BLOCS -->
-<section class="slide" data-name="Les menus de blocs" hidden>
-  <div class="head"><span class="tag do">Les blocs</span><div class="dots" id="menu-dots" style="margin-left:auto"></div></div>
+<section class="slide" data-name="Les menus de blocs" data-ou="ici" hidden>
+  <div class="head"><span class="tag">Les blocs</span><div class="dots" id="menu-dots" style="margin-left:auto"></div></div>
   <h2>Chaque menu a <span class="neon">sa couleur</span></h2>
   <div class="menus-zone">
     <div class="toolbox" id="menu-tbx"></div>
@@ -596,8 +721,8 @@ button.sb-num:hover{outline:3px solid var(--neon)}
 </section>
 
 <!-- 9 · AU DÉMARRAGE OU TOUJOURS -->
-<section class="slide" data-name="Au démarrage ou toujours ?" hidden>
-  <div class="head"><span class="tag do">Les blocs</span></div>
+<section class="slide" data-name="Au démarrage ou toujours ?" data-ou="ici" hidden>
+  <div class="head"><span class="tag">Les blocs</span></div>
   <h2>« au démarrage » ou « toujours » ?</h2>
   <div class="loop-zone">
     <div class="box">
@@ -623,19 +748,58 @@ button.sb-num:hover{outline:3px solid var(--neon)}
   </div>
 </section>
 
-<!-- 10 · TON PREMIER PROGRAMME -->
-<section class="slide" data-name="Ton premier programme" hidden>
-  <div class="head"><span class="tag do">Dans MakeCode</span><span class="pill" id="first-count">0 / 4</span></div>
+<!-- 10 · CONNECTER LA CARTE -->
+<section class="slide" data-name="Connecte ta carte" data-ou="makecode carte" hidden>
+  <div class="head"><span class="tag">Connexion</span><span class="pill">À faire au début de chaque séance</span></div>
+  <h2>Branche ta carte et connecte-la à MakeCode</h2>
+  <div class="conn4">
+    <figure><span class="n">1</span>
+      <div class="vis"><div class="mc-home"><div class="t">MakeCode · micro:bit</div><div class="c"><div class="np"><b>+</b>Nouveau projet</div><div class="old"></div></div></div></div>
+      <figcaption>Ouvre <b>MakeCode</b> et clique sur <b>Nouveau projet</b>. Donne-lui ton prénom.</figcaption></figure>
+    <figure><span class="n">2</span>
+      <div class="vis"><svg viewBox="0 0 260 170" width="100%" height="100%" aria-label="La carte reliée à l’ordinateur par le câble USB">
+        <rect x="150" y="40" width="96" height="64" rx="5" fill="#fff" stroke="#1B1030" stroke-width="4"/><rect x="136" y="104" width="124" height="10" rx="3" fill="#1B1030"/>
+        <rect x="160" y="50" width="76" height="44" rx="2" fill="#F1ECFB"/><rect x="168" y="60" width="30" height="8" rx="2" fill="#5B3FB8"/><rect x="176" y="72" width="40" height="8" rx="2" fill="#1E90FF"/>
+        <rect x="14" y="74" width="80" height="66" rx="7" fill="#23262D"/>
+        <g fill="#FF3B30"><rect x="36" y="94" width="4" height="7"/><rect x="50" y="94" width="4" height="7"/><rect x="64" y="94" width="4" height="7"/><rect x="43" y="108" width="4" height="7"/><rect x="57" y="108" width="4" height="7"/></g>
+        <rect x="18" y="130" width="72" height="10" fill="#D9A93B"/>
+        <rect x="44" y="62" width="20" height="14" rx="2" fill="#9AA0AA" stroke="#1B1030" stroke-width="2"/>
+        <path d="M54 62 C54 20 120 18 136 104" fill="none" stroke="#1B1030" stroke-width="5" stroke-linecap="round"/>
+        <rect x="128" y="96" width="16" height="12" rx="2" fill="#9AA0AA" stroke="#1B1030" stroke-width="2"/>
+        <circle cx="76" cy="82" r="4" fill="#F5A623"/><circle cx="76" cy="82" r="9" fill="none" stroke="#F5A623" stroke-width="2" opacity=".6"/>
+        <text x="54" y="160" text-anchor="middle" font-family="Poppins" font-weight="700" font-size="12" fill="#5E5670">petit bout</text>
+        <text x="198" y="134" text-anchor="middle" font-family="Poppins" font-weight="700" font-size="12" fill="#5E5670">grand bout</text>
+      </svg></div>
+      <figcaption>Branche le <b>câble USB</b> : le petit bout dans la carte, le grand dans l’ordinateur. Une petite lumière s’allume sur la carte.</figcaption></figure>
+    <figure><span class="n">3</span><img src="img/microbit-connexion-2.png" alt="Menu ouvert à côté du bouton Télécharger : Connecter l'appareil">
+      <figcaption>Dans MakeCode, clique sur <b>•••</b> à côté de Télécharger, puis sur <b>Connecter l’appareil</b>.</figcaption></figure>
+    <figure><span class="n">4</span><img src="img/microbit-connexion-3.png" alt="Fenêtre « Associer votre micro:bit » avec le bouton Associer">
+      <figcaption><b>Suivant</b>, puis <b>Associer</b>. Choisis <b>BBC micro:bit CMSIS-DAP</b> et clique sur <b>Connecter</b>.</figcaption></figure>
+  </div>
+  <div class="row" style="gap:20px;align-items:flex-start">
+    <a class="go-mc inline" href="https://makecode.microbit.org/#lang=fr" target="_blank" rel="noopener">Ouvrir MakeCode <span>↗</span></a>
+    <details class="help box grow"><summary>Ça ne marche pas ?</summary>
+      <ul>
+        <li>Vérifie le câble : bien enfoncé des deux côtés.</li>
+        <li>Pas de « BBC micro:bit » dans la liste ? Change de port USB, puis recommence l’étape 3.</li>
+        <li>Toujours rien ? Lève la main.</li>
+      </ul>
+    </details>
+  </div>
+</section>
+
+<!-- 11 · TON PREMIER PROGRAMME -->
+<section class="slide" data-name="Ton premier programme" data-ou="makecode carte" hidden>
+  <div class="head"><span class="tag">Premier programme</span><span class="pill" id="first-count">0 / 3</span></div>
   <h2>Ton premier programme</h2>
   <div class="first-zone">
     <div class="col">
       <ol class="checks" id="checks">
-        <li><label><input type="checkbox"><span class="n">1</span><span>Ouvre <b>MakeCode</b> avec le bouton ci-dessous.</span></label></li>
-        <li><label><input type="checkbox"><span class="n">2</span><span>Clique sur <b>Nouveau projet</b> et donne-lui ton prénom.</span></label></li>
-        <li><label><input type="checkbox"><span class="n">3</span><span>Dans <b>Base</b>, glisse <span class="blk-name">« afficher texte »</span> dans <span class="blk-name">« toujours »</span>.</span></label></li>
-        <li><label><input type="checkbox"><span class="n">4</span><span>Remplace « Hello! » par ton prénom. Regarde le <b>simulateur</b> : ton prénom défile.</span></label></li>
+        <li><label><input type="checkbox"><span class="n">1</span><span>Dans <b>Base</b>, glisse <span class="blk-name">« afficher texte »</span> dans <span class="blk-name">« toujours »</span>.</span></label></li>
+        <li><label><input type="checkbox"><span class="n">2</span><span>Remplace « Hello! » par ton prénom. Regarde le <b>simulateur</b> : ton prénom défile.</span></label></li>
+        <li><label><input type="checkbox"><span class="n">3</span><span>Clique sur <b>Télécharger</b> et regarde <b>ta vraie carte</b> : ton prénom défile dessus&nbsp;!</span></label></li>
       </ol>
-      <a class="go-mc inline" href="https://makecode.microbit.org/" target="_blank" rel="noopener">Ouvrir MakeCode <span>↗</span></a>
+      <p class="small" style="font-size:18px">Ensuite, chaque clic sur <b>Télécharger</b> envoie directement ton programme sur la carte.</p>
     </div>
     <div class="col">
       <div class="name-in"><label for="pr">Ton prénom :</label><input id="pr" maxlength="14" autocomplete="off" placeholder="LOUNA"></div>
@@ -648,41 +812,17 @@ button.sb-num:hover{outline:3px solid var(--neon)}
   </div>
 </section>
 
-<!-- 11 · CONNECTER LA CARTE -->
-<section class="slide" data-name="Connecte ta carte" hidden>
-  <div class="head"><span class="tag do">Sur ta carte</span><span class="pill">À faire une seule fois</span></div>
-  <h2>Connecte ta carte à MakeCode</h2>
-  <div class="conn">
-    <figure><span class="n">1</span><img src="img/microbit-connexion-2.png" alt="Menu ouvert à côté du bouton Télécharger : Connecter l'appareil, Télécharger en tant que fichier, Aide"><figcaption>Branche ta carte avec le <b>câble USB</b>. Clique sur <b>•••</b> à côté de Télécharger, puis sur <b>Connecter l’appareil</b>.</figcaption></figure>
-    <figure><span class="n">2</span><img src="img/microbit-connexion-1.png" alt="Fenêtre « Connectez votre micro:bit à votre ordinateur » avec le bouton Suivant"><figcaption>Une fenêtre s’ouvre. Clique sur <b>Suivant</b>.</figcaption></figure>
-    <figure><span class="n">3</span><img src="img/microbit-connexion-3.png" alt="Fenêtre « Associer votre micro:bit à votre navigateur » avec le bouton Associer"><figcaption>Clique sur <b>Associer</b>, choisis <b>BBC micro:bit CMSIS-DAP</b> puis clique sur <b>Connecter</b>.</figcaption></figure>
-  </div>
-  <div class="row" style="gap:20px;align-items:flex-start">
-    <div class="box soft grow" style="display:flex;gap:16px;align-items:center">
-      <span class="n4">4</span><p class="lead" style="font-size:21px">Clique sur <b>Télécharger</b> : ton prénom défile sur ta vraie carte ! Ensuite, chaque clic sur Télécharger envoie directement le programme.</p>
-    </div>
-    <details class="help box" style="width:430px;flex:none"><summary>Ça ne marche pas ?</summary>
-      <ul>
-        <li>Vérifie le câble : bien enfoncé des deux côtés.</li>
-        <li>Un fichier <b>.hex</b> s’est téléchargé ? Glisse-le sur le lecteur <b>MICROBIT</b> dans l’explorateur.</li>
-        <li>Appuie sur le bouton <b>reset</b> au dos de la carte.</li>
-        <li>Toujours rien ? Lève la main.</li>
-      </ul>
-    </details>
-  </div>
-</section>
-
 <!-- 11 · LES ÉVÉNEMENTS -->
-<section class="slide" data-name="Les événements" hidden>
-  <div class="head"><span class="tag do">Les blocs</span></div>
+<section class="slide" data-name="Les événements" data-ou="ici" hidden>
+  <div class="head"><span class="tag">Les blocs</span></div>
   <h2>Quand il se passe <span class="neon">quelque chose</span>…</h2>
   <div class="ev-zone">
     <div class="col" style="gap:18px">
       <p class="lead" style="font-size:22px">Un <b>événement</b>, c’est une action sur la carte : un bouton pressé, la carte secouée… Le programme <b>attend</b>, puis il réagit. Ces blocs sont dans le menu <b style="color:var(--m-in)">Entrée</b>.</p>
       <div class="ev-scripts script" style="--fs:18px">
-        <div class="sbc" style="--b:var(--m-in)" id="ev-a"><div class="sb arm-top ev ln">quand le bouton <span class="sb-dd">A</span> est pressé</div><div class="mouth"><div class="bar"></div><div class="inner">
+        <div class="sbc" style="--b:var(--m-in)" id="ev-a"><div class="sb arm-top ev ln">lorsque le bouton <span class="sb-dd">A</span> est pressé</div><div class="mouth"><div class="bar"></div><div class="inner">
           <div class="sb" style="--b:var(--m-base)">montrer l’icône <span class="ico" data-p="yes"></span></div></div></div><div class="sb arm-end infini"></div></div>
-        <div class="sbc" style="--b:var(--m-in)" id="ev-b"><div class="sb arm-top ev ln">quand le bouton <span class="sb-dd">B</span> est pressé</div><div class="mouth"><div class="bar"></div><div class="inner">
+        <div class="sbc" style="--b:var(--m-in)" id="ev-b"><div class="sb arm-top ev ln">lorsque le bouton <span class="sb-dd">B</span> est pressé</div><div class="mouth"><div class="bar"></div><div class="inner">
           <div class="sb" style="--b:var(--m-base)">montrer l’icône <span class="ico" data-p="no"></span></div></div></div><div class="sb arm-end infini"></div></div>
         <div class="sbc" style="--b:var(--m-in)" id="ev-s"><div class="sb arm-top ev ln">lorsque <span class="sb-dd">secouer</span></div><div class="mouth"><div class="bar"></div><div class="inner">
           <div class="sb" style="--b:var(--m-base)">effacer l’écran</div></div></div><div class="sb arm-end infini"></div></div>
@@ -690,15 +830,15 @@ button.sb-num:hover{outline:3px solid var(--neon)}
     </div>
     <div class="ev-sim">
       <span class="label">Teste : clique sur A, sur B, puis secoue</span>
-      <div class="mb" id="mb-ev" style="--w:320px"></div>
+      <div style="position:relative"><div class="mb" id="mb-ev" style="--w:320px"></div><div class="hand" id="hand-a" style="left:13px;top:106px" aria-hidden="true"><svg viewBox="0 0 64 64"><circle class="ripple" cx="22" cy="6" r="10"/><path d="M18 36V10Q18 5 22 5Q26 5 26 10V24Q26 20 30 20Q34 20 34 24V27Q34 23 38 23Q42 23 42 27V30Q42 26 46 26Q50 26 50 30V44Q50 58 36 58H28Q22 58 18 53L8 42Q5 38 9 35Q12 33 15 36L18 39Z" fill="#fff" stroke="#1B1030" stroke-width="3" stroke-linejoin="round"/><path d="M26 25v7M34 28v5M42 31v4" stroke="#1B1030" stroke-width="2.5" stroke-linecap="round"/></svg></div></div>
       <button class="btn primary" id="ev-shake">Secouer la carte</button>
     </div>
   </div>
 </section>
 
 <!-- 12 · DESSINER AVEC LES LED -->
-<section class="slide" data-name="Dessiner avec les LED" hidden>
-  <div class="head"><span class="tag do">Les blocs</span></div>
+<section class="slide" data-name="Dessiner avec les LED" data-ou="ici" hidden>
+  <div class="head"><span class="tag">Les blocs</span></div>
   <h2>Dessine avec les 25 LED</h2>
   <div class="draw-zone">
     <div class="script" style="--fs:20px">
@@ -716,101 +856,107 @@ button.sb-num:hover{outline:3px solid var(--neon)}
   </div>
 </section>
 
-<!-- 13 · LES CAPTEURS -->
-<section class="slide" data-name="Les capteurs" hidden>
-  <div class="head"><span class="tag do">Les capteurs</span></div>
+<!-- 14 · LES CAPTEURS -->
+<section class="slide" data-name="Les capteurs" data-ou="ici" hidden>
+  <div class="head"><span class="tag">Les capteurs</span></div>
   <h2>La carte <span class="neon">mesure</span> ce qui l’entoure</h2>
   <div class="sens-zone">
-    <div class="sens">
-      <div class="s"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="8" fill="#F5A623"/><g stroke="#F5A623" stroke-width="3" stroke-linecap="round"><path d="M20 3v5M20 32v5M3 20h5M32 20h5M8 8l3.5 3.5M28.5 28.5L32 32M8 32l3.5-3.5M28.5 11.5L32 8"/></g></svg><div><b>Lumière</b><span>« niveau d’intensité lumineuse » : de 0 (noir) à 255</span></div></div>
-      <div class="s"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="16" y="4" width="8" height="22" rx="4" fill="none" stroke="#E0299B" stroke-width="3"/><circle cx="20" cy="30" r="7" fill="#E0299B"/></svg><div><b>Température</b><span>« température (°C) » : en degrés Celsius</span></div></div>
-      <div class="s"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="14" y="4" width="12" height="20" rx="6" fill="#6C2BD9"/><path d="M9 19a11 11 0 0 0 22 0M20 30v6" stroke="#6C2BD9" stroke-width="3" fill="none" stroke-linecap="round"/></svg><div><b>Son <small>(V2)</small></b><span>« niveau sonore » : de 0 (silence) à 255</span></div></div>
-      <div class="s"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="10" y="9" width="20" height="22" rx="4" fill="#22C55E"/><path d="M4 14q-3 6 0 12M36 14q3 6 0 12" stroke="#22C55E" stroke-width="3" fill="none" stroke-linecap="round"/></svg><div><b>Mouvement</b><span>« lorsque secouer », « incliné à gauche »…</span></div></div>
-      <p class="small" style="font-size:17px">Dans le <b>simulateur</b>, un curseur apparaît pour faire varier la mesure.</p>
+    <div class="sens" id="sens">
+      <p class="small" style="font-size:17px">Clique sur un capteur :</p>
+      <button class="s on" data-s="lum"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="8" fill="#F5A623"/><g stroke="#F5A623" stroke-width="3" stroke-linecap="round"><path d="M20 3v5M20 32v5M3 20h5M32 20h5M8 8l3.5 3.5M28.5 28.5L32 32M8 32l3.5-3.5M28.5 11.5L32 8"/></g></svg><div><b>Lumière</b><span>« niveau d’intensité lumineuse » : de 0 (noir) à 255</span></div></button>
+      <button class="s" data-s="temp"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="16" y="4" width="8" height="22" rx="4" fill="none" stroke="#E0299B" stroke-width="3"/><circle cx="20" cy="30" r="7" fill="#E0299B"/></svg><div><b>Température</b><span>« température (°C) » : en degrés Celsius</span></div></button>
+      <button class="s" data-s="son"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="14" y="4" width="12" height="20" rx="6" fill="#6C2BD9"/><path d="M9 19a11 11 0 0 0 22 0M20 30v6" stroke="#6C2BD9" stroke-width="3" fill="none" stroke-linecap="round"/></svg><div><b>Son <small>(V2)</small></b><span>« niveau sonore » : de 0 (silence) à 255</span></div></button>
+      <button class="s" data-s="mvt"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="10" y="9" width="20" height="22" rx="4" fill="#22C55E"/><path d="M4 14q-3 6 0 12M36 14q3 6 0 12" stroke="#22C55E" stroke-width="3" fill="none" stroke-linecap="round"/></svg><div><b>Mouvement</b><span>« lorsque secouer », « incliner à gauche »…</span></div></button>
     </div>
     <div class="col">
-      <p class="lead" style="font-size:22px">Une <b>veilleuse</b> : dans le noir, toutes les LED s’allument. Bouge le curseur.</p>
-      <div class="night">
-        <div class="script" style="--fs:16px;--n:6px"><div class="sbc" style="--b:var(--m-base)"><div class="sb arm-top ev">toujours</div><div class="mouth"><div class="bar"></div><div class="inner">
-          <div class="sbc" style="--b:var(--m-logic)"><div class="sb arm-top">si <span class="sb-bool"><span class="sb-rep">niveau d’intensité lumineuse</span> &lt; <span class="sb-num">50</span></span> alors</div>
-            <div class="mouth"><div class="bar"></div><div class="inner"><div class="sb ln" id="n-on" style="--b:var(--m-base)">allumer toutes les LED</div></div></div>
-            <div class="sb arm-mid">sinon</div>
-            <div class="mouth"><div class="bar"></div><div class="inner"><div class="sb ln" id="n-off" style="--b:var(--m-base)">effacer l’écran</div></div></div>
-            <div class="sb arm-end"></div></div>
-        </div></div><div class="sb arm-end infini"></div></div></div>
-        <div class="mb" id="mb-night" style="--w:190px"></div>
-      </div>
-      <div class="slider box"><span class="label">Lumière autour de la carte</span><input type="range" id="lux" min="0" max="255" value="180" aria-label="Niveau de lumière"><div class="val"><span>🌙 noir</span><span id="lux-v">180</span><span>☀️ plein jour</span></div></div>
+      <p class="lead" style="font-size:21px" id="s-lead"></p>
+      <div class="night"><div class="script" id="s-code" style="--fs:16px;--n:6px"></div><div class="mb" id="mb-night" style="--w:190px"></div></div>
+      <div class="slider box" id="s-slider"><div class="top"><span class="label" id="s-lab"></span><button class="why" id="why255" type="button"><b>?</b>Pourquoi 255&nbsp;?</button></div><input type="range" id="lux" aria-label="Valeur mesurée"><div class="val"><span id="s-min"></span><span id="lux-v"></span><span id="s-max"></span></div></div>
+      <button class="btn primary" id="s-shake" style="align-self:flex-start" hidden>Secouer la carte</button>
+      <p class="expl" id="s-expl"></p>
     </div>
   </div>
 </section>
 
-<!-- 14 · LES DÉFIS -->
-<section class="slide" data-name="Les défis" hidden>
+<!-- 15 · LES DÉFIS -->
+<section class="slide" data-name="Les défis" data-ou="ici" hidden>
   <div class="head"><span class="tag">Code Challenge</span><span class="pill" id="f-count">0 / 7</span></div>
-  <div class="defi-zone">
-    <div class="fiche" id="fiche">
-      <div class="fh"><span class="brand">Code<br>Challenge</span>
-        <div class="ttl">
-          <button class="fhz" data-f="stars"><span class="stars"><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 20.9l1.6-7L2 9.2l7.1-.6z" fill="#F5A623"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 20.9l1.6-7L2 9.2l7.1-.6z" fill="#C9CCD3"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 20.9l1.6-7L2 9.2l7.1-.6z" fill="#C9CCD3"/></svg></span></button>
-          <button class="fhz" data-f="num"><span class="num">DÉFI #1</span> <span class="nm">LE CŒUR</span></button>
-        </div></div>
-      <button class="fz obj" data-f="obj"><b>OBJECTIF</b><span>Programme ta carte pour qu’elle affiche un cœur lumineux…</span></button>
-      <button class="fz blo" data-f="blo"><b>BLOCS UTILES</b><span><i class="mini-blk">Base</i></span></button>
-      <button class="fz how" data-f="how"><b>COMMENT ON FAIT ?</b><span>• Dans le menu Base, cherche le bloc « montrer l’icône ».<br>• Glisse-le dans « au démarrage ».<br>• Regarde le simulateur…</span></button>
-      <button class="fz sol" data-f="sol"><b>SOLUTION</b><span><svg class="qr" viewBox="0 0 21 21" aria-hidden="true"><rect width="21" height="21" fill="#fff"/><path fill="#1E4A6B" d="M0 0h7v7H0zM14 0h7v7h-7zM0 14h7v7H0z"/><path fill="#fff" d="M1 1h5v5H1zM15 1h5v5h-5zM1 15h5v5H1z"/><path fill="#1E4A6B" d="M2 2h3v3H2zM16 2h3v3h-3zM2 16h3v3H2zM9 1h2v2H9zM8 4h3v2H8zM9 8h3v2H9zM13 9h2v3h-2zM8 12h2v3H8zM11 14h3v2h-3zM15 13h2v2h-2zM17 16h3v2h-3zM14 18h2v3h-2zM10 17h2v3h-2zM1 9h3v2H1zM5 10h2v2H5zM18 9h3v2h-3z"/></svg></span></button>
-      <button class="fz bon" data-f="bon"><b>DÉFI BONUS</b><span>Tu as réussi du premier coup ? Essaie d’afficher un autre dessin !</span></button>
+  <div class="dz">
+    <div class="ecran2" aria-label="Les défis à gauche, MakeCode à droite">
+      <div class="win">
+        <div class="wbar"><i></i><i></i><i></i><span>Code Challenge</span></div>
+        <div class="dp">
+          <div class="hb"><span>CODE CHALLENGE</span><span class="sp"></span><span class="mk">MakeCode ↗</span><span class="ls">Les 12 défis ▾</span></div>
+          <div class="row1">
+            <button class="pz flat" data-f="num"><span class="nm">DÉFI #1</span><span class="st">★<i>★★</i></span></button>
+            <button class="pz flat" data-f="reussi"><span class="ok">J’ai réussi</span></button>
+          </div>
+          <h4>Le cœur</h4>
+          <button class="pz ob" data-f="obj"><span><span class="lb" style="color:var(--violet)">Objectif</span>Affiche un cœur lumineux sur ta carte.</span><span class="mini5" id="mini5"></span></button>
+          <button class="pz" data-f="blo"><span class="lb" style="color:var(--muted)">Blocs utiles</span><span class="chip">● Base</span></button>
+          <button class="pz" data-f="how"><span class="lb" style="color:#A65F00">Comment on fait ?</span>
+            <span class="stp done"><b>✓</b><span>Dans Base, prends « montrer l’icône ».</span></span>
+            <span class="stp"><b>2</b><span>Glisse-le dans « au démarrage ».</span></span></button>
+          <button class="pz" data-f="sol"><span class="lb" style="color:var(--ok)">Solution</span><span class="bsol">Afficher la solution</span></button>
+          <button class="pz bo" data-f="bon"><span class="lb" style="color:#C2187F">Défi bonus</span>Affiche un autre dessin !</button>
+          <div class="navb"><span>← Précédent</span><span style="color:var(--muted)">Défi 1 / 12</span><span class="s">Suivant →</span></div>
+        </div>
+      </div>
+      <div class="win">
+        <div class="wbar"><i></i><i></i><i></i><span>MakeCode</span></div>
+        <div class="wmc">
+          <div class="t">MakeCode</div>
+          <div class="bd"><div class="sm"><div class="mb" id="mb-split" style="--w:96px"></div></div>
+            <div class="ws"><div class="script"><div class="sbc" style="--b:var(--m-base);--bar:10px"><div class="sb arm-top ev">au démarrage</div><div class="mouth"><div class="bar"></div><div class="inner"><div class="sb">montrer l’icône <span class="ico" data-p="heart"></span></div></div></div><div class="sb arm-end infini"></div></div></div></div></div>
+          <div class="ft"><span>⬇ Télécharger</span></div>
+        </div>
+      </div>
     </div>
     <div class="col" style="gap:16px">
-      <h2 style="font-size:40px">Comment lire une fiche défi ?</h2>
-      <div class="box soft" id="f-info" style="min-height:140px;display:flex;flex-direction:column;gap:8px">
-        <span class="label">Clique sur chaque partie de la fiche</span>
-        <p class="lead" style="font-size:21px">Il y en a 7. Chaque fiche défi est construite de la même façon.</p>
+      <h2 style="font-size:38px">Les défis, à côté de MakeCode</h2>
+      <div class="box soft" id="f-info" style="min-height:130px;display:flex;flex-direction:column;gap:8px">
+        <span class="label">Clique sur chaque partie du défi</span>
+        <p class="lead" style="font-size:21px">Il y en a 7. Les 12 défis sont construits de la même façon.</p>
       </div>
       <ol class="rules">
-        <li><i>1</i><span>Fais les défis <b>dans l’ordre</b>, du n°1 au n°12.</span></li>
-        <li><i>2</i><span>Teste d’abord dans le <b>simulateur</b>, puis sur ta <b>carte</b>.</span></li>
-        <li><i>3</i><span>Le code QR sert à <b>vérifier</b> ton travail, pas à copier.</span></li>
-        <li><i>4</i><span>Fini avant les autres ? Attaque le <b>défi bonus</b>.</span></li>
+        <li><i>1</i><span>Les défis <b>à gauche</b>, MakeCode <b>à droite</b> : tu lis d’un côté, tu codes de l’autre.</span></li>
+        <li><i>2</i><span>Fais les défis <b>dans l’ordre</b>. Teste dans le <b>simulateur</b>, puis sur ta <b>carte</b>.</span></li>
+        <li><i>3</i><span>La solution est <b>cachée</b> : ouvre-la pour vérifier, pas pour copier.</span></li>
       </ol>
       <p class="v2note" id="v2note">Les défis <b>8</b> (sonomètre) et <b>12</b> (musicien) demandent une <b>carte V2</b>.</p>
     </div>
   </div>
 </section>
 
-<!-- 15 · TURBO-CHECK -->
-<section class="slide" data-name="Turbo-check" hidden>
-  <div class="head"><span class="tag do">Turbo-check</span><div class="dots" id="qdots"></div><span class="counter" id="qscore" style="margin-left:auto"></span></div>
+<!-- 16 · TURBO-CHECK -->
+<section class="slide" data-name="Turbo-check" data-ou="ici" hidden>
+  <div class="head"><span class="tag">Turbo-check</span><div class="dots" id="qdots"></div><span class="counter" id="qscore" style="margin-left:auto"></span></div>
+  <p class="qrule">Réponds juste à <b>5 questions d’affilée</b> pour débloquer la suite. Une erreur ? On recommence avec de nouvelles questions.</p>
   <div class="quiz" id="quiz"></div>
+  <p id="lock-msg" aria-live="polite"></p>
 </section>
 
-<!-- 16 · PRÊT ! -->
-<section class="slide" data-name="Prêt pour les défis" hidden>
+<!-- 17 · PRÊT ! -->
+<section class="slide" data-name="Prêt pour les défis" data-ou="lis" hidden>
   <div class="head"><span class="tag">Et maintenant ?</span></div>
   <div class="end">
     <div class="call">
       <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#D4FF3D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 13V5.5a1.5 1.5 0 0 1 3 0V12M11 11.5v-2a1.5 1.5 0 0 1 3 0V12M14 10.5a1.5 1.5 0 0 1 3 0V12M17 11.5a1.5 1.5 0 0 1 3 0V16a6 6 0 0 1-6 6h-2c-2.8 0-4.5-.9-6-2.4L3.4 16.4a1.5 1.5 0 0 1 2.1-2.1L8 16.5"/></svg>
       <h2>Tu es prêt !</h2>
-      <p>Lève la main et <span class="neon">demande la farde des 12 défis</span> à ton professeur.</p>
-      <p style="font-size:20px">Garde ta carte et ton câble : c’est parti !</p>
+      <p>Les <span class="neon">12 défis Code Challenge</span> t’attendent.</p>
       <div class="go-row">
-        <a class="go-defis" href="https://drive.google.com/file/d/1VSA-mHAfWFxLfT_gMu9uLOxLLPvK4iHC/view?usp=sharing" target="_blank" rel="noopener">Voir les 12 défis <span>↗</span></a>
-        <a class="go-defis alt" href="https://makecode.microbit.org/" target="_blank" rel="noopener">Ouvrir MakeCode <span>↗</span></a>
+        <a class="go-defis" href="code-challenge.html">Relever les 12 défis <span>→</span></a>
+        <a class="go-defis alt" href="https://makecode.microbit.org/#lang=fr" target="_blank" rel="noopener">Ouvrir MakeCode <span>↗</span></a>
       </div>
-      <p style="font-size:18px">Crée <b>un nouveau projet pour chaque défi</b> et nomme-le avec son numéro : <b>Defi 1</b>, <b>Defi 2</b>…</p>
     </div>
-    <div class="col">
-      <span class="label">À retenir</span>
-      <div class="memo">
-        <div><b>Entrées</b>boutons et capteurs : la carte capte.</div>
-        <div><b>Sorties</b>LED et son : la carte agit.</div>
-        <div><b>Simulateur</b>je teste avant d’envoyer.</div>
-        <div><b>Télécharger</b>j’envoie le programme sur la carte.</div>
-        <div><b>au démarrage</b>une seule fois.</div>
-        <div><b>toujours</b>en boucle, à l’infini.</div>
-        <div><b>Événement</b>la carte attend une action, puis réagit.</div>
-        <div><b>Couleur</b>la couleur du bloc = son menu.</div>
-      </div>
+    <div class="col" style="gap:18px">
+      <span class="label">Pour bien travailler</span>
+      <div class="cote2"><div class="g">Les défis<small>je lis</small></div><div class="d">MakeCode<small>je code</small></div></div>
+      <ol class="rules">
+        <li><i>1</i><span>Place les défis <b>à gauche</b> et MakeCode <b>à droite</b>.</span></li>
+        <li><i>2</i><span>Un <b>nouveau projet</b> par défi : <b>Defi 1</b>, <b>Defi 2</b>…</span></li>
+        <li><i>3</i><span>Garde ta carte <b>branchée</b> pour tester en vrai.</span></li>
+      </ol>
     </div>
   </div>
   <div class="credits">
@@ -831,6 +977,15 @@ button.sb-num:hover{outline:3px solid var(--neon)}
   <span class="hint">Flèches du clavier pour avancer</span>
   <button id="fs">Plein écran</button>
 </nav>
+
+<dialog class="pop" id="dlg255" aria-labelledby="t255">
+  <h3 id="t255">Pourquoi 255 ?</h3>
+  <p>La carte range chaque mesure dans <b>un octet</b> : 8 cases qui valent <b>0</b> ou <b>1</b>.</p>
+  <div class="bits8" id="bits8"></div>
+  <div class="val8"><span>=</span><b id="v8">255</b></div>
+  <p>Avec 8 cases, on peut écrire <b>256 nombres</b> : de <b>0</b> (tout à 0) à <b>255</b> (tout à 1). Clique sur les cases pour essayer&nbsp;!</p>
+  <div class="foot"><button class="btn primary" id="close255" type="button">J’ai compris</button></div>
+</dialog>
 
 <script>
 /* Dessin des blocs : chaque bloc reçoit un fond SVG (encoche en haut, tenon en bas,
@@ -906,6 +1061,8 @@ button.sb-num:hover{outline:3px solid var(--neon)}
     yes:  '0000000001000101010001000',
     no:   '1000101010001000101010001',
     up:   '0010001110101010010000100',
+    sad:  '0000001010000000111010001',
+    surprised:'0101000000001000101000100',
     full: '1111111111111111111111111',
     none: '0000000000000000000000000'
   };
@@ -930,6 +1087,21 @@ button.sb-num:hover{outline:3px solid var(--neon)}
     return api;
   }
 
+  /* ---------- badges « où je travaille » ---------- */
+  const OU={
+    lis:['b-lis','Lis et observe','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>','Je lis, je regarde.'],
+    ici:['b-ici','Clique ici','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11V4.5a1.5 1.5 0 0 1 3 0V11m0-1.5a1.5 1.5 0 0 1 3 0V12m0-1a1.5 1.5 0 0 1 3 0v4.5A6.5 6.5 0 0 1 11.5 22h-.8a6 6 0 0 1-4.6-2.2L3.4 16.4a1.6 1.6 0 0 1 2.4-2.1L9 17"/></svg>','Je fais l’activité dans la diapo.'],
+    makecode:['b-mc','Dans MakeCode','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><rect x="4" y="4" width="16" height="11" rx="2"/><path d="M2 19h20"/></svg>','Je travaille dans MakeCode.'],
+    carte:['b-carte','Avec ta carte','<svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><g fill="#FF3B30"><rect x="7" y="9" width="2" height="2.6"/><rect x="11" y="9" width="2" height="2.6"/><rect x="15" y="9" width="2" height="2.6"/><rect x="9" y="13" width="2" height="2.6"/><rect x="13" y="13" width="2" height="2.6"/></g></svg>','Je prends ma vraie carte.']
+  };
+  const badge=k=>'<span class="badge '+OU[k][0]+'">'+OU[k][2]+OU[k][1]+'</span>';
+  $$('.slide[data-ou]').forEach(sl=>{const h=sl.querySelector('.head');if(!h)return;
+    const g=document.createElement('span');g.className='ou';g.setAttribute('aria-label','Où travailler : '+sl.dataset.ou.split(' ').map(k=>OU[k][1]).join(', '));
+    g.innerHTML=sl.dataset.ou.split(' ').map(badge).join('');
+    const t=h.querySelector('.tag');t?t.after(g):h.prepend(g)});
+  const leg=$('#ou-legende');
+  if(leg)leg.innerHTML=Object.keys(OU).map(k=>'<span class="item">'+badge(k)+OU[k][3]+'</span>').join('');
+
   /* ---------- diaporama ---------- */
   const stage=$('#stage'), vp=$('#viewport'), slides=$$('.slide');
   let cur=0;
@@ -937,8 +1109,17 @@ button.sb-num:hover{outline:3px solid var(--neon)}
     stage.style.transform='scale('+s+')';stage.style.left=((W-1280*s)/2)+'px';stage.style.top=((H-720*s)/2)+'px'}
   addEventListener('resize',fit);fit();
   const onLeave=[];
+  const QUIZ=slides.findIndex(s=>s.dataset.name==='Turbo-check');
+  const gate={ok:false};
+  try{gate.ok=localStorage.getItem('mb-turbo-ok')==='1'}catch(e){}
+  function verrou(){const v=!gate.ok&&cur===QUIZ;$('#next').classList.toggle('verrou',v);$('#next').title=v?'Réussis le turbo-check pour continuer':'';
+    $$('#bits button').forEach((b,k)=>b.classList.toggle('verrou',!gate.ok&&k>QUIZ))}
   function go(i){
     i=Math.max(0,Math.min(slides.length-1,i));
+    if(!gate.ok&&i>QUIZ){
+      if(cur===QUIZ){const m=$('#lock-msg');m.textContent='Réponds d’abord juste à 5 questions d’affilée.';m.classList.remove('secoue');void m.offsetWidth;m.classList.add('secoue');return}
+      i=QUIZ;
+    }
     if(i===cur&&!slides[i].hidden)return;
     onLeave.forEach(f=>f());
     slides[cur].hidden=true;cur=i;
@@ -946,6 +1127,7 @@ button.sb-num:hover{outline:3px solid var(--neon)}
     $('#count').textContent=(cur+1)+' / '+slides.length;
     $$('#bits button').forEach((b,k)=>{b.classList.toggle('on',k<cur);b.classList.toggle('ici',k===cur)});
     try{history.replaceState(null,'','#diapo-'+(cur+1))}catch(e){}
+    verrou();
   }
   slides.forEach((s,k)=>{const b=document.createElement('button');b.type='button';b.title=(k+1)+'. '+(s.dataset.name||'');b.setAttribute('aria-label','Diapo '+(k+1)+' : '+(s.dataset.name||''));b.onclick=()=>go(k);$('#bits').appendChild(b)});
   $('#prev').onclick=()=>go(cur-1);$('#next').onclick=()=>go(cur+1);
@@ -1078,7 +1260,7 @@ button.sb-num:hover{outline:3px solid var(--neon)}
   const MENUS=[['Base','--m-base'],['Entrée','--m-in'],['Musique','--m-mus'],['LED','--m-led'],['Radio','--m-radio'],['Boucles','--m-loop'],['Logique','--m-logic'],['Variables','--m-var'],['Maths','--m-math']];
   const BLKS=[
     ['Base','montrer l’icône <span class="ico" data-p="heart"></span>'],
-    ['Entrée','quand le bouton <span class="sb-dd">A</span> est pressé'],
+    ['Entrée','lorsque le bouton <span class="sb-dd">A</span> est pressé'],
     ['Boucles','répéter <span class="sb-num">4</span> fois'],
     ['Musique','jouer mélodie <span class="sb-dd">♫ ♪ ♫</span>'],
     ['Maths','choisir au hasard de <span class="sb-num">0</span> à <span class="sb-num">10</span>'],
@@ -1129,8 +1311,8 @@ button.sb-num:hover{outline:3px solid var(--neon)}
 
   /* ---------- 10. premier programme ---------- */
   const cks=$$('#checks input');
-  cks.forEach(c=>c.onchange=()=>{const n=cks.filter(x=>x.checked).length;$('#first-count').textContent=n+' / 4';
-    $('#first-ok').textContent=n===4?'Bravo ! Passe à la suite pour l’envoyer sur ta carte.':''});
+  cks.forEach(c=>c.onchange=()=>{const n=cks.filter(x=>x.checked).length;$('#first-count').textContent=n+' / '+cks.length;
+    $('#first-ok').textContent=n===cks.length?'Bravo ! Ton programme tourne sur ta carte.':''});
   $('#pr').oninput=()=>{
     const v=$('#pr').value.trim().toUpperCase(),fb=$('#pr-fb');
     $('#pr-out').textContent='"'+(v||'Hello!')+'"';
@@ -1143,7 +1325,7 @@ button.sb-num:hover{outline:3px solid var(--neon)}
   /* ---------- 11. événements ---------- */
   const be=board('mb-ev',{buttons:true});
   const flash=id=>{const e=document.querySelector('#'+id+' > .arm-top');e.classList.add('on');setTimeout(()=>e.classList.remove('on'),700)};
-  be.a.onclick=()=>{be.show('yes');flash('ev-a')};
+  be.a.onclick=()=>{be.show('yes');flash('ev-a');$('#hand-a').classList.add('gone')};
   be.b.onclick=()=>{be.show('no');flash('ev-b')};
   $('#ev-shake').onclick=()=>{be.el.classList.remove('shake');void be.el.offsetWidth;be.el.classList.add('shake');be.clear();flash('ev-s')};
 
@@ -1160,62 +1342,152 @@ button.sb-num:hover{outline:3px solid var(--neon)}
     else{fb.className='feedback ko';fb.textContent=diff+' case'+(diff>1?'s ne sont pas':' n’est pas')+' comme sur le modèle.'}
   };
 
-  /* ---------- 13. veilleuse ---------- */
+  /* ---------- 14. capteurs interactifs ---------- */
   const bn=board('mb-night');
-  function night(){const v=+$('#lux').value;$('#lux-v').textContent=v;const dark=v<50;bn.show(dark?'full':'none');
-    $('#n-on').classList.toggle('on',dark);$('#n-off').classList.toggle('on',!dark)}
-  $('#lux').oninput=night;night();
+  const fillIco=root=>root.querySelectorAll('.ico').forEach(el=>{el.innerHTML=[...(P[el.dataset.p]||P.none)].map(c=>'<i'+(c==='1'?' class="on"':'')+'></i>').join('')});
+  const CH={1:'0010001100001000010001110',2:'1110000010011001000011110',3:'1111000010001001001001100',4:'0011001010100101111100010',
+    5:'1111110000111100000111110',6:'0001000100011101000101110',7:'1111100010001000100010000',8:'0111010001011101000101110',9:'0111010001011100010001000'};
+  const ST={lum:{v:180,seuil:50,op:'<'},temp:{v:21,seuil:18,op:'<'},son:{v:120,max:255},mvt:{max:6,n:null}};
+  const IF=(cap,cle,alors,sinon)=>'<div class="sbc" style="--b:var(--m-base)"><div class="sb arm-top ev">toujours</div><div class="mouth"><div class="bar"></div><div class="inner">'+
+    '<div class="sbc" style="--b:var(--m-logic)"><div class="sb arm-top">si <span class="sb-bool"><span class="sb-rep">'+cap+'</span> <button class="sb-op" type="button" title="Clique pour changer le signe">'+ST[cle].op+'</button> <input class="sb-in" type="number" data-k="seuil" value="'+ST[cle].seuil+'" aria-label="Seuil"></span> alors</div>'+
+    '<div class="mouth"><div class="bar"></div><div class="inner"><div class="sb ln" id="s-yes" style="--b:var(--m-base)">'+alors+'</div></div></div>'+
+    '<div class="sb arm-mid">sinon</div><div class="mouth"><div class="bar"></div><div class="inner"><div class="sb ln" id="s-no" style="--b:var(--m-base)">'+sinon+'</div></div></div>'+
+    '<div class="sb arm-end"></div></div></div></div><div class="sb arm-end infini"></div></div>';
+  const SENS={
+    lum:{lead:'Une <b>veilleuse</b>. Bouge le curseur, puis change le <b>nombre</b> ou le <b>signe</b> dans le code.',lab:'Lumière autour de la carte',min:0,max:255,minL:'🌙 noir',maxL:'☀️ plein jour',why:true,
+      code:()=>IF('niveau d’intensité lumineuse','lum','montrer LEDs <span class="ico" data-p="full"></span>','effacer l’écran')},
+    temp:{lead:'Un <b>thermomètre à émotions</b>. Change la température, puis le <b>nombre</b> ou le <b>signe</b> dans le code.',lab:'Température de la pièce (°C)',min:-5,max:40,minL:'❄️ froid',maxL:'🔥 chaud',why:false,
+      code:()=>IF('température (°C)','temp','montrer l’icône <span class="ico" data-p="sad"></span>','montrer l’icône <span class="ico" data-p="happy"></span>')},
+    son:{lead:'Un <b>sonomètre</b>. Fais du bruit avec le curseur, puis remplace <b>255</b> par un plus petit nombre.',lab:'Bruit autour de la carte',min:0,max:255,minL:'🤫 silence',maxL:'📢 très fort',why:true,
+      code:()=>'<div class="sbc" style="--b:var(--m-base)"><div class="sb arm-top ev">toujours</div><div class="mouth"><div class="bar"></div><div class="inner"><div class="sb ln on" style="--b:var(--m-led)">tracer graphique en barres de <span class="sb-rep">niveau sonore</span> jusqu’à <input class="sb-in" type="number" data-k="max" value="'+ST.son.max+'" aria-label="Maximum"></div></div></div><div class="sb arm-end infini"></div></div>'},
+    mvt:{lead:'Un <b>dé</b>. Secoue la carte, puis change le <b>6</b> (de 1 à 9).',why:false,
+      code:()=>'<div class="sbc" style="--b:var(--m-in)"><div class="sb arm-top ev" id="s-ev">lorsque <span class="sb-dd">secouer</span></div><div class="mouth"><div class="bar"></div><div class="inner"><div class="sb" style="--b:var(--m-base)">montrer nombre <span class="sb-rep" style="--r:var(--m-math)">choisir au hasard de 1 à <input class="sb-in" type="number" data-k="max" value="'+ST.mvt.max+'" aria-label="Maximum" style="width:52px"></span></div></div></div><div class="sb arm-end infini"></div></div>'}
+  };
+  let sc='lum';
+  const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+  function sensUpdate(){
+    const d=ST[sc],cfg=SENS[sc],ex=$('#s-expl');
+    if(sc==='lum'||sc==='temp'){
+      const ok=d.op==='<'?d.v<d.seuil:d.v>d.seuil;
+      if(sc==='lum')bn.show(ok?'full':'none');else bn.show(ok?'sad':'happy');
+      const y=$('#s-yes'),n=$('#s-no');if(y){y.classList.toggle('on',ok);n.classList.toggle('on',!ok)}
+      const nom=sc==='lum'?'La lumière':'La température';
+      ex.innerHTML=nom+' vaut <b>'+d.v+'</b>. Est-ce que '+d.v+' '+(d.op==='<'?'&lt;':'&gt;')+' '+d.seuil+' ? <b class="'+(ok?'oui':'non')+'">'+(ok?'Oui':'Non')+'</b> → la carte fait ce qui est dans <b>'+(ok?'« alors »':'« sinon »')+'</b>.';
+    }else if(sc==='son'){
+      const n=clamp(Math.round(d.v/d.max*25),0,25);let pat='';for(let r=0;r<5;r++)for(let c=0;c<5;c++){const k=(4-r)*5+c;pat+=k<n?'1':'0'}
+      bn.show(pat);
+      ex.innerHTML='Le son vaut <b>'+d.v+'</b> sur <b>'+d.max+'</b> : <b>'+n+'</b> LED sur 25 s’allument.'+(d.max===255?' Essaie avec 100 : la jauge monte plus vite !':'');
+    }else{
+      if(d.n==null){bn.clear();ex.innerHTML='Clique sur <b>Secouer la carte</b>. Elle tire un nombre entre <b>1</b> et <b>'+d.max+'</b>.'}
+      else{bn.show(CH[d.n]);ex.innerHTML='La carte a tiré <b>'+d.n+'</b> (entre 1 et '+d.max+').'}
+    }
+    $('#lux-v').textContent=cfg.lab?d.v+(sc==='temp'?' °C':''):'';
+  }
+  function sensSelect(k){
+    sc=k;const cfg=SENS[k];
+    $$('#sens button.s').forEach(b=>b.classList.toggle('on',b.dataset.s===k));
+    $('#s-lead').innerHTML=cfg.lead+' <span style="color:var(--muted)">Les cases blanches du code se modifient.</span>';
+    const code=$('#s-code');code.style.setProperty('--fs',k==='son'?'14px':'16px');code.innerHTML=cfg.code();fillIco(code);
+    const sl=$('#s-slider');sl.hidden=!cfg.lab;$('#s-shake').hidden=k!=='mvt';$('#why255').hidden=!cfg.why;
+    if(cfg.lab){const r=$('#lux');r.min=cfg.min;r.max=cfg.max;r.value=ST[k].v;$('#s-lab').textContent=cfg.lab;$('#s-min').textContent=cfg.minL;$('#s-max').textContent=cfg.maxL}
+    const op=code.querySelector('.sb-op');if(op)op.onclick=()=>{ST[k].op=ST[k].op==='<'?'>':'<';op.textContent=ST[k].op;sensUpdate()};
+    code.querySelectorAll('.sb-in').forEach(inp=>{inp.oninput=()=>{const v=parseInt(inp.value,10);if(isNaN(v))return;
+      const lim=k==='mvt'?[1,9]:inp.dataset.k==='max'?[1,255]:k==='temp'?[-20,60]:[0,255];
+      ST[k][inp.dataset.k]=clamp(v,lim[0],lim[1]);if(k==='mvt')ST.mvt.n=null;sensUpdate()};
+      inp.onblur=()=>{inp.value=ST[k][inp.dataset.k]}});
+    sensUpdate();
+  }
+  $$('#sens button.s').forEach(b=>b.onclick=()=>sensSelect(b.dataset.s));
+  $('#lux').oninput=()=>{ST[sc].v=+$('#lux').value;sensUpdate()};
+  $('#s-shake').onclick=async()=>{bn.el.classList.remove('shake');void bn.el.offsetWidth;bn.el.classList.add('shake');
+    const e=$('#s-ev');if(e){e.classList.add('on');setTimeout(()=>e.classList.remove('on'),700)}
+    for(let k=0;k<5;k++){bn.show(CH[1+Math.floor(Math.random()*ST.mvt.max)]);await wait(90)}
+    ST.mvt.n=1+Math.floor(Math.random()*ST.mvt.max);sensUpdate()};
+  sensSelect('lum');
 
-  /* ---------- 14. fiche défi ---------- */
-  const F={stars:['Le niveau de difficulté','Une, deux ou trois étoiles : les défis deviennent de plus en plus difficiles.'],
-    num:['Le numéro et le nom du défi','Fais les défis dans l’ordre, du n°1 au n°12.'],
-    obj:['Objectif','Ce que ta carte doit réussir à faire. Lis-le bien avant de commencer.'],
+  /* popup « Pourquoi 255 ? » */
+  const dlg=$('#dlg255'),b8=$('#bits8');
+  [128,64,32,16,8,4,2,1].forEach(w=>{const c=document.createElement('div');c.innerHTML='<button type="button" class="on" aria-pressed="true">1</button><small>'+w+'</small>';
+    const b=c.firstChild;b.onclick=()=>{const on=!b.classList.contains('on');b.classList.toggle('on',on);b.textContent=on?'1':'0';b.setAttribute('aria-pressed',on);v8()};b.dataset.w=w;b8.appendChild(c)});
+  function v8(){let t=0;b8.querySelectorAll('button').forEach(b=>{if(b.classList.contains('on'))t+=+b.dataset.w});$('#v8').textContent=t}
+  $('#why255').onclick=()=>{b8.querySelectorAll('button').forEach(b=>{b.classList.add('on');b.textContent='1'});v8();try{dlg.showModal()}catch(e){dlg.setAttribute('open','')}};
+  $('#close255').onclick=()=>dlg.close();
+  dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+
+  /* ---------- 15. les défis, version numérique ---------- */
+  board('mb-split').show('heart');
+  $('#mini5').innerHTML=[...P.heart].map(c=>'<i'+(c==='1'?' class="on"':'')+'></i>').join('');
+  const F={num:['Numéro et difficulté','Le numéro du défi et ses étoiles : plus il y en a, plus c’est corsé. Fais-les dans l’ordre.'],
+    obj:['Objectif','Ce que ta carte doit réussir à faire. Le petit écran te montre le résultat attendu.'],
     blo:['Blocs utiles','Les menus de couleur où se cachent les bons blocs.'],
-    how:['Comment on fait ?','Les étapes pas à pas. Certaines fiches ont aussi un « coup de pouce ».'],
-    sol:['Solution','Un code QR à scanner pour vérifier ton travail, une fois que tu as essayé.'],
-    bon:['Défi bonus','Une épreuve en plus pour aller plus loin quand le défi est réussi.']};
+    how:['Comment on fait ?','Les étapes pas à pas. Clique sur une étape pour la cocher quand elle est faite.'],
+    sol:['Solution','Elle est cachée. Ouvre-la seulement quand tu as essayé, pour comparer avec ton programme.'],
+    bon:['Défi bonus','Une épreuve en plus pour aller plus loin, avec sa propre solution.'],
+    reussi:['J’ai réussi','Coche chaque défi réussi. Le menu « Les 12 défis » montre ta progression et te permet de sauter à un défi.']};
   const fseen=new Set();
-  $$('[data-f]').forEach(b=>b.onclick=()=>{
+  $$('.pz[data-f]').forEach(b=>b.onclick=()=>{
     const [t,x]=F[b.dataset.f];fseen.add(b.dataset.f);
-    $$('[data-f]').forEach(y=>y.classList.remove('cur'));b.classList.add('cur','seen');
-    $('#f-info').innerHTML='<span class="label"></span><p class="lead" style="font-size:22px"></p>';
+    $$('.pz[data-f]').forEach(y=>y.classList.remove('cur'));b.classList.add('cur','seen');
+    $('#f-info').innerHTML='<span class="label"></span><p class="lead" style="font-size:21px"></p>';
     $('#f-info .label').textContent=t;$('#f-info p').textContent=x;
     $('#f-count').textContent=fseen.size+' / 7'+(fseen.size===7?' ✓':'');
   });
 
-  /* ---------- 15. turbo-check ---------- */
-  const Q=[
-    {q:'Quel est le « cerveau » de la carte micro:bit ?',o:['L’écran LED','Le processeur','Le port USB'],a:1,e:'Le processeur exécute ton programme.'},
-    {q:'Le bouton A est…',o:['une entrée','une sortie','un haut-parleur'],a:0,e:'Il capte une action : c’est une entrée. Les LED et le son sont des sorties.'},
-    {q:'Où vois-tu ton programme fonctionner avant de l’envoyer sur la carte ?',o:['Dans les menus de blocs','Dans le simulateur','Dans le nom du projet'],a:1,e:'Le simulateur, à gauche dans MakeCode, imite la carte.'},
-    {q:'Le bloc « quand le bouton A est pressé » est mauve. Dans quel menu le trouver ?',o:['Base','Entrée','Boucles'],a:1,e:'Mauve = Entrée. La couleur du bloc te donne son menu.'},
-    {q:'Tu veux une animation qui se répète sans s’arrêter. Tu utilises…',o:['« au démarrage »','« toujours »','« effacer l’écran »'],a:1,e:'« toujours » répète son contenu à l’infini.'},
-    {q:'Pour faire défiler « école » sur la carte, tu écris…',o:['école','ecole','ÉCOLE'],a:1,e:'La carte ne connaît pas les accents.'},
-    {q:'Comment envoies-tu ton programme sur la carte ?',o:['Câble USB + bouton Télécharger','Copier-coller','En secouant la carte'],a:0,e:'Le bouton Télécharger et le câble USB transfèrent le programme.'},
-    {q:'Ton défi est réussi avant la fin. Tu…',o:['scannes toutes les solutions','attaques le défi bonus','attends sans rien faire'],a:1,e:'Le défi bonus est là pour aller plus loin.'}
+  /* ---------- 16. turbo-check : 5 bonnes réponses d'affilée ---------- */
+  const BANK=[
+    {q:'Quel est le « cerveau » de la carte micro:bit ?',o:['Le processeur','L’écran LED','Le port USB'],e:'Le processeur exécute ton programme.'},
+    {q:'Le bouton A est…',o:['une entrée','une sortie','un haut-parleur'],e:'Il capte une action : c’est une entrée. Les LED et le son sont des sorties.'},
+    {q:'Où vois-tu ton programme fonctionner avant de l’envoyer sur la carte ?',o:['Dans le simulateur','Dans les menus de blocs','Dans le nom du projet'],e:'Le simulateur, à gauche dans MakeCode, imite la carte.'},
+    {q:'Le bloc « lorsque le bouton A est pressé » est mauve. Dans quel menu le trouver ?',o:['Entrée','Base','Boucles'],e:'Mauve = Entrée. La couleur du bloc te donne son menu.'},
+    {q:'Tu veux une animation qui se répète sans s’arrêter. Tu utilises…',o:['« toujours »','« au démarrage »','« effacer l’écran »'],e:'« toujours » répète son contenu à l’infini.'},
+    {q:'Pour faire défiler « école » sur la carte, tu écris…',o:['ecole','école','ÉCOLE'],e:'La carte ne connaît pas les accents.'},
+    {q:'Comment envoies-tu ton programme sur ta carte ?',o:['Avec le câble USB et le bouton Télécharger','Avec un copier-coller','En secouant la carte'],e:'Le bouton Télécharger et le câble USB transfèrent le programme.'},
+    {q:'Ton défi est réussi avant les autres. Tu…',o:['attaques le défi bonus','ouvres toutes les solutions','attends sans rien faire'],e:'Le défi bonus est là pour aller plus loin.'},
+    {q:'Le « niveau d’intensité lumineuse » va de…',o:['0 à 255','0 à 100','1 à 10'],e:'Comme le son : de 0 à 255, car la mesure tient dans un octet.'},
+    {q:'Quel capteur existe seulement sur la carte V2 ?',o:['Le microphone','L’accéléromètre','Le capteur de température'],e:'La V2 ajoute le microphone et le haut-parleur.'},
+    {q:'Tu débranches ta carte, puis tu la rebranches. Ton programme…',o:['est toujours dans la carte','a disparu','doit être recopié à la main'],e:'La carte garde le dernier programme reçu.'},
+    {q:'Le bloc « lorsque secouer » fonctionne grâce…',o:['à l’accéléromètre','au microphone','à l’écran LED'],e:'L’accéléromètre sent les mouvements de la carte.'},
+    {q:'Pour dessiner ta propre image sur l’écran, tu utilises…',o:['« montrer LEDs »','« afficher texte »','« montrer nombre »'],e:'« montrer LEDs » te laisse allumer chaque case.'},
+    {q:'Les blocs bleus se trouvent dans le menu…',o:['Base','Entrée','Logique'],e:'Bleu = Base.'},
+    {q:'Dans « pause (ms) », 1000 ms, c’est…',o:['1 seconde','10 secondes','1 minute'],e:'ms = millisecondes. 1000 ms = 1 seconde.'},
+    {q:'Pour connecter ta carte à MakeCode, tu dois d’abord…',o:['la brancher avec le câble USB','la secouer','appuyer sur le bouton A'],e:'Sans câble, MakeCode ne trouve pas la carte.'},
+    {q:'Combien de LED y a-t-il sur l’écran de la carte ?',o:['25','16','100'],e:'5 lignes de 5 LED : 25 LED.'},
+    {q:'Dans les défis, à quoi sert le bouton « Afficher la solution » ?',o:['À comparer mon programme quand j’ai essayé','À copier sans chercher','À passer le défi'],e:'La solution sert à vérifier, pas à copier.'}
   ];
-  let qi=0,res=[];
+  const TOUR=5;let tour=[],qi=0,dernier=new Set();
+  const melange=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+  function tirer(){const neuves=melange(BANK.map((_,k)=>k).filter(k=>!dernier.has(k)));tour=neuves.slice(0,TOUR);dernier=new Set(tour);qi=0;
+    tour=tour.map(k=>{const it=BANK[k];const o=melange(it.o.map((t,j)=>({t,j})));return{q:it.q,o:o.map(x=>x.t),a:o.findIndex(x=>x.j===0),e:it.e}})}
+  function dots(){const d=$('#qdots');d.innerHTML='';for(let k=0;k<TOUR;k++){const i=document.createElement('i');if(gate.ok||k<qi)i.className='ok';else if(k===qi)i.className='cur';d.appendChild(i)}
+    $('#qscore').textContent=(gate.ok?TOUR:qi)+' / '+TOUR}
+  function gagne(){
+    const z=$('#quiz');z.innerHTML='';dots();$('#lock-msg').textContent='';
+    z.innerHTML='<div class="qwin"><span class="big5">5 / 5</span><p class="lead">Bravo ! Le turbo-check est réussi : la suite est débloquée.</p></div>';
+    const w=z.firstChild,row=document.createElement('div');row.className='go-row';
+    const go1=document.createElement('button');go1.className='btn primary';go1.textContent='Passer à la suite →';go1.onclick=()=>go(QUIZ+1);
+    const re=document.createElement('button');re.className='btn';re.textContent='Refaire un turbo-check';re.onclick=()=>{tirer();drawQ()};
+    row.append(go1,re);w.appendChild(row);
+  }
   function drawQ(){
-    const dots=$('#qdots');dots.innerHTML='';Q.forEach((_,k)=>{const i=document.createElement('i');if(res[k]===true)i.className='ok';else if(res[k]===false)i.className='ko';else if(k===qi)i.className='cur';dots.appendChild(i)});
-    const good=res.filter(x=>x).length;$('#qscore').textContent=good+' / '+Q.length;
-    const z=$('#quiz');z.innerHTML='';
-    if(qi>=Q.length){
-      z.innerHTML='<p class="q" style="font-size:52px">Score : '+good+' / '+Q.length+'</p><p class="lead">'+(good===Q.length?'Parfait ! Tu es prêt pour les défis.':good>=Q.length-2?'Bien joué ! Relis les notions ratées, puis passe à la suite.':'Reprends quelques diapos et retente ta chance.')+'</p>';
-      const b=document.createElement('button');b.className='btn primary';b.textContent='Recommencer';b.style.alignSelf='flex-start';b.onclick=()=>{qi=0;res=[];drawQ()};z.appendChild(b);return}
-    const it=Q[qi];
+    dots();const z=$('#quiz');z.innerHTML='';
+    const it=tour[qi];
     const p=document.createElement('p');p.className='q';p.textContent=(qi+1)+'. '+it.q;z.appendChild(p);
     const os=document.createElement('div');os.className='opts';z.appendChild(os);
-    const ex=document.createElement('div');
+    const ex=document.createElement('div');let fini=false;
     it.o.forEach((t,k)=>{const b=document.createElement('button');b.className='opt';b.innerHTML='<span class="l">'+'ABC'[k]+'</span><span></span>';b.lastChild.textContent=t;
-      b.onclick=()=>{if(res[qi]!==undefined)return;res[qi]=(k===it.a);
+      b.onclick=()=>{if(fini)return;fini=true;const ok=k===it.a;
         $$('#quiz .opt').forEach((o,j)=>{o.disabled=true;if(j===it.a)o.classList.add('good');else if(j===k)o.classList.add('bad')});
-        ex.className='expl';ex.innerHTML='<b>'+(k===it.a?'Exact ! ':'Pas tout à fait. ')+'</b>';ex.appendChild(document.createTextNode(it.e));
-        const nx=document.createElement('button');nx.className='btn primary';nx.textContent=qi<Q.length-1?'Question suivante':'Voir mon score';nx.style.alignSelf='flex-start';nx.onclick=()=>{qi++;drawQ()};z.appendChild(nx);
-        $('#qscore').textContent=res.filter(x=>x).length+' / '+Q.length;$$('#qdots i')[qi].className=res[qi]?'ok':'ko';
+        ex.className='expl';ex.innerHTML='<b>'+(ok?'Exact ! ':'Raté… ')+'</b>';ex.appendChild(document.createTextNode(it.e));
+        const nx=document.createElement('button');nx.className='btn primary';nx.style.alignSelf='flex-start';
+        if(ok){qi++;dots();
+          if(qi>=TOUR){gate.ok=true;try{localStorage.setItem('mb-turbo-ok','1')}catch(e){}verrou();nx.textContent='Voir mon résultat';nx.onclick=gagne}
+          else{nx.textContent='Question suivante';nx.onclick=drawQ}}
+        else{const d=$$('#qdots i')[qi];if(d)d.className='ko';nx.textContent='Recommencer avec 5 nouvelles questions';nx.onclick=()=>{tirer();drawQ()}}
+        z.appendChild(nx);nx.focus();
       };os.appendChild(b)});
     z.appendChild(ex);
   }
-  drawQ();
+  tirer();if(gate.ok)gagne();else drawQ();
 })();
 </script>
 </body>
