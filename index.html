@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Poppins:wght@600;700;800&family=Fira+Code:wght@500&display=swap">
 <style>
-/* Portail élèves, charte OCTET : un bandeau, un filtre J'apprends / Je m'entraîne / Je crée, puis les 4 champs du cours, chacun avec sa couleur, son picto et son style de bordure */
+/* Portail élèves, charte OCTET : un bandeau, un filtre J'apprends / Je m'entraîne / Je crée, puis les 4 champs du cours, chacun avec sa couleur, son picto et un contour lisse */
 :root {
   --fond: #F8F6FC; --surface: #FFFFFF; --encre: #1B1030; --discret: #5E5670; --filet: #DCD4EA;
   --violet: #6C2BD9; --violet-texte: #6C2BD9; --violet-clair: #EAE1FA;
@@ -76,18 +76,18 @@ h1 .neon { background: linear-gradient(transparent 58%, var(--neon) 58%, var(--n
 
 /* Champs */
 .champs { display: grid; gap: 22px; margin-top: 18px; }
-.champ { background: var(--surface); border: var(--bw, 2px) var(--bs, solid) var(--ct); border-radius: 14px; overflow: hidden; }
+.champ { background: var(--surface); border: 2px solid var(--ct); border-radius: 14px; overflow: hidden; }
 .champ > header { display: flex; align-items: center; gap: 12px; padding: 12px 18px; background: var(--c); color: var(--cs); }
 .champ > header svg { width: 26px; height: 26px; flex: none; }
 .champ > header h2 { margin: 0; font: 700 16px var(--f-titre); letter-spacing: .08em; text-transform: uppercase; }
 .champ > header .compte { margin-left: auto; font: 500 13px var(--f-code); opacity: .9; }
 .champ .corps { padding: 16px 18px 18px; }
-.champ .quoi { margin: 0 0 14px; color: var(--discret); font-size: 15px; max-width: 70ch; }
-.c-info { --c: var(--violet); --ct: var(--violet-texte); --cs: #FFFFFF; --cc: var(--violet-clair); --bs: solid; }
-.c-comm { --c: var(--magenta); --ct: var(--magenta-texte); --cs: #FFFFFF; --cc: var(--magenta-clair); --bs: dashed; }
-.c-crea { --c: var(--ambre); --ct: var(--ambre-texte); --cs: #1B1030; --cc: var(--ambre-clair); --bs: dotted; --bw: 3px; }
-.c-secu { --c: var(--vert); --ct: var(--vert-texte); --cs: #1B1030; --cc: var(--vert-clair); --bs: double; --bw: 5px; }
-.c-jeux { --c: #0891B2; --ct: #0E7490; --cs: #FFFFFF; --cc: #DDF4F8; --bs: dashed; --bw: 3px; }
+.champ .quoi { display: none; margin: 0 0 14px; color: var(--discret); font-size: 15px; max-width: 70ch; }
+.c-info { --c: var(--violet); --ct: var(--violet-texte); --cs: #FFFFFF; --cc: var(--violet-clair); }
+.c-comm { --c: var(--magenta); --ct: var(--magenta-texte); --cs: #FFFFFF; --cc: var(--magenta-clair); }
+.c-crea { --c: var(--ambre); --ct: var(--ambre-texte); --cs: #1B1030; --cc: var(--ambre-clair); }
+.c-secu { --c: var(--vert); --ct: var(--vert-texte); --cs: #1B1030; --cc: var(--vert-clair); }
+.c-jeux { --c: #0891B2; --ct: #0E7490; --cs: #FFFFFF; --cc: #DDF4F8; }
 @media (prefers-color-scheme: dark) { .c-jeux { --ct: #67E8F9; --cc: #0C2F38; } }
 .verrou-code { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; color: var(--discret); margin-top: 4px; }
 
@@ -111,6 +111,39 @@ h1 .neon { background: linear-gradient(transparent 58%, var(--neon) 58%, var(--n
 .vide .bit { width: 30px; height: 30px; flex: none; border: 2px solid var(--ct); border-radius: 4px; display: grid; place-items: center; font: 700 14px var(--f-code); color: var(--ct); }
 .vide p { margin: 0; font-size: 15px; }
 .rien { display: none; padding: 12px 16px; border-radius: 10px; background: var(--fond); color: var(--discret); font-size: 15px; }
+
+/* Repérage : SÉQ 1, 2, 3… par tiroir et vignettes 1A, 1B, 1C… dans la couleur du tiroir */
+.seq-tete { display: flex; align-items: center; gap: 14px; margin: 0 0 12px; }
+.seq-num { flex: none; display: grid; place-items: center; min-width: 64px; padding: 6px 10px; border-radius: 10px; background: var(--c); color: var(--cs); font: 800 13px/1.1 var(--f-titre); letter-spacing: .06em; text-align: center; }
+.seq-num b { display: block; font-size: 26px; letter-spacing: 0; }
+.sequence h3 { margin: 0; }
+.sequence .sous { margin: 2px 0 0; }
+.support .code { display: inline-grid; place-items: center; min-width: 40px; height: 32px; padding: 0 8px; border-radius: 8px; background: var(--c); color: var(--cs); font: 800 17px var(--f-titre); }
+.support .haut { justify-content: flex-start; }
+.support b { font-size: 17px; }
+.support p { font-size: 14px; }
+.revisions .support .code { display: none; }
+.vide { padding: 10px 14px; }
+
+/* Tiroirs pliables : clic sur le bandeau du tiroir, glissement doux, vignettes qui apparaissent en cascade */
+.champ > header { cursor: pointer; user-select: none; }
+.champ > header h2 { flex: 1; }
+.champ > header .plier { all: unset; cursor: pointer; display: block; width: 100%; }
+.champ > header .plier:focus-visible { outline: 3px solid var(--neon); outline-offset: 4px; border-radius: 4px; }
+.champ > header .chevron { width: 30px; height: 30px; flex: none; display: grid; place-items: center; border-radius: 50%; background: rgba(255,255,255,.22); transition: transform .35s cubic-bezier(.3,1.4,.5,1); }
+.champ > header .chevron svg { width: 18px; height: 18px; }
+.champ.ferme > header .chevron { transform: rotate(-90deg); }
+.champ > header:hover .chevron { background: rgba(255,255,255,.4); }
+.tiroir { display: grid; grid-template-rows: 1fr; transition: grid-template-rows .42s cubic-bezier(.2,.8,.2,1); }
+.tiroir > .corps { min-height: 0; overflow: hidden; transition: padding .42s cubic-bezier(.2,.8,.2,1); }
+.champ.ferme .tiroir { grid-template-rows: 0fr; }
+.champ.ferme .tiroir > .corps { padding-top: 0; padding-bottom: 0; }
+.champ.ouvre .support, .champ.ouvre .seq-tete { animation: sortir .45s cubic-bezier(.2,.8,.2,1) both; animation-delay: calc(var(--i, 0) * 45ms); }
+@keyframes sortir { from { opacity: 0; transform: translateY(-10px); } }
+.tout-plier { display: flex; justify-content: flex-end; gap: 8px; margin: -6px 0 0; }
+.tout-plier button { font: 700 13px var(--f-titre); color: var(--discret); background: transparent; border: 1.5px solid var(--filet); border-radius: 999px; padding: 4px 12px; cursor: pointer; }
+.tout-plier button:hover, .tout-plier button:focus-visible { color: var(--encre); border-color: var(--encre); }
+@media (prefers-reduced-motion: reduce) { .tiroir, .tiroir > .corps, .champ > header .chevron { transition: none; } .champ.ouvre .support, .champ.ouvre .seq-tete { animation: none; } }
 
 /* Consignes du jour */
 .consignes { margin: 0 0 20px; border: 3px solid var(--violet-texte); border-radius: 14px; background: var(--surface); overflow: hidden; }
@@ -187,7 +220,7 @@ footer .logo { font: 700 14px var(--f-titre); letter-spacing: .06em; color: var(
   <header class="titre">
     <p class="eyebrow">Institut Sainte-Begge · Andenne</p>
     <h1>Mes ressources <span class="neon">numériques</span></h1>
-    <p class="intro">Tous les supports du cours, rangés par champ. L’étiquette de chaque support te dit à quoi il sert : comprendre une notion, t’exercer ou créer.</p>
+    <p class="intro">Choisis ton tiroir, ta séquence, puis ta vignette.</p>
   </header>
 
   <div class="code-prof" id="code-prof" hidden><label for="code-input">Code enseignant :</label><input type="password" id="code-input" autocomplete="off"><button type="button" id="code-ok">OK</button><span id="code-msg" class="msg"></span></div>
@@ -212,204 +245,160 @@ footer .logo { font: 700 14px var(--f-titre); letter-spacing: .06em; color: var(
     <button type="button" data-filtre="apprends" aria-pressed="false"><span class="etiquette apprends"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2V5z"/><path d="M4 19a2 2 0 0 1 2-2h13"/></svg>J’apprends</span></button>
     <button type="button" data-filtre="entraine" aria-pressed="false"><span class="etiquette entraine"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg>Je m’entraîne</span></button>
     <button type="button" data-filtre="cree" aria-pressed="false"><span class="etiquette cree"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M16.5 3.5l4 4L8 20H4v-4L16.5 3.5z"/></svg>Je crée</span></button>
-    <span class="aide">J’apprends = la théorie · Je m’entraîne = des exercices · Je crée = un projet</span>
+    <span class="aide">théorie · exercices · projet</span>
   </div>
+
+  <div class="tout-plier"><button type="button" id="tout-ouvrir">Tout ouvrir</button><button type="button" id="tout-fermer">Tout fermer</button></div>
 
   <main class="champs">
 
-    <!-- Informations et données -->
     <section class="champ c-info" id="informations-donnees">
       <header><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg><h2>Informations et données</h2><span class="compte"></span></header>
-      <div class="corps">
-        <p class="quoi">Comment l’ordinateur stocke et transforme l’information : fichiers, images, nombres, bits et octets.</p>
-
+      <div class="tiroir"><div class="corps">
         <div class="sequence">
-          <h3>C’est quoi, un pixel&nbsp;?</h3>
-          <p class="sous">Du pixel à l’octet, et ton pixel art dans Minecraft Education.</p>
+          <div class="seq-tete"><span class="seq-num"></span><div><h3>C’est quoi, un pixel&nbsp;?</h3><p class="sous">Images, bits et octets.</p></div></div>
           <div class="supports">
             <a class="support" data-type="apprends" href="pixel/du-pixel-a-l-octet.html">
-              <span class="haut"><span class="etiquette apprends"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2V5z"/><path d="M4 19a2 2 0 0 1 2-2h13"/></svg>J’apprends</span><span class="format">Présentation</span></span>
+              <span class="haut"><span class="code"></span><span class="etiquette apprends"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2V5z"/><path d="M4 19a2 2 0 0 1 2-2h13"/></svg>J’apprends</span></span>
               <b>Du pixel à l’octet</b>
-              <p>Zoome dans une image, dessine en 0 et 1, calcule le poids d’un fichier.</p>
+              <p>Zoome, dessine en 0 et 1, pèse un fichier.</p>
               <span class="ouvrir">Découvrir →</span>
             </a>
             <a class="support" data-type="entraine" href="pixel/pixel-quest.html">
-              <span class="haut"><span class="etiquette entraine"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg>Je m’entraîne</span><span class="format">Exercices en ligne</span></span>
+              <span class="haut"><span class="code"></span><span class="etiquette entraine"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg>Je m’entraîne</span></span>
               <b>Pixel Quest</b>
-              <p>8 niveaux à débloquer, de l’image en 0 et 1 aux Mo et Go, puis un défi final et un mot secret.</p>
+              <p>8 niveaux et un mot secret.</p>
               <span class="ouvrir">Jouer →</span>
             </a>
             <a class="support" data-type="cree" href="pixel/sequence-pixel.pdf" target="_blank" rel="noopener">
-              <span class="haut"><span class="etiquette cree"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M16.5 3.5l4 4L8 20H4v-4L16.5 3.5z"/></svg>Je crée</span><span class="format">Carnet PDF</span></span>
+              <span class="haut"><span class="code"></span><span class="etiquette cree"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M16.5 3.5l4 4L8 20H4v-4L16.5 3.5z"/></svg>Je crée</span></span>
               <b>Mission Pixel Art</b>
-              <p>Le carnet de la séquence : du pixel à ton pixel art construit en duo dans Minecraft Education.</p>
+              <p>Ton pixel art en duo dans Minecraft.</p>
               <span class="ouvrir">Ouvrir le carnet →</span>
             </a>
           </div>
         </div>
 
         <div class="sequence">
-          <h3>Mon monument en diapos</h3>
-          <p class="sous">Travail commun avec le cours de FHGES : je cherche des informations sur le monument de ma carte postale et je crée une présentation Canva.</p>
+          <div class="seq-tete"><span class="seq-num"></span><div><h3>Mon monument en diapos</h3><p class="sous">Recherche et présentation Canva, avec la FHGES.</p></div></div>
           <div class="supports">
             <a class="support" data-type="cree" href="monument/mon-monument-en-diapos.pdf" target="_blank" rel="noopener">
-              <span class="haut"><span class="etiquette cree"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M16.5 3.5l4 4L8 20H4v-4L16.5 3.5z"/></svg>Je crée</span><span class="format">Dossier PDF</span></span>
+              <span class="haut"><span class="code"></span><span class="etiquette cree"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M16.5 3.5l4 4L8 20H4v-4L16.5 3.5z"/></svg>Je crée</span></span>
               <b>Mon monument en diapos</b>
-              <p>Les consignes, la fiche de recherche, des exemples de diapos et la grille d’évaluation.</p>
+              <p>Consignes, fiche de recherche et grille.</p>
               <span class="ouvrir">Ouvrir le dossier →</span>
             </a>
           </div>
         </div>
 
         <div class="sequence">
-          <h3>Mes cours bien rangés</h3>
-          <p class="sous">J’apprends comment mes fichiers sont organisés, puis j’organise mes vrais cours dans OneDrive.</p>
+          <div class="seq-tete"><span class="seq-num"></span><div><h3>Mes cours bien rangés</h3><p class="sous">Fichiers, dossiers et OneDrive.</p></div></div>
           <div class="supports">
             <a class="support" data-type="apprends" href="ranger/comprendre.html">
-              <span class="haut"><span class="etiquette apprends"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2V5z"/><path d="M4 19a2 2 0 0 1 2-2h13"/></svg>J’apprends</span><span class="format">Présentation interactive</span></span>
+              <span class="haut"><span class="code"></span><span class="etiquette apprends"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2V5z"/><path d="M4 19a2 2 0 0 1 2-2h13"/></svg>J’apprends</span></span>
               <b>Comment mes fichiers sont rangés</b>
-              <p>Fichier, dossier, chemin, explorateur, OneDrive, copier ou déplacer : 8 notions à manipuler pour comprendre.</p>
+              <p>8 notions à manipuler.</p>
               <span class="ouvrir">Découvrir →</span>
             </a>
             <a class="support" data-type="entraine" href="ranger/index.html">
-              <span class="haut"><span class="etiquette entraine"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg>Je m’entraîne</span><span class="format">Parcours en ligne</span></span>
+              <span class="haut"><span class="code"></span><span class="etiquette entraine"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg>Je m’entraîne</span></span>
               <b>Mes cours bien rangés</b>
-              <p>7 niveaux à débloquer, puis la mission finale : créer tes vrais dossiers de cours dans OneDrive.</p>
+              <p>7 niveaux, puis tes vrais dossiers OneDrive.</p>
               <span class="ouvrir">Commencer →</span>
             </a>
           </div>
         </div>
-        <p class="rien">Aucun support de ce type dans ce champ pour l’instant.</p>
-      </div>
+
+        <p class="rien">Aucun support de ce type ici pour l’instant.</p>
+      </div></div>
     </section>
 
-    <!-- Communication et collaboration -->
     <section class="champ c-comm" id="communication-collaboration">
       <header><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h11v8H8l-4 3V5z"/><path d="M15 9h5v8l-3-2h-6v-2"/></svg><h2>Communication et collaboration</h2><span class="compte"></span></header>
-      <div class="corps">
-        <p class="quoi">Communiquer et travailler ensemble avec les outils numériques : messagerie, Teams, travail en équipe, nétiquette.</p>
-        <div class="vide"><span class="bit">0</span><p>Les supports de ce champ arrivent bientôt.</p></div>
-        <p class="rien">Aucun support de ce type dans ce champ pour l’instant.</p>
-      </div>
+      <div class="tiroir"><div class="corps">
+        <div class="vide"><span class="bit">0</span><p>Les premières séquences arrivent bientôt.</p></div>
+        <p class="rien">Aucun support de ce type ici pour l’instant.</p>
+      </div></div>
     </section>
 
-    <!-- Création de contenus -->
     <section class="champ c-crea" id="creation-contenus">
       <header><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M16.5 3.5l4 4L8 20H4v-4L16.5 3.5z"/><path d="M13.5 6.5l4 4"/></svg><h2>Création de contenus</h2><span class="compte"></span></header>
-      <div class="corps">
-        <p class="quoi">Créer avec le numérique : images, affiches, documents, programmes et mondes à construire.</p>
-
+      <div class="tiroir"><div class="corps">
         <div class="sequence">
-          <h3>Les bases de la programmation</h3>
-          <p class="sous">Algorithme, logigramme, boucle, condition, variable : tout ce qu’il faut savoir de la P5 à la S1.</p>
+          <div class="seq-tete"><span class="seq-num"></span><div><h3>Les bases de la programmation</h3><p class="sous">Algorithmes, boucles et conditions.</p></div></div>
           <div class="supports">
             <a class="support" data-type="apprends" href="programmation/parler-a-une-machine.html">
-              <span class="haut"><span class="etiquette apprends"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2V5z"/><path d="M4 19a2 2 0 0 1 2-2h13"/></svg>J’apprends</span><span class="format">Présentation</span></span>
+              <span class="haut"><span class="code"></span><span class="etiquette apprends"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2V5z"/><path d="M4 19a2 2 0 0 1 2-2h13"/></svg>J’apprends</span></span>
               <b>Parler à une machine</b>
-              <p>Programme un robot, lis des logigrammes, fais tourner une boucle pas à pas, puis teste-toi avec le turbo-check.</p>
+              <p>Robot, logigrammes, boucles et turbo-check.</p>
               <span class="ouvrir">Découvrir →</span>
             </a>
             <a class="support" data-type="entraine" href="programmation/code-quest.html">
-              <span class="haut"><span class="etiquette entraine"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg>Je m’entraîne</span><span class="format">Exercices en ligne</span></span>
+              <span class="haut"><span class="code"></span><span class="etiquette entraine"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg>Je m’entraîne</span></span>
               <b>Code Quest</b>
-              <p>8 niveaux à débloquer, de l’algorithme au débogage, puis un défi final avec le robot ramasseur et un mot secret.</p>
+              <p>8 niveaux et un mot secret.</p>
               <span class="ouvrir">Jouer →</span>
             </a>
           </div>
         </div>
 
         <div class="sequence">
-          <h3>La carte micro:bit</h3>
-          <p class="sous">La carte, l’éditeur MakeCode et le fonctionnement des défis Code Challenge.</p>
+          <div class="seq-tete"><span class="seq-num"></span><div><h3>La carte micro:bit</h3><p class="sous">MakeCode et défis Code Challenge.</p></div></div>
           <div class="supports">
             <a class="support" data-type="apprends" href="programmation/decouvre-microbit.html">
-              <span class="haut"><span class="etiquette apprends"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2V5z"/><path d="M4 19a2 2 0 0 1 2-2h13"/></svg>J’apprends</span><span class="format">Présentation</span></span>
+              <span class="haut"><span class="code"></span><span class="etiquette apprends"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2V5z"/><path d="M4 19a2 2 0 0 1 2-2h13"/></svg>J’apprends</span></span>
               <b>Découvre la carte micro:bit</b>
-              <p>Explore la carte, repère les zones de MakeCode, teste des mini-programmes, puis prépare-toi aux 12 défis.</p>
+              <p>La carte, MakeCode et tes premiers programmes.</p>
               <span class="ouvrir">Découvrir →</span>
             </a>
           </div>
         </div>
-        <p class="rien">Aucun support de ce type dans ce champ pour l’instant.</p>
-      </div>
+
+        <p class="rien">Aucun support de ce type ici pour l’instant.</p>
+      </div></div>
     </section>
 
-    <!-- Sécurité -->
     <section class="champ c-secu" id="securite">
       <header><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6l8-3z"/></svg><h2>Sécurité</h2><span class="compte"></span></header>
-      <div class="corps">
-        <p class="quoi">Se protéger en ligne : mots de passe, données personnelles, arnaques et bon usage des écrans.</p>
-
+      <div class="tiroir"><div class="corps">
         <div class="sequence">
-          <h3>GTA · Gère. Traque. Agis.</h3>
-          <p class="sous">Bienvenue à Leonida : fais de la place sur la console, déjoue les arnaques et les fausses annonces, et garde le contrôle de ton compte. Activité spéciale autour de la sortie de GTA VI (sans jouer au jeu, classé PEGI 18).</p>
+          <div class="seq-tete"><span class="seq-num"></span><div><h3>GTA · Gère. Traque. Agis.</h3><p class="sous">Stockage, faux sites et arnaques (sans jouer au jeu).</p></div></div>
           <div class="supports">
             <a class="support" data-type="apprends" href="stocker-verifier-proteger/index.html">
-              <span class="haut"><span class="etiquette apprends"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2V5z"/><path d="M4 19a2 2 0 0 1 2-2h13"/></svg>J’apprends</span><span class="format">Présentation</span></span>
+              <span class="haut"><span class="code"></span><span class="etiquette apprends"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2V5z"/><path d="M4 19a2 2 0 0 1 2-2h13"/></svg>J’apprends</span></span>
               <b>Stocker, vérifier, protéger</b>
-              <p>Les 9 notions en diapos : tailles et stockage, débit, vérifier une info, PEGI, adresses web, arnaques et comptes. Avec un turbo-check final.</p>
+              <p>9 notions et un turbo-check.</p>
               <span class="ouvrir">Découvrir →</span>
             </a>
             <a class="support" data-type="entraine" href="gta/index.html">
-              <span class="haut"><span class="etiquette entraine"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg>Je m’entraîne</span><span class="format">Jeu de missions</span></span>
+              <span class="haut"><span class="code"></span><span class="etiquette entraine"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg>Je m’entraîne</span></span>
               <b>GTA · Gère. Traque. Agis.</b>
-              <p>5 missions et un bonus : stockage, faux sites, rumeurs, compte piraté. Ta progression reste sur ton ordinateur.</p>
+              <p>5 missions et un bonus.</p>
               <span class="ouvrir">Jouer →</span>
             </a>
           </div>
         </div>
 
-        <div class="sequence">
-          <h3>La carte micro:bit</h3>
-          <p class="sous">La carte, l’éditeur MakeCode et le fonctionnement des défis Code Challenge.</p>
-          <div class="supports">
-            <a class="support" data-type="apprends" href="programmation/decouvre-microbit.html">
-              <span class="haut"><span class="etiquette apprends"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2V5z"/><path d="M4 19a2 2 0 0 1 2-2h13"/></svg>J’apprends</span><span class="format">Présentation</span></span>
-              <b>Découvre la carte micro:bit</b>
-              <p>Explore la carte, repère les zones de MakeCode, teste des mini-programmes, puis prépare-toi aux 12 défis.</p>
-              <span class="ouvrir">Découvrir →</span>
-            </a>
-          </div>
-        </div>
-        <p class="rien">Aucun support de ce type dans ce champ pour l’instant.</p>
-      </div>
+        <p class="rien">Aucun support de ce type ici pour l’instant.</p>
+      </div></div>
     </section>
 
-
-    <!-- Escape games -->
-    <section class="champ c-jeux" id="escape-games">
-      <header><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15.5" r="1.6" fill="currentColor"/></svg><h2>Escape games</h2><span class="compte"></span></header>
-      <div class="corps">
-        <p class="quoi">Réviser plusieurs notions du cours en jouant : énigmes dans le jeu, sur papier, dans tes fichiers et dans le navigateur. Ils s’ouvrent avec un code donné en classe.</p>
-
+  <section class="champ c-jeux revisions" id="escape-games">
+      <header><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15.5" r="1.6" fill="currentColor"/></svg><h2>Escape games · je révise</h2><span class="compte"></span></header>
+      <div class="tiroir"><div class="corps">
         <div class="sequence">
-          <h3>Panne à bord du Néon-86</h3>
-          <p class="sous">2056 : sur la station NÉON-86, l’ordinatrice GLADYS est en mode de secours et le robot Boulon en pièces. Avec ton équipe, explore la station et répare-la pour accueillir le vaisseau COMÈTE ! Révisions : matériel et logiciel, fichiers et dossiers, Internet et navigateur, URL et favoris, mots-clés, pixels, algorithmes.</p>
           <div class="supports">
             <a class="support" data-type="entraine" href="escape-neon86/index.html">
-              <span class="haut"><span class="etiquette entraine"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg>Je m’entraîne</span><span class="format">Escape game</span></span>
+              <span class="haut"><span class="code"></span><span class="etiquette entraine"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg>Je m’entraîne</span></span>
               <b>Panne à bord du Néon-86</b>
-              <p>9 énigmes en 3 secteurs, dans l’ordre que tu veux, de 1 à 4 élèves par ordinateur (±50 min). Ta progression reste sur ton ordinateur.</p>
+              <p>9 énigmes, de 1 à 4 élèves (±50 min).</p>
               <span class="verrou-code">🔒 Code donné par ton professeur</span>
               <span class="ouvrir">Jouer →</span>
             </a>
           </div>
         </div>
-
-        <div class="sequence">
-          <h3>La carte micro:bit</h3>
-          <p class="sous">La carte, l’éditeur MakeCode et le fonctionnement des défis Code Challenge.</p>
-          <div class="supports">
-            <a class="support" data-type="apprends" href="programmation/decouvre-microbit.html">
-              <span class="haut"><span class="etiquette apprends"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2V5z"/><path d="M4 19a2 2 0 0 1 2-2h13"/></svg>J’apprends</span><span class="format">Présentation</span></span>
-              <b>Découvre la carte micro:bit</b>
-              <p>Explore la carte, repère les zones de MakeCode, teste des mini-programmes, puis prépare-toi aux 12 défis.</p>
-              <span class="ouvrir">Découvrir →</span>
-            </a>
-          </div>
-        </div>
-        <p class="rien">Aucun support de ce type dans ce champ pour l’instant.</p>
-      </div>
+        <p class="rien">Aucun support de ce type ici pour l’instant.</p>
+      </div></div>
     </section>
 
   </main>
@@ -444,10 +433,19 @@ footer .logo { font: 700 14px var(--f-titre); letter-spacing: .06em; color: var(
 })();
 (function () {
   var champs = document.querySelectorAll('.champ');
+  /* Numérotation automatique : séquences 1, 2, 3… dans chaque tiroir, vignettes 1A, 1B, 1C… dans chaque séquence.
+     Pour ajouter une séquence, colle un bloc .sequence à la fin du tiroir : les numéros suivent tout seuls. */
   function compter() {
     champs.forEach(function (c) {
-      var n = c.querySelectorAll('a.support').length;
-      c.querySelector('.compte').textContent = n === 0 ? 'bientôt' : n + ' support' + (n > 1 ? 's' : '');
+      var seqs = c.querySelectorAll('.sequence');
+      seqs.forEach(function (q, i) {
+        var num = q.querySelector('.seq-num');
+        if (num) num.innerHTML = 'SÉQ<b>' + (i + 1) + '</b>';
+        q.querySelectorAll('.support .code').forEach(function (k, j) { k.textContent = (i + 1) + String.fromCharCode(65 + j); });
+      });
+      var n = c.classList.contains('revisions') ? c.querySelectorAll('a.support').length : c.querySelectorAll('.seq-num').length;
+      var mot = c.classList.contains('revisions') ? ' jeu' : ' séquence';
+      c.querySelector('.compte').textContent = n === 0 ? 'bientôt' : n + mot + (n > 1 ? (mot === ' jeu' ? 'x' : 's') : '');
     });
   }
   function filtrer(f) {
@@ -459,8 +457,45 @@ footer .logo { font: 700 14px var(--f-titre); letter-spacing: .06em; color: var(
       var vide = c.querySelector('.vide'), rien = c.querySelector('.rien');
       if (vide) vide.hidden = f !== 'tous';
       rien.style.display = (f !== 'tous' && visibles === 0) ? 'block' : 'none';
+      if (f !== 'tous' && c.querySelector('.plier')) poser(c, visibles > 0, visibles > 0);
     });
   }
+
+  /* ---------- Tiroirs pliables ---------- */
+  var CHEV = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+  var etat = {};
+  try { etat = JSON.parse(localStorage.getItem('s1-tiroirs') || '{}'); } catch (e) {}
+  function memoriser() { try { localStorage.setItem('s1-tiroirs', JSON.stringify(etat)); } catch (e) {} }
+  function poser(c, ouvert, anime) {
+    var btn = c.querySelector('.plier');
+    c.classList.toggle('ferme', !ouvert);
+    btn.setAttribute('aria-expanded', ouvert ? 'true' : 'false');
+    c.querySelector('.tiroir').inert = !ouvert;
+    c.classList.remove('ouvre');
+    if (ouvert && anime) { void c.offsetWidth; c.classList.add('ouvre'); }
+  }
+  champs.forEach(function (c) {
+    var h = c.querySelector('header'), h2 = h.querySelector('h2'), corps = c.querySelector('.tiroir');
+    corps.id = c.id + '-contenu';
+    var btn = document.createElement('button'); btn.type = 'button'; btn.className = 'plier';
+    btn.setAttribute('aria-controls', corps.id); btn.textContent = h2.textContent;
+    h2.textContent = ''; h2.appendChild(btn);
+    var ch = document.createElement('span'); ch.className = 'chevron'; ch.innerHTML = CHEV; h.appendChild(ch);
+    c.querySelectorAll('.seq-tete, .support').forEach(function (el, i) { el.style.setProperty('--i', i); });
+    h.addEventListener('click', function (e) {
+      var ouvert = c.classList.contains('ferme');
+      poser(c, ouvert, true); etat[c.id] = ouvert; memoriser();
+      if (e.target !== btn) btn.focus({ preventScroll: true });
+    });
+    /* par défaut : tiroirs fermés, sauf si l'élève les avait laissés ouverts sur cet ordinateur */
+    poser(c, etat[c.id] === true, false);
+  });
+  function tous(ouvert) { champs.forEach(function (c) { poser(c, ouvert, ouvert); etat[c.id] = ouvert; }); memoriser(); }
+  document.getElementById('tout-ouvrir').addEventListener('click', function () { tous(true); });
+  document.getElementById('tout-fermer').addEventListener('click', function () { tous(false); });
+  /* un lien vers #securite (par exemple) ouvre directement ce tiroir */
+  function ouvrirAncre() { var c = location.hash && document.querySelector('.champ' + location.hash); if (c && c.classList.contains('ferme')) poser(c, true, true); }
+  window.addEventListener('hashchange', ouvrirAncre); ouvrirAncre();
   document.querySelectorAll('.filtre button').forEach(function (b) { b.addEventListener('click', function () { filtrer(b.dataset.filtre); }); });
   compter();
 
