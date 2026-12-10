@@ -583,7 +583,7 @@ dialog.pop p{font-size:18px;line-height:1.45}
       <svg id="board-ar" viewBox="0 0 600 480" aria-label="Face arrière de la carte" hidden>
         <rect x="20" y="20" width="560" height="440" rx="34" fill="#2A2D35"/>
         <!-- antenne -->
-        <path d="M60 60h40v20h-30v20h30v20h-30v20h40" fill="none" stroke="#D9A93B" stroke-width="4" transform="rotate(-45 85 110)"/>
+        <path d="M60 60h40v20h-30v20h30v20h-30v20h40" fill="none" stroke="#D9A93B" stroke-width="4" transform="translate(16 6) rotate(45 80 100)"/>
         <!-- USB -->
         <rect x="262" y="20" width="76" height="40" rx="4" fill="#B9BEC7" stroke="#8C929C" stroke-width="2"/><rect x="278" y="32" width="44" height="14" rx="3" fill="#6E747E"/>
         <!-- reset -->
@@ -593,11 +593,11 @@ dialog.pop p{font-size:18px;line-height:1.45}
         <!-- micro -->
         <rect x="288" y="96" width="24" height="16" rx="3" fill="#9AA0AA"/><circle cx="300" cy="104" r="3" fill="#2A2D35"/>
         <!-- processeur -->
-        <g transform="translate(92 190)"><rect width="100" height="100" rx="6" fill="#111216"/>
+        <g transform="translate(142 240) rotate(45) scale(.68) translate(-50 -50)"><rect width="100" height="100" rx="6" fill="#111216"/>
           <g fill="#9AA0AA" id="pins-cpu"></g>
           <circle cx="16" cy="16" r="4" fill="#3A3D45"/></g>
         <!-- accéléromètre / boussole -->
-        <rect x="404" y="188" width="50" height="50" rx="4" fill="#111216"/><circle cx="414" cy="198" r="3" fill="#3A3D45"/>
+        <g transform="rotate(45 429 213)"><rect x="404" y="188" width="50" height="50" rx="4" fill="#111216"/><circle cx="414" cy="198" r="3" fill="#3A3D45"/></g>
         <!-- haut-parleur -->
         <g transform="translate(300 245) rotate(45)"><rect x="-40" y="-40" width="80" height="80" rx="5" fill="#111216"/><circle r="12" fill="#3A3D45"/></g>
         <g id="ar-edge"></g>
@@ -605,10 +605,10 @@ dialog.pop p{font-size:18px;line-height:1.45}
         <rect class="hs" data-id="reset" x="350" y="20" width="56" height="46"/>
         <rect class="hs" data-id="batt" x="420" y="18" width="88" height="60"/>
         <rect class="hs" data-id="mic" x="276" y="86" width="48" height="36"/>
-        <rect class="hs" data-id="cpu" x="80" y="178" width="124" height="124"/>
-        <rect class="hs" data-id="accel" x="392" y="176" width="74" height="74"/>
+        <rect class="hs" data-id="cpu" x="84" y="182" width="116" height="116"/>
+        <rect class="hs" data-id="accel" x="386" y="170" width="86" height="86"/>
         <rect class="hs" data-id="speaker" x="236" y="181" width="128" height="128"/>
-        <rect class="hs" data-id="radio" x="36" y="40" width="104" height="128"/>
+        <rect class="hs" data-id="radio" x="38" y="58" width="120" height="110"/>
       </svg>
     </div>
     <div class="info">
