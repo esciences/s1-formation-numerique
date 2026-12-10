@@ -728,10 +728,9 @@ document.addEventListener("click", e => {
     et.setAttribute("aria-pressed", String(et.getAttribute("aria-pressed") !== "true"));
     /* toutes les étapes cochées : le défi passe automatiquement en « Réussi » */
     const sl = et.closest(".slide"), btns = [...sl.querySelectorAll(".etapes button")];
-    if (btns.every(x => x.getAttribute("aria-pressed") === "true")) {
-      const r = sl.querySelector("[data-reussi]");
-      if (r && !faits.has(+r.dataset.reussi)) marquerReussi(r, true);
-    }
+    /* une étape décochée : le défi n'est plus « Réussi » */
+    const r = sl.querySelector("[data-reussi]"), tout = btns.every(x => x.getAttribute("aria-pressed") === "true");
+    if (r && tout !== faits.has(+r.dataset.reussi)) marquerReussi(r, tout);
     return;
   }
   const r = e.target.closest("[data-reussi]");
