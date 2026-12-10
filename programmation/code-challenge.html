@@ -714,18 +714,28 @@ document.addEventListener("keydown", e => {
 });
 window.addEventListener("hashchange", () => { const n = parseInt(location.hash.slice(1), 10); if (!isNaN(n) && n !== actuel) aller(n); });
 
+function marquerReussi(r, oui){
+  const n = +r.dataset.reussi;
+  oui ? faits.add(n) : faits.delete(n); sauver();
+  r.setAttribute("aria-pressed", String(oui)); r.textContent = oui ? "✓ Réussi" : "J’ai réussi";
+  grille();
+}
 document.addEventListener("click", e => {
   const a = e.target.closest("[data-aller]");
   if (a) { aller(+a.dataset.aller, true); return; }
   const et = e.target.closest(".etapes button");
-  if (et) { et.setAttribute("aria-pressed", String(et.getAttribute("aria-pressed") !== "true")); return; }
-  const r = e.target.closest("[data-reussi]");
-  if (r) {
-    const n = +r.dataset.reussi, oui = !faits.has(n);
-    oui ? faits.add(n) : faits.delete(n); sauver();
-    r.setAttribute("aria-pressed", String(oui)); r.textContent = oui ? "✓ Réussi" : "J’ai réussi";
-    grille(); return;
+  if (et) {
+    et.setAttribute("aria-pressed", String(et.getAttribute("aria-pressed") !== "true"));
+    /* toutes les étapes cochées : le défi passe automatiquement en « Réussi » */
+    const sl = et.closest(".slide"), btns = [...sl.querySelectorAll(".etapes button")];
+    if (btns.every(x => x.getAttribute("aria-pressed") === "true")) {
+      const r = sl.querySelector("[data-reussi]");
+      if (r && !faits.has(+r.dataset.reussi)) marquerReussi(r, true);
+    }
+    return;
   }
+  const r = e.target.closest("[data-reussi]");
+  if (r) { marquerReussi(r, !faits.has(+r.dataset.reussi)); return; }
   const b = e.target.closest("[data-sol]");
   if (b) {
     const id = b.dataset.sol, zone = b.parentElement.querySelector(`[data-zone="${id}"]`);
