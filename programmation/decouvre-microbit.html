@@ -390,6 +390,11 @@ button.sb-num:hover{outline:3px solid var(--neon)}
 .conn4{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;flex:1;min-height:0}
 .conn4 figure{margin:0;position:relative;display:flex;flex-direction:column;gap:10px;background:#fff;border:1.5px solid var(--filet);border-radius:12px;padding:14px}
 .conn4 .vis,.conn4 img{width:100%;height:190px;object-fit:contain;border-radius:8px;background:#F7F6FA;border:1px solid var(--filet);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.conn4 img{cursor:zoom-in}
+.conn4 .zm{position:absolute;right:20px;top:20px;background:var(--ink);color:#fff;font:700 12px var(--f-display);border-radius:999px;padding:3px 10px;pointer-events:none}
+dialog.zoom{border:0;border-radius:16px;padding:14px;max-width:min(92vw,1100px);box-shadow:0 20px 50px rgba(27,16,48,.35)}
+dialog.zoom::backdrop{background:rgba(27,16,48,.6)}
+dialog.zoom img{display:block;max-width:100%;max-height:80vh;cursor:zoom-out}
 .conn4 figcaption{font-size:18px;line-height:1.38}
 .conn4 .n{position:absolute;top:-12px;left:-12px;width:40px;height:40px;border-radius:10px;background:var(--neon);color:var(--ink);font:800 21px/40px var(--f-display);text-align:center;box-shadow:0 3px 0 rgba(27,16,48,.2);z-index:1}
 .conn4 .b-mini{position:absolute;top:10px;right:10px}
@@ -400,7 +405,13 @@ button.sb-num:hover{outline:3px solid var(--neon)}
 .mc-home .np b{font-size:36px;line-height:1}
 .mc-home .old{width:80px;height:80px;border-radius:10px;background:#E9E5F3}
 
+.nb{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--neon);border:2px solid var(--ink);font:800 12px var(--f-display);vertical-align:1px}
 /* ------- capteurs interactifs ------- */
+.sb.actif{outline:4px solid var(--neon);outline-offset:3px;border-radius:6px}
+.leds-blk{display:grid;grid-template-columns:repeat(5,9px);gap:3px}
+.leds-blk i{width:9px;height:9px;border-radius:3px;background:rgba(0,0,0,.3)}
+.leds-blk i.on{background:#fff}
+.sb .br{flex-basis:100%;height:0}
 .sens button.s{background:#fff;text-align:left;cursor:pointer;font:inherit;color:inherit}
 .sens button.s:hover{border-color:var(--violet)}
 .sens button.s.on{border:2px solid var(--violet);background:var(--violet-clair);box-shadow:0 3px 0 rgba(108,43,217,.25)}
@@ -415,7 +426,8 @@ button.sb-num:hover{outline:3px solid var(--neon)}
 .slider .top{display:flex;align-items:center;justify-content:space-between;gap:10px}
 #s-expl{font-size:17px;padding:8px 12px}
 .slide[data-name="Les capteurs"]{gap:14px}
-.slide[data-name="Les capteurs"] h2{font-size:40px}
+.slide[data-name="Les capteurs"] h2{font-size:38px}
+.slide[data-name="Les capteurs"] #s-lead{font-size:19px!important}
 .slide[data-name="Les capteurs"] .sens-zone .col{gap:10px}
 .slide[data-name="Les capteurs"] .slider.box{padding:10px 16px}
 .slide[data-name="Les capteurs"] .sens .s{padding:8px 14px}
@@ -771,10 +783,10 @@ dialog.pop p{font-size:18px;line-height:1.45}
         <text x="198" y="134" text-anchor="middle" font-family="Poppins" font-weight="700" font-size="12" fill="#5E5670">grand bout</text>
       </svg></div>
       <figcaption>Branche le <b>câble USB</b> : le petit bout dans la carte, le grand dans l’ordinateur. Une petite lumière s’allume sur la carte.</figcaption></figure>
-    <figure><span class="n">3</span><img src="img/microbit-connexion-2.png" alt="Menu ouvert à côté du bouton Télécharger : Connecter l'appareil">
-      <figcaption>Dans MakeCode, clique sur <b>•••</b> à côté de Télécharger, puis sur <b>Connecter l’appareil</b>.</figcaption></figure>
-    <figure><span class="n">4</span><img src="img/microbit-connexion-3.png" alt="Fenêtre « Associer votre micro:bit » avec le bouton Associer">
-      <figcaption><b>Suivant</b>, puis <b>Associer</b>. Choisis <b>BBC micro:bit CMSIS-DAP</b> et clique sur <b>Connecter</b>.</figcaption></figure>
+    <figure><span class="n">3</span><span class="zm">🔍 Agrandir</span><img src="img/microbit-connexion-2-zoom.png" alt="1 : le bouton ••• à côté de Télécharger. 2 : Connecter l'appareil.">
+      <figcaption>Clique sur <b>•••</b> à côté de Télécharger <b class="nb">1</b>, puis sur <b>Connecter l’appareil</b> <b class="nb">2</b>.</figcaption></figure>
+    <figure><span class="n">4</span><span class="zm">🔍 Agrandir</span><img src="img/microbit-connexion-3-zoom.png" alt="1 : Associer. 2 : BBC micro:bit CMSIS-DAP. 3 : Connecter.">
+      <figcaption>Clique sur <b>Suivant</b>, puis <b>Associer</b> <b class="nb">1</b>. Choisis <b>BBC micro:bit CMSIS-DAP</b> <b class="nb">2</b> et clique sur <b>Connecter</b> <b class="nb">3</b>.</figcaption></figure>
   </div>
   <div class="row" style="gap:20px;align-items:flex-start">
     <a class="go-mc inline" href="https://makecode.microbit.org/#lang=fr" target="_blank" rel="noopener">Ouvrir MakeCode <span>↗</span></a>
@@ -978,6 +990,7 @@ dialog.pop p{font-size:18px;line-height:1.45}
   <button id="fs">Plein écran</button>
 </nav>
 
+<dialog class="zoom" id="dlg-zoom" aria-label="Image agrandie"><img alt=""></dialog>
 <dialog class="pop" id="dlg255" aria-labelledby="t255">
   <h3 id="t255">Pourquoi 255 ?</h3>
   <p>La carte range chaque mesure dans <b>un octet</b> : 8 cases qui valent <b>0</b> ou <b>1</b>.</p>
@@ -1090,7 +1103,7 @@ dialog.pop p{font-size:18px;line-height:1.45}
   /* ---------- badges « où je travaille » ---------- */
   const OU={
     lis:['b-lis','Lis et observe','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>','Je lis, je regarde.'],
-    ici:['b-ici','Clique ici','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11V4.5a1.5 1.5 0 0 1 3 0V11m0-1.5a1.5 1.5 0 0 1 3 0V12m0-1a1.5 1.5 0 0 1 3 0v4.5A6.5 6.5 0 0 1 11.5 22h-.8a6 6 0 0 1-4.6-2.2L3.4 16.4a1.6 1.6 0 0 1 2.4-2.1L9 17"/></svg>','Je fais l’activité dans la diapo.'],
+    ici:['b-ici','Dans la diapo','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><rect x="3" y="7" width="14" height="11" rx="2"/><path d="M7 4h12a2 2 0 0 1 2 2v9"/></svg>','Je fais l’activité ici, dans la diapo.'],
     makecode:['b-mc','Dans MakeCode','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><rect x="4" y="4" width="16" height="11" rx="2"/><path d="M2 19h20"/></svg>','Je travaille dans MakeCode.'],
     carte:['b-carte','Avec ta carte','<svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><g fill="#FF3B30"><rect x="7" y="9" width="2" height="2.6"/><rect x="11" y="9" width="2" height="2.6"/><rect x="15" y="9" width="2" height="2.6"/><rect x="9" y="13" width="2" height="2.6"/><rect x="13" y="13" width="2" height="2.6"/></g></svg>','Je prends ma vraie carte.']
   };
@@ -1347,19 +1360,19 @@ dialog.pop p{font-size:18px;line-height:1.45}
   const fillIco=root=>root.querySelectorAll('.ico').forEach(el=>{el.innerHTML=[...(P[el.dataset.p]||P.none)].map(c=>'<i'+(c==='1'?' class="on"':'')+'></i>').join('')});
   const CH={1:'0010001100001000010001110',2:'1110000010011001000011110',3:'1111000010001001001001100',4:'0011001010100101111100010',
     5:'1111110000111100000111110',6:'0001000100011101000101110',7:'1111100010001000100010000',8:'0111010001011101000101110',9:'0111010001011100010001000'};
-  const ST={lum:{v:180,seuil:50,op:'<'},temp:{v:21,seuil:18,op:'<'},son:{v:120,max:255},mvt:{max:6,n:null}};
+  const ST={lum:{v:180,seuil:100,op:'>'},temp:{v:21,seuil:18,op:'<'},son:{v:120,max:255},mvt:{max:6,n:null}};
   const IF=(cap,cle,alors,sinon)=>'<div class="sbc" style="--b:var(--m-base)"><div class="sb arm-top ev">toujours</div><div class="mouth"><div class="bar"></div><div class="inner">'+
     '<div class="sbc" style="--b:var(--m-logic)"><div class="sb arm-top">si <span class="sb-bool"><span class="sb-rep">'+cap+'</span> <button class="sb-op" type="button" title="Clique pour changer le signe">'+ST[cle].op+'</button> <input class="sb-in" type="number" data-k="seuil" value="'+ST[cle].seuil+'" aria-label="Seuil"></span> alors</div>'+
-    '<div class="mouth"><div class="bar"></div><div class="inner"><div class="sb ln" id="s-yes" style="--b:var(--m-base)">'+alors+'</div></div></div>'+
-    '<div class="sb arm-mid">sinon</div><div class="mouth"><div class="bar"></div><div class="inner"><div class="sb ln" id="s-no" style="--b:var(--m-base)">'+sinon+'</div></div></div>'+
+    '<div class="mouth"><div class="bar"></div><div class="inner"><div class="sb" id="s-yes" style="--b:var(--m-base)'+(alors.includes('leds-blk')?';flex-direction:column;align-items:flex-start;gap:5px;padding-top:6px':'')+'">'+alors+'</div></div></div>'+
+    '<div class="sb arm-mid">sinon</div><div class="mouth"><div class="bar"></div><div class="inner"><div class="sb" id="s-no" style="--b:var(--m-base)">'+sinon+'</div></div></div>'+
     '<div class="sb arm-end"></div></div></div></div><div class="sb arm-end infini"></div></div>';
   const SENS={
-    lum:{lead:'Une <b>veilleuse</b>. Bouge le curseur, puis change le <b>nombre</b> ou le <b>signe</b> dans le code.',lab:'Lumière autour de la carte',min:0,max:255,minL:'🌙 noir',maxL:'☀️ plein jour',why:true,
-      code:()=>IF('niveau d’intensité lumineuse','lum','montrer LEDs <span class="ico" data-p="full"></span>','effacer l’écran')},
+    lum:{lead:'Un <b>détecteur de jour</b>. Bouge le curseur, puis change le <b>nombre</b> ou le <b>signe</b> dans le code.',lab:'Lumière autour de la carte',min:0,max:255,minL:'🌙 noir',maxL:'☀️ plein jour',why:true,
+      code:()=>IF('niveau d’intensité lumineuse','lum','montrer LEDs<div class="leds-blk">'+'<i class="on"></i>'.repeat(25)+'</div>','effacer l’écran')},
     temp:{lead:'Un <b>thermomètre à émotions</b>. Change la température, puis le <b>nombre</b> ou le <b>signe</b> dans le code.',lab:'Température de la pièce (°C)',min:-5,max:40,minL:'❄️ froid',maxL:'🔥 chaud',why:false,
       code:()=>IF('température (°C)','temp','montrer l’icône <span class="ico" data-p="sad"></span>','montrer l’icône <span class="ico" data-p="happy"></span>')},
     son:{lead:'Un <b>sonomètre</b>. Fais du bruit avec le curseur, puis remplace <b>255</b> par un plus petit nombre.',lab:'Bruit autour de la carte',min:0,max:255,minL:'🤫 silence',maxL:'📢 très fort',why:true,
-      code:()=>'<div class="sbc" style="--b:var(--m-base)"><div class="sb arm-top ev">toujours</div><div class="mouth"><div class="bar"></div><div class="inner"><div class="sb ln on" style="--b:var(--m-led)">tracer graphique en barres de <span class="sb-rep">niveau sonore</span> jusqu’à <input class="sb-in" type="number" data-k="max" value="'+ST.son.max+'" aria-label="Maximum"></div></div></div><div class="sb arm-end infini"></div></div>'},
+      code:()=>'<div class="sbc" style="--b:var(--m-base)"><div class="sb arm-top ev">toujours</div><div class="mouth"><div class="bar"></div><div class="inner"><div class="sb" style="--b:var(--m-led);flex-wrap:wrap;row-gap:8px">tracer graphique en barres de <span class="sb-rep">niveau sonore</span><span class="br"></span>jusqu’à <input class="sb-in" type="number" data-k="max" value="'+ST.son.max+'" aria-label="Maximum"></div></div></div><div class="sb arm-end infini"></div></div>'},
     mvt:{lead:'Un <b>dé</b>. Secoue la carte, puis change le <b>6</b> (de 1 à 9).',why:false,
       code:()=>'<div class="sbc" style="--b:var(--m-in)"><div class="sb arm-top ev" id="s-ev">lorsque <span class="sb-dd">secouer</span></div><div class="mouth"><div class="bar"></div><div class="inner"><div class="sb" style="--b:var(--m-base)">montrer nombre <span class="sb-rep" style="--r:var(--m-math)">choisir au hasard de 1 à <input class="sb-in" type="number" data-k="max" value="'+ST.mvt.max+'" aria-label="Maximum" style="width:52px"></span></div></div></div><div class="sb arm-end infini"></div></div>'}
   };
@@ -1370,7 +1383,7 @@ dialog.pop p{font-size:18px;line-height:1.45}
     if(sc==='lum'||sc==='temp'){
       const ok=d.op==='<'?d.v<d.seuil:d.v>d.seuil;
       if(sc==='lum')bn.show(ok?'full':'none');else bn.show(ok?'sad':'happy');
-      const y=$('#s-yes'),n=$('#s-no');if(y){y.classList.toggle('on',ok);n.classList.toggle('on',!ok)}
+      const y=$('#s-yes'),n=$('#s-no');if(y){y.classList.toggle('actif',ok);n.classList.toggle('actif',!ok)}
       const nom=sc==='lum'?'La lumière':'La température';
       ex.innerHTML=nom+' vaut <b>'+d.v+'</b>. Est-ce que '+d.v+' '+(d.op==='<'?'&lt;':'&gt;')+' '+d.seuil+' ? <b class="'+(ok?'oui':'non')+'">'+(ok?'Oui':'Non')+'</b> → la carte fait ce qui est dans <b>'+(ok?'« alors »':'« sinon »')+'</b>.';
     }else if(sc==='son'){
@@ -1387,7 +1400,7 @@ dialog.pop p{font-size:18px;line-height:1.45}
     sc=k;const cfg=SENS[k];
     $$('#sens button.s').forEach(b=>b.classList.toggle('on',b.dataset.s===k));
     $('#s-lead').innerHTML=cfg.lead+' <span style="color:var(--muted)">Les cases blanches du code se modifient.</span>';
-    const code=$('#s-code');code.style.setProperty('--fs',k==='son'?'14px':'16px');code.innerHTML=cfg.code();fillIco(code);
+    const code=$('#s-code');code.style.setProperty('--fs','16px');code.innerHTML=cfg.code();fillIco(code);
     const sl=$('#s-slider');sl.hidden=!cfg.lab;$('#s-shake').hidden=k!=='mvt';$('#why255').hidden=!cfg.why;
     if(cfg.lab){const r=$('#lux');r.min=cfg.min;r.max=cfg.max;r.value=ST[k].v;$('#s-lab').textContent=cfg.lab;$('#s-min').textContent=cfg.minL;$('#s-max').textContent=cfg.maxL}
     const op=code.querySelector('.sb-op');if(op)op.onclick=()=>{ST[k].op=ST[k].op==='<'?'>':'<';op.textContent=ST[k].op;sensUpdate()};
@@ -1404,6 +1417,11 @@ dialog.pop p{font-size:18px;line-height:1.45}
     for(let k=0;k<5;k++){bn.show(CH[1+Math.floor(Math.random()*ST.mvt.max)]);await wait(90)}
     ST.mvt.n=1+Math.floor(Math.random()*ST.mvt.max);sensUpdate()};
   sensSelect('lum');
+
+  /* agrandir les captures de la connexion */
+  const dz=$('#dlg-zoom');
+  $$('.conn4 img').forEach(im=>im.onclick=()=>{const z=dz.querySelector('img');z.src=im.src;z.alt=im.alt;try{dz.showModal()}catch(e){dz.setAttribute('open','')}});
+  dz.onclick=()=>dz.close();
 
   /* popup « Pourquoi 255 ? » */
   const dlg=$('#dlg255'),b8=$('#bits8');
