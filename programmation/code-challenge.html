@@ -103,8 +103,8 @@ h1 .hl{background:linear-gradient(transparent 58%,var(--neon) 58%,var(--neon) 92
 .menus{display:flex;flex-wrap:wrap;gap:8px}
 .menu{display:inline-flex;align-items:center;gap:7px;color:#fff;font:700 15px var(--f-corps);padding:5px 14px 5px 10px;border-radius:8px;background:var(--c)}
 .menu i{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.85)}
-.menu.bonus{opacity:.9;outline:2px dashed var(--c);outline-offset:2px}
-.menu.bonus::after{content:"bonus";font:700 11px var(--f-code);text-transform:uppercase;background:rgba(255,255,255,.25);padding:0 6px;border-radius:4px}
+.menu.en-bonus{opacity:.9;outline:2px dashed var(--c);outline-offset:2px}
+.menu.en-bonus::after{content:"bonus";font:700 11px var(--f-code);text-transform:uppercase;background:rgba(255,255,255,.25);padding:0 6px;border-radius:4px}
 
 /* noms de blocs dans le texte */
 .k{display:inline;font-weight:700;color:#fff;background:var(--c);border-radius:6px;padding:0 7px;white-space:normal;-webkit-box-decoration-break:clone;box-decoration-break:clone}
@@ -168,6 +168,17 @@ h1 .hl{background:linear-gradient(transparent 58%,var(--neon) 58%,var(--neon) 92
 .cote div{flex:1;max-width:150px;border:2px solid var(--encre);border-radius:8px;padding:8px;font:700 13px var(--f-titre);text-align:center;background:#fff}
 .cote div.mc{background:#5B3FB8;color:#fff;border-color:#5B3FB8}
 kbd{font:700 .85em var(--f-code);background:#fff;border:1.5px solid var(--filet);border-bottom-width:3px;border-radius:6px;padding:0 6px}
+
+/* ---------- page finale ---------- */
+.fin{align-items:center;text-align:center;padding-top:10px}
+.fin .grand{font-size:clamp(48px,7vw + 20px,84px);font-weight:800;line-height:1}
+.fin .grand span{display:inline-block;background:var(--violet);color:#fff;padding:4px 22px 10px;border-radius:16px;transform:rotate(-2deg);box-shadow:0 6px 0 rgba(27,16,48,.22)}
+.fin p.lead{font-size:1.15em;max-width:30em}
+.fin .score{font:800 20px var(--f-titre);background:var(--neon);border:2px solid var(--encre);border-radius:999px;padding:6px 18px}
+.fin .reste{font-size:.95em;color:var(--discret)}
+.fin .reste .liens{justify-content:center}
+.fin .liens{justify-content:center}
+#confettis{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:30}
 
 /* ---------- barre du bas ---------- */
 .bas{position:fixed;left:0;right:0;bottom:0;z-index:20;background:rgba(248,246,252,.96);border-top:1.5px solid var(--filet);backdrop-filter:blur(6px)}
@@ -499,7 +510,7 @@ function remplir(zone, id, code, share){
    CONSTRUCTION DES SLIDES
    ============================================================ */
 function menusHTML(d){
-  const p = (c, bonus) => `<span class="menu${bonus ? " bonus" : ""}" style="--c:${MENUS[c][1]}"><i></i>${MENUS[c][0]}</span>`;
+  const p = (c, bonus) => `<span class="menu${bonus ? " en-bonus" : ""}" style="--c:${MENUS[c][1]}"><i></i>${MENUS[c][0]}</span>`;
   return d.menus.map(c => p(c)).join("") + (d.menusBonus || []).map(c => p(c, true)).join("");
 }
 function voirHTML(v){
@@ -571,7 +582,21 @@ function slideIntro(){
 }
 
 const main = $("#main");
-main.innerHTML = slideIntro() + DEFIS.map(slideDefi).join("");
+function slideFin(){
+  return `<section class="slide fin" data-i="${DEFIS.length + 1}" aria-labelledby="tfin" hidden>
+    <h1 id="tfin" class="grand"><span>Bravo&nbsp;!</span></h1>
+    ${ecran(IMG.coeur)}
+    <p class="lead">Tu es arrivé(e) au bout des <b>12 défis Code Challenge</b>. Ta carte micro:bit n’a plus de secrets pour toi&nbsp;!</p>
+    <p class="score" id="score"></p>
+    <div class="reste" id="reste"></div>
+    <div class="liens">
+      <button class="btn" data-aller="1">Revoir les défis</button>
+      <button class="btn" id="relancer">Encore des confettis&nbsp;!</button>
+      <a class="btn plein" href="../">Retour à l’accueil</a>
+    </div>
+  </section>`;
+}
+main.innerHTML = slideIntro() + DEFIS.map(slideDefi).join("") + slideFin();
 const slides = [...main.querySelectorAll(".slide")];
 
 /* grille d'accès direct */
@@ -616,19 +641,67 @@ function animer(i){
    ============================================================ */
 let actuel = 0;
 function aller(i, focus){
-  i = Math.max(0, Math.min(DEFIS.length, i));
+  const FIN = DEFIS.length + 1;
+  i = Math.max(0, Math.min(FIN, i));
   slides.forEach((s, k) => { s.hidden = k !== i; s.classList.remove("entre"); });
   void slides[i].offsetWidth; slides[i].classList.add("entre");
   actuel = i;
   $("#prec").disabled = i === 0;
-  $("#suiv").disabled = i === DEFIS.length;
-  $("#pos").textContent = i === 0 ? "Mode d’emploi" : `Défi ${i} / ${DEFIS.length}`;
-  document.title = (i === 0 ? "Mode d’emploi" : `Défi #${i} · ${DEFIS[i - 1].titre}`) + " · Code Challenge";
+  $("#suiv").disabled = i === FIN;
+  $("#suiv").style.visibility = i === FIN ? "hidden" : "";
+  $("#suiv").innerHTML = i === DEFIS.length ? '<span class="mot">Terminé</span> ✓' : '<span class="mot">Suivant</span> →';
+  $("#suiv").setAttribute("aria-label", i === DEFIS.length ? "Terminer les défis" : "Défi suivant");
+  $("#pos").textContent = i === 0 ? "Mode d’emploi" : i === FIN ? "Terminé !" : `Défi ${i} / ${DEFIS.length}`;
+  document.title = (i === 0 ? "Mode d’emploi" : i === FIN ? "Bravo !" : `Défi #${i} · ${DEFIS[i - 1].titre}`) + " · Code Challenge";
+  if (i === FIN) { bilan(); confettis(); } else arreterConfettis();
   if (location.hash !== "#" + i) history.replaceState(null, "", "#" + i);
   marquer(); fermerPanneau(); animer(i);
   window.scrollTo(0, 0);
   if (focus) main.focus({preventScroll:true});
 }
+/* bilan de la page finale */
+function bilan(){
+  const n = faits.size, manque = DEFIS.filter(d => !faits.has(d.n));
+  $("#score").textContent = `${n} défi${n > 1 ? "s" : ""} réussi${n > 1 ? "s" : ""} sur ${DEFIS.length}`;
+  $("#reste").innerHTML = manque.length && manque.length < DEFIS.length
+    ? `<p>Encore à cocher&nbsp;:</p><div class="liens">${manque.map(d => `<button class="btn petit" data-aller="${d.n}">#${d.n} ${d.titre}</button>`).join("")}</div>`
+    : (manque.length ? "<p>Pense à cliquer sur «&nbsp;J’ai réussi&nbsp;» à chaque défi terminé.</p>" : "<p>Tous les défis sont cochés : chapeau&nbsp;!</p>");
+}
+
+/* explosion de confettis (couleurs OCTET) */
+let toile = null, anim = 0;
+function arreterConfettis(){ cancelAnimationFrame(anim); if (toile) { toile.remove(); toile = null; } }
+function confettis(){
+  arreterConfettis();
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  toile = document.createElement("canvas"); toile.id = "confettis"; toile.setAttribute("aria-hidden", "true");
+  document.body.appendChild(toile);
+  const ctx = toile.getContext("2d"), dpr = Math.min(2, window.devicePixelRatio || 1);
+  const W = toile.width = innerWidth * dpr, H = toile.height = innerHeight * dpr;
+  const couleurs = ["#6C2BD9", "#D4FF3D", "#E0299B", "#F5A623", "#22C55E", "#1E90FF"];
+  const bouts = [];
+  const salve = (x, y, nb) => { for (let k = 0; k < nb; k++) { const a = -Math.PI / 2 + (Math.random() - .5) * 1.9, v = (7 + Math.random() * 11) * dpr;
+    bouts.push({x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, r: Math.random() * 6, vr: (Math.random() - .5) * .35,
+      w: (6 + Math.random() * 6) * dpr, h: (9 + Math.random() * 8) * dpr, c: couleurs[k % couleurs.length], rond: Math.random() < .25}); } };
+  salve(W * .2, H * .95, 90); salve(W * .8, H * .95, 90); setTimeout(() => toile && salve(W * .5, H * .9, 110), 350);
+  const t0 = performance.now();
+  const pas = t => {
+    if (!toile) return;
+    ctx.clearRect(0, 0, W, H);
+    const fondu = Math.max(0, Math.min(1, (6500 - (t - t0)) / 1200));
+    ctx.globalAlpha = fondu;
+    for (const b of bouts) {
+      b.vy += .28 * dpr; b.vx *= .985; b.vy *= .985; b.x += b.vx; b.y += b.vy; b.r += b.vr;
+      ctx.save(); ctx.translate(b.x, b.y); ctx.rotate(b.r); ctx.fillStyle = b.c;
+      if (b.rond) { ctx.beginPath(); ctx.arc(0, 0, b.w / 2, 0, 7); ctx.fill(); }
+      else { ctx.scale(1, Math.cos(b.r * 2)); ctx.fillRect(-b.w / 2, -b.h / 2, b.w, b.h); }
+      ctx.restore();
+    }
+    if (fondu > 0) anim = requestAnimationFrame(pas); else arreterConfettis();
+  };
+  anim = requestAnimationFrame(pas);
+}
+
 function fermerPanneau(){ $("#panneau").hidden = true; $("#b-defis").setAttribute("aria-expanded", "false"); }
 $("#prec").onclick = () => aller(actuel - 1, true);
 $("#suiv").onclick = () => aller(actuel + 1, true);
@@ -666,6 +739,7 @@ document.addEventListener("click", e => {
   if (!e.target.closest(".haut")) fermerPanneau();
 });
 
+$("#relancer").onclick = confettis;
 grille();
 const depart = parseInt(location.hash.slice(1), 10);
 aller(isNaN(depart) ? 0 : depart);
