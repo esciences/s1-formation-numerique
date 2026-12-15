@@ -121,6 +121,33 @@ main{max-width:780px;margin:0 auto;padding:16px 14px 110px}
 .neige span{position:absolute;top:-30px;color:#6F9BDC;opacity:.55;animation:tombe linear infinite;text-shadow:0 0 2px #fff}
 @keyframes tombe{0%{transform:translate(0,0) rotate(0)}50%{transform:translate(18px,60vh) rotate(180deg)}100%{transform:translate(-8px,125vh) rotate(360deg)}}
 @media (prefers-reduced-motion: reduce){.guirlande .amp ellipse,.neige span{animation:none}.neige{display:none}}
+/* ---------- accueil des défis ---------- */
+.hero{position:relative;overflow:hidden;border-radius:22px;padding:34px 18px 30px;text-align:center;color:#fff;
+  background:linear-gradient(135deg,#5B21C9 0%,#9B2BD9 38%,#D9248F 70%,#F5A623 100%);box-shadow:0 8px 0 rgba(27,16,48,.18)}
+.hero-centre{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:6px}
+.hero-sur{margin:0;font:800 clamp(18px,3vw,26px)/1 var(--f-titre);letter-spacing:.2em;text-transform:uppercase}
+.hero-titre{margin:0;font:800 clamp(78px,17vw,150px)/.9 var(--f-titre);color:var(--neon);letter-spacing:.02em;
+  text-shadow:0 7px 0 rgba(27,16,48,.4);animation:hero-pouls 2.4s ease-in-out infinite}
+.hero-plus{display:inline-block;margin-left:.04em;animation:hero-tourne 4s linear infinite}
+.hero-sous{margin:6px 0 10px;font:700 clamp(17px,2.6vw,22px)/1.3 var(--f-titre)}
+.hero-ecran .ecran{transform:scale(1.15);box-shadow:0 0 0 4px rgba(255,255,255,.35),0 10px 24px rgba(27,16,48,.35)}
+.piece{position:absolute;font:700 13px var(--f-titre);color:#fff;background:var(--c);padding:6px 12px;border-radius:8px;border:2px solid rgba(255,255,255,.55);
+  box-shadow:0 4px 0 rgba(27,16,48,.25);opacity:.9;animation:hero-flotte 5s ease-in-out infinite}
+.etinc{position:absolute;color:#fff;font-size:20px;animation:hero-brille 1.8s ease-in-out infinite}
+@keyframes hero-pouls{50%{transform:scale(1.06)}}
+@keyframes hero-tourne{to{transform:rotate(360deg)}}
+@keyframes hero-flotte{50%{transform:translateY(-12px) rotate(-4deg)}}
+@keyframes hero-brille{0%,100%{opacity:.15;transform:scale(.6)}50%{opacity:1;transform:scale(1.15)}}
+.hero-consigne{text-align:center;font-size:1.1em;margin:6px 0 0}
+.hero-mat{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.hero-mat li{background:#fff;border:2px solid var(--filet);border-radius:999px;padding:5px 14px;font:600 15px var(--f-titre)}
+.hero-go{display:flex;flex-direction:column;align-items:center;gap:12px;margin-top:8px}
+.btn.geant{font-size:clamp(22px,3.4vw,30px);padding:18px 46px;border-radius:18px;box-shadow:0 7px 0 #3B1690;animation:hero-appel 2s ease-in-out infinite}
+.btn.geant:active{transform:translateY(4px);box-shadow:0 3px 0 #3B1690}
+@keyframes hero-appel{50%{transform:scale(1.05)}}
+.hero-mc{font:600 15px var(--f-titre);color:var(--violet)}
+@media (max-width:560px){.piece{display:none}}
+@media (prefers-reduced-motion: reduce){.hero-titre,.hero-plus,.piece,.etinc,.btn.geant{animation:none}}
 .bientot{text-align:center;align-items:center;padding:30px 16px}
 .marque .plus{font-weight:800;background:var(--neon);color:var(--encre);padding:0 7px;border-radius:6px}
 .v2{font:700 12px var(--f-code);letter-spacing:.04em;padding:3px 9px;border-radius:999px;background:var(--neon);color:var(--encre);border:1.5px solid var(--encre)}
@@ -783,23 +810,26 @@ function initRose(box){
   poserAngle(0);
 }
 function slideIntro(){
+  const pieces = [["Radio","var(--m-radio)",4,7,0],["Boucles","var(--m-loop)",81,7,-1.2],["Variables","var(--m-var)",6,84,-2.4],["Logique","var(--m-logic)",79,85,-.6],["Musique","var(--m-mus)",3,50,-1.8],["Entrée","var(--m-in)",83,54,-3]]
+    .map(([t,c,x,y,d]) => `<span class="piece" style="--c:${c};left:${x}%;top:${y}%;animation-delay:${d}s">${t}</span>`).join("");
+  const etincelles = [[22,18],[66,22],[30,80],[88,86],[50,8],[10,90]].map(([x,y],k) => `<span class="etinc" style="left:${x}%;top:${y}%;animation-delay:${k * -.4}s">✦</span>`).join("");
   return `<section class="slide intro-simple" data-i="0" aria-labelledby="t0" hidden>
-    <h1 id="t0">10 défis pour <span class="hl">aller plus loin</span></h1>
-    <div class="carte">
-      <div class="lab l-obj">Consigne</div>
-      <p>Lis le défi ici, programme-le dans MakeCode, puis teste-le sur ta carte. Réussi&nbsp;? Clique sur <b>J’ai réussi</b> et passe au suivant.</p>
+    <div class="hero">
+      <div aria-hidden="true">${pieces}${etincelles}</div>
+      <div class="hero-centre">
+        <p class="hero-sur">Code Challenge</p>
+        <h1 id="t0" class="hero-titre">PLUS<span class="hero-plus">+</span></h1>
+        <p class="hero-sous">10 défis pour aller plus loin avec ta micro:bit</p>
+        <div class="hero-ecran">${ecran(IMG.coeur)}</div>
+      </div>
     </div>
-    <div class="carte">
-      <div class="lab l-blocs">Matériel</div>
-      <ul class="materiel">
-        <li>Une carte <b>micro:bit</b> et son <b>câble USB</b></li>
-        <li>Un ordinateur avec <b>MakeCode</b></li>
-        <li>Pour le défi #6 : un <b>copain</b> et sa carte</li>
-      </ul>
-    </div>
-    <div class="liens">
-      <a class="btn" href="https://makecode.microbit.org/#lang=fr" target="_blank" rel="noopener">Ouvrir MakeCode ↗</a>
-      <button class="btn plein" data-aller="1">C’est parti&nbsp;! →</button>
+    <p class="hero-consigne">Lis le défi ici, programme-le dans <b>MakeCode</b>, teste-le sur ta carte.</p>
+    <ul class="hero-mat" aria-label="Matériel">
+      <li>Carte micro:bit</li><li>Câble USB</li><li>MakeCode</li><li>Défi #6 : un copain</li>
+    </ul>
+    <div class="hero-go">
+      <button class="btn plein geant" data-aller="1">C’est parti&nbsp;! →</button>
+      <a class="hero-mc" href="https://makecode.microbit.org/#lang=fr" target="_blank" rel="noopener">Ouvrir MakeCode ↗</a>
     </div>
   </section>`;
 }
@@ -837,6 +867,12 @@ function marquer(){ document.querySelectorAll(".tuile").forEach(t => { const ici
 let minuteur = null;
 function animer(i){
   clearInterval(minuteur);
+  if (i === 0) {
+    const el = slides[0].querySelector(".hero-ecran .ecran"); if (!el) return;
+    const f = ["coeur", "content", "canard", "sapin", "lettreN", "plus", "pierre", "oui"]; let k = 0;
+    minuteur = setInterval(() => { k = (k + 1) % f.length; poser(el, IMG[f[k]]); }, 700);
+    return;
+  }
   const d = DEFIS[i - 1]; if (!d || !d.voir) return;
   const el = slides[i].querySelector(".voir .ecran"); if (!el) return;
   const v = d.voir;

@@ -178,6 +178,13 @@ kbd{font:700 .85em var(--f-code);background:#fff;border:1.5px solid var(--filet)
 .fin .reste{font-size:.95em;color:var(--discret)}
 .fin .reste .liens{justify-content:center}
 .fin .liens{justify-content:center}
+.vers-plus{display:flex;flex-direction:column;align-items:center;gap:2px;margin:6px 0 4px;padding:16px 40px 14px;border-radius:18px;text-decoration:none;color:#fff;
+  background:linear-gradient(135deg,#5B21C9,#D9248F 70%,#F5A623);font:800 clamp(24px,3.6vw,32px)/1.1 var(--f-titre);box-shadow:0 7px 0 #3B1690;animation:vers-plus 2s ease-in-out infinite}
+.vers-plus small{font:700 14px var(--f-titre);letter-spacing:.14em;text-transform:uppercase;color:var(--neon)}
+.vers-plus span{font:600 14px var(--f-titre);opacity:.92}
+.vers-plus:active{transform:translateY(4px);box-shadow:0 3px 0 #3B1690}
+@keyframes vers-plus{50%{transform:scale(1.04)}}
+@media (prefers-reduced-motion: reduce){.vers-plus{animation:none}}
 #confettis{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:30}
 
 /* ---------- barre du bas ---------- */
@@ -587,6 +594,7 @@ function slideFin(){
     <h1 id="tfin" class="grand"><span>Bravo&nbsp;!</span></h1>
     ${ecran(IMG.coeur)}
     <p class="lead">Tu es arrivé(e) au bout des <b>12 défis Code Challenge</b>. Ta carte micro:bit n’a plus de secrets pour toi&nbsp;!</p>
+    <a class="vers-plus" href="code-challenge-plus.html"><small>Encore faim&nbsp;?</small>Plus de défis&nbsp;! →<span>Code Challenge Plus · 10 défis avancés</span></a>
     <p class="score" id="score"></p>
     <div class="reste" id="reste"></div>
     <div class="liens">
