@@ -106,6 +106,21 @@ main{max-width:780px;margin:0 auto;padding:16px 14px 110px}
 .grille-m i.on{background:#2F6FD0}
 .grille-m i.joue{outline:2px solid var(--ambre);outline-offset:1px}
 .melo-pied{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+/* ---------- intro simplifiée ---------- */
+.materiel{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:6px}
+/* ---------- décor de Noël (défi Jingle Bells) ---------- */
+.slide.noel{position:relative}
+.slide.noel > *:not(.deco-noel){position:relative;z-index:1}
+.slide.noel .deco-noel{position:absolute}
+.slide.noel .tete{margin-top:34px}
+.deco-noel{position:absolute;inset:-16px -14px 0;pointer-events:none;overflow:hidden;z-index:3}
+.guirlande{position:absolute;top:0;left:0;width:100%;height:50px;z-index:2}
+.guirlande .amp ellipse{fill:var(--c);stroke:#1B1030;stroke-width:1.2;animation:clignote 1.5s steps(1) infinite}
+@keyframes clignote{0%{opacity:1;filter:drop-shadow(0 0 5px var(--c))}50%{opacity:.35;filter:none}}
+.neige{position:absolute;inset:0;z-index:3}
+.neige span{position:absolute;top:-30px;color:#6F9BDC;opacity:.55;animation:tombe linear infinite;text-shadow:0 0 2px #fff}
+@keyframes tombe{0%{transform:translate(0,0) rotate(0)}50%{transform:translate(18px,60vh) rotate(180deg)}100%{transform:translate(-8px,125vh) rotate(360deg)}}
+@media (prefers-reduced-motion: reduce){.guirlande .amp ellipse,.neige span{animation:none}.neige{display:none}}
 .bientot{text-align:center;align-items:center;padding:30px 16px}
 .marque .plus{font-weight:800;background:var(--neon);color:var(--encre);padding:0 7px;border-radius:6px}
 .v2{font:700 12px var(--f-code);letter-spacing:.04em;padding:3px 9px;border-radius:999px;background:var(--neon);color:var(--encre);border:1.5px solid var(--encre)}
@@ -386,7 +401,7 @@ const DEFIS = [
   }
 },
 {
-  n:5, titre:"Jingle Bells", etoiles:2, menus:["e","l","u","b","o"],
+  n:5, titre:"Jingle Bells", etoiles:2, noel:true, menus:["e","l","u","b","o"],
   objectif:"Transforme ta carte en <b>boîte à musique de Noël</b> : dans le noir, le bouton A joue Jingle Bells. Secoue-la : un sapin clignote&nbsp;!",
   voir:{frames:["sapin","vide"], ms:500},
   outil:"melodies", tempo:180,
@@ -607,7 +622,8 @@ function slideDefi(d){
   if (d.bonus) CODES["b" + d.n] = [d.bonus.code];
   if (d.pouce) CODES["p" + d.n] = [d.pouce.code];
   const fait = faits.has(d.n);
-  return `<section class="slide" data-i="${d.n}" aria-labelledby="t${d.n}" hidden>
+  return `<section class="slide${d.noel ? " noel" : ""}" data-i="${d.n}" aria-labelledby="t${d.n}" hidden>
+    ${d.noel ? decorNoel() : ""}
     <div class="tete">
       <span class="num">DÉFI #${d.n}</span>
       <span class="etoiles" role="img" aria-label="Difficulté : ${d.etoiles} sur 3">${STAR(d.etoiles >= 1)}${STAR(d.etoiles >= 2)}${STAR(d.etoiles >= 3)}</span>
@@ -637,6 +653,23 @@ function slideDefi(d){
     </div>
     ${d.bonus ? `<div class="carte bonus"><div class="lab l-bonus">Défi bonus</div>${blocs(d.bonus.texte)}<div style="margin-top:12px">${blocSolution("b" + d.n, "Afficher la solution du bonus", "mag", d.bonus.code, d.bonus.note)}</div></div>` : ""}
   </section>`;
+}
+function decorNoel(){
+  const couleurs = ["#E63022", "#F5B800", "#22A04B", "#2F6FD0", "#D9248F"];
+  let ampoules = "";
+  for (let k = 0; k < 13; k++){
+    const x = 20 + k * 60, y = 14 + (k % 2 ? 16 : 6);
+    ampoules += `<g class="amp" style="--c:${couleurs[k % 5]}"><rect x="${x - 3}" y="${y - 4}" width="6" height="6" rx="1.5" fill="#3A3550"/><ellipse cx="${x}" cy="${y + 9}" rx="6.5" ry="9.5" style="animation-delay:${(k % 3) * -.5}s"/></g>`;
+  }
+  let flocons = "";
+  for (let k = 0; k < 22; k++){
+    const g = 10 + (k * 37) % 16, l = (k * 47) % 100, du = 7 + (k * 13) % 8, de = -((k * 29) % 12);
+    flocons += `<span style="left:${l}%;font-size:${g}px;animation-duration:${du}s;animation-delay:${de}s">❄</span>`;
+  }
+  return `<div class="deco-noel" aria-hidden="true">
+    <svg class="guirlande" viewBox="0 0 780 50" preserveAspectRatio="none"><path d="M0 8 Q30 26 60 12 T120 12 T180 12 T240 12 T300 12 T360 12 T420 12 T480 12 T540 12 T600 12 T660 12 T720 12 T780 12" fill="none" stroke="#22A04B" stroke-width="3"/>${ampoules}</svg>
+    <div class="neige">${flocons}</div>
+  </div>`;
 }
 function slideBientot(d){
   return `<section class="slide" data-i="${d.n}" aria-labelledby="t${d.n}" hidden>
@@ -750,27 +783,24 @@ function initRose(box){
   poserAngle(0);
 }
 function slideIntro(){
-  return `<section class="slide" data-i="0" aria-labelledby="t0" hidden>
-    <div class="tete"><span class="num">MODE D’EMPLOI</span></div>
+  return `<section class="slide intro-simple" data-i="0" aria-labelledby="t0" hidden>
     <h1 id="t0">10 défis pour <span class="hl">aller plus loin</span></h1>
-    <p>Tu as relevé les 12 défis de <a href="code-challenge.html">Code Challenge</a>&nbsp;? Ta carte cache encore plein de surprises : touche sensitive, micro, hasard, radio, variables… À toi de jouer&nbsp;!</p>
-    <div class="carte info">
-      <p><b>Garde cette page ouverte à côté de MakeCode.</b> Tu lis la consigne ici, tu programmes là-bas.</p>
-      <div class="cote" aria-hidden="true"><div>Les défis</div><div class="mc">MakeCode</div></div>
-      <p>Sur Windows : clique dans cette fenêtre, appuie sur <kbd>⊞ Windows</kbd> + <kbd>←</kbd>, puis choisis MakeCode à droite.</p>
-      <div class="liens"><a class="btn plein" href="https://makecode.microbit.org/#lang=fr" target="_blank" rel="noopener">Ouvrir MakeCode ↗</a></div>
+    <div class="carte">
+      <div class="lab l-obj">Consigne</div>
+      <p>Lis le défi ici, programme-le dans MakeCode, puis teste-le sur ta carte. Réussi&nbsp;? Clique sur <b>J’ai réussi</b> et passe au suivant.</p>
     </div>
-    <div class="legende">
-      <div><b style="color:var(--violet)">Objectif</b>Ce que ta carte doit réussir à faire.</div>
-      <div><b style="color:var(--discret)">Blocs utiles</b>Les menus de couleur où se cachent les bons blocs.</div>
-      <div><b style="color:var(--ambre-texte)">Comment on fait&nbsp;?</b>Les étapes, pas à pas. Coche-les&nbsp;!</div>
-      <div><b style="color:var(--vert-texte)">Solution</b>Cachée. Ouvre-la seulement pour comparer.</div>
-      <div><b style="color:var(--magenta-texte)">Défi bonus</b>L’épreuve en plus, pour les plus rapides.</div>
-      <div><b style="color:var(--ambre-texte)">${STAR(1).replace('<svg','<svg style="width:16px;height:16px;vertical-align:-2px"')} Étoiles</b>Le niveau de difficulté, de 1 à 3.</div>
+    <div class="carte">
+      <div class="lab l-blocs">Matériel</div>
+      <ul class="materiel">
+        <li>Une carte <b>micro:bit</b> et son <b>câble USB</b></li>
+        <li>Un ordinateur avec <b>MakeCode</b></li>
+        <li>Pour le défi #6 : un <b>copain</b> et sa carte</li>
+      </ul>
     </div>
-    <div class="carte"><p><b>Nouveau dans ces défis : les variables.</b> Avant le défi #3, fais un tour par <a href="les-variables.html">Les variables, la mémoire de ta carte</a>.</p></div>
-    <div><button class="btn plein" data-aller="1">Commencer le défi #1 →</button></div>
-    <p class="astuce-cocher">D’après les fiches <i>Code &amp; Moi</i> · Tommy Berben, eSCIENCES.be · CC BY-NC-SA · d’après <i>50 activités avec la carte micro:bit</i> (D. Nibart) · mise en page et code réalisés avec l’aide de l’IA (Claude, Anthropic).</p>
+    <div class="liens">
+      <a class="btn" href="https://makecode.microbit.org/#lang=fr" target="_blank" rel="noopener">Ouvrir MakeCode ↗</a>
+      <button class="btn plein" data-aller="1">C’est parti&nbsp;! →</button>
+    </div>
   </section>`;
 }
 
@@ -787,6 +817,7 @@ function slideFin(){
       <button class="btn" id="relancer">Encore des confettis&nbsp;!</button>
       <a class="btn plein" href="../">Retour à l’accueil</a>
     </div>
+    <p class="astuce-cocher">D’après les fiches <i>Code &amp; Moi</i> · Tommy Berben, eSCIENCES.be · CC BY-NC-SA · d’après <i>50 activités avec la carte micro:bit</i> (D. Nibart) · mise en page et code réalisés avec l’aide de l’IA (Claude, Anthropic).</p>
   </section>`;
 }
 main.innerHTML = slideIntro() + DEFIS.map(slideDefi).join("") + slideFin();
