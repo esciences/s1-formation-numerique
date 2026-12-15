@@ -432,7 +432,27 @@ const DEFIS = [
 }
 ,
 {
-  n:7, titre:"Le chronomètre", bientot:true
+  n:7, titre:"Le chronomètre", etoiles:3, menus:["e","o","l","b","v"], menusBonus:["u"],
+  objectif:"Fabrique un vrai <b>chrono</b> : A démarre et compte les secondes, B arrête et affiche ton temps, A+B remet à zéro.",
+  etapes:[
+    "Crée une variable <b>TEMPS</b>.",
+    "Bouton A : glisse une boucle {o:tant que… faire}. Comme condition, prends {l:non…} et poses-y {e:bouton B est pressé}.",
+    "Dans la boucle : {b:pause (ms)} <b>1000</b>, puis {v:modifier TEMPS de 1}, puis {b:montrer nombre} avec la bulle <b>TEMPS</b>.",
+    "Bouton B : {b:montrer nombre} TEMPS, une pause de <b>5000</b>, puis {b:effacer l’écran}.",
+    "Bouton A+B : {v:définir TEMPS à 0}, puis {b:montrer nombre} TEMPS."
+  ],
+  pouce:{
+    texte:"Voici la boucle du bouton A, vide. Il reste à la remplir avec la pause, le +1 et l’affichage.",
+    code:"input.onButtonPressed(Button.A, function () {\n    while (!(input.buttonIsPressed(Button.B))) {\n    \t\n    }\n})\nlet TEMPS = 0\n"
+  },
+  info:"<p><b>«&nbsp;tant que non bouton B pressé&nbsp;», ça veut dire quoi&nbsp;?</b> La carte répète la boucle <b>tant que tu n’appuies pas</b> sur B. Dès que tu appuies sur B, la boucle s’arrête : le chrono est stoppé.</p><p><b>Pourquoi 1000&nbsp;?</b> La pause se compte en millisecondes : <b>1000 ms = 1 seconde</b>. À chaque tour, la carte attend une seconde puis ajoute 1 à TEMPS.</p><p><b>Astuce :</b> garde le doigt sur B une petite seconde : la carte ne vérifie le bouton qu’au début de chaque tour.</p>",
+  solution:{code:"input.onButtonPressed(Button.A, function () {\n    while (!(input.buttonIsPressed(Button.B))) {\n        basic.pause(1000)\n        TEMPS += 1\n        basic.showNumber(TEMPS)\n    }\n})\ninput.onButtonPressed(Button.AB, function () {\n    TEMPS = 0\n    basic.showNumber(TEMPS)\n})\ninput.onButtonPressed(Button.B, function () {\n    basic.showNumber(TEMPS)\n    basic.pause(5000)\n    basic.clearScreen()\n})\nlet TEMPS = 0\n", share:"S26860-62700-00400-10873",
+    note:"Le bloc {l:non…} est dans le menu Logique, et {e:bouton B est pressé} dans le menu Entrée."},
+  bonus:{
+    texte:"<p>Un chrono qui prévient&nbsp;! Quand TEMPS atteint <b>10 secondes</b>, la carte affiche un cœur et joue un petit son, puis continue de compter.</p>",
+    code:"input.onButtonPressed(Button.A, function () {\n    while (!(input.buttonIsPressed(Button.B))) {\n        basic.pause(1000)\n        TEMPS += 1\n        basic.showNumber(TEMPS)\n        if (TEMPS == 10) {\n            basic.showIcon(IconNames.Heart)\n            music.play(music.tonePlayable(523, music.beat(BeatFraction.Half)), music.PlaybackMode.UntilDone)\n        }\n    }\n})\nlet TEMPS = 0\n",
+    note:"Ajoute un {l:si… alors} à l’intérieur de la boucle, juste après l’affichage."
+  }
 },
 {
   n:8, titre:"La calculatrice", etoiles:3, menus:["e","b","v","m"],
