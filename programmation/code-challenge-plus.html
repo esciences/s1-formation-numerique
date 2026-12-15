@@ -24,7 +24,7 @@
   --ambre:#F5A623; --ambre-texte:#A65F00; --ambre-clair:#FEEFD6;
   --vert:#22C55E; --vert-texte:#15803D; --vert-clair:#E0F7E8;
   --f-titre:"Poppins",Arial,sans-serif; --f-corps:"Atkinson Hyperlegible",Verdana,sans-serif; --f-code:"Fira Code",Consolas,monospace;
-  --m-base:#1E90FF; --m-in:#D400D4; --m-mus:#E63022; --m-led:#5C2D91; --m-loop:#00AA00; --m-logic:#00A4A6; --m-var:#DC143C; --m-math:#9400D3; --m-radio:#E3008C;
+  --m-base:#1E90FF; --m-in:#D400D4; --m-mus:#E63022; --m-led:#5C2D91; --m-loop:#00AA00; --m-logic:#00A4A6; --m-var:#DC143C; --m-math:#9400D3; --m-radio:#E3008C; --m-text:#B8860B;
   --pcb:#23262D; --led-off:#3E424B; --led-on:#FF3B30;
 }
 *{box-sizing:border-box}
@@ -95,6 +95,17 @@ main{max-width:780px;margin:0 auto;padding:16px 14px 110px}
 .rose-curseur{width:100%;accent-color:var(--ambre)}
 .rose-rapide{display:flex;gap:6px;flex-wrap:wrap}
 .rose-rapide .btn{padding:4px 10px;font-size:14px}
+/* ---------- outil : schémas des mélodies ---------- */
+.melos{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:10px}
+.melo{background:#fff;border:1.5px solid var(--filet);border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:8px}
+.melo-tete{display:flex;align-items:center;justify-content:space-between;font:700 14px var(--f-titre)}
+.melo-tete button{border:0;border-radius:999px;background:var(--m-mus);color:#fff;font:700 13px var(--f-titre);padding:3px 10px;cursor:pointer}
+.grille-m{display:grid;grid-template-columns:auto repeat(8,1fr);gap:2px;align-items:center}
+.grille-m span{font:600 9.5px var(--f-code);color:var(--discret);padding-right:3px;text-align:right}
+.grille-m i{aspect-ratio:1;border-radius:3px;background:#DCDCDC}
+.grille-m i.on{background:#2F6FD0}
+.grille-m i.joue{outline:2px solid var(--ambre);outline-offset:1px}
+.melo-pied{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 .bientot{text-align:center;align-items:center;padding:30px 16px}
 .marque .plus{font-weight:800;background:var(--neon);color:var(--encre);padding:0 7px;border-radius:6px}
 .v2{font:700 12px var(--f-code);letter-spacing:.04em;padding:3px 9px;border-radius:999px;background:var(--neon);color:var(--encre);border:1.5px solid var(--encre)}
@@ -132,7 +143,7 @@ h1 .hl{background:linear-gradient(transparent 58%,var(--neon) 58%,var(--neon) 92
 /* noms de blocs dans le texte */
 .k{display:inline;font-weight:700;color:#fff;background:var(--c);border-radius:6px;padding:0 7px;white-space:normal;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .k.nw{white-space:nowrap}
-.c-b{--c:var(--m-base)} .c-e{--c:var(--m-in)} .c-u{--c:var(--m-mus)} .c-d{--c:var(--m-led)} .c-o{--c:var(--m-loop)} .c-l{--c:var(--m-logic)} .c-v{--c:var(--m-var)} .c-m{--c:var(--m-math)} .c-r{--c:var(--m-radio)}
+.c-b{--c:var(--m-base)} .c-e{--c:var(--m-in)} .c-u{--c:var(--m-mus)} .c-d{--c:var(--m-led)} .c-o{--c:var(--m-loop)} .c-l{--c:var(--m-logic)} .c-v{--c:var(--m-var)} .c-m{--c:var(--m-math)} .c-r{--c:var(--m-radio)} .c-t{--c:var(--m-text)}
 .menu-nom{font-weight:700}
 
 /* étapes cochables */
@@ -246,13 +257,13 @@ kbd{font:700 .85em var(--f-code);background:#fff;border:1.5px solid var(--filet)
 /* ============================================================
    DONNÉES DES DÉFIS (d'après les fiches « Code & Moi », version BIS)
    Dans les textes : {b:…} Base, {e:…} Entrée, {u:…} Musique, {d:…} Led,
-   {o:…} Boucles, {l:…} Logique, {v:…} Variables, {m:…} Maths, {r:…} Radio.
+   {o:…} Boucles, {l:…} Logique, {v:…} Variables, {m:…} Maths, {r:…} Radio, {t:…} Texte.
    Les solutions sont du code MakeCode (JavaScript) : le moteur officiel
    de MakeCode les dessine en blocs, en français.
    ============================================================ */
 const MENUS = {
   b:["Base","var(--m-base)"], e:["Entrée","var(--m-in)"], u:["Musique","var(--m-mus)"], d:["Led","var(--m-led)"],
-  o:["Boucles","var(--m-loop)"], l:["Logique","var(--m-logic)"], v:["Variables","var(--m-var)"], m:["Maths","var(--m-math)"], r:["Radio","var(--m-radio)"]
+  o:["Boucles","var(--m-loop)"], l:["Logique","var(--m-logic)"], v:["Variables","var(--m-var)"], m:["Maths","var(--m-math)"], r:["Radio","var(--m-radio)"], t:["Texte","var(--m-text)"]
 };
 const IMG = {
   coeur:      "01010 11111 11111 01110 00100",
@@ -267,6 +278,11 @@ const IMG = {
   pierre:     "00000 01110 01110 01110 00000",
   ciseaux:    "10001 01010 00100 11011 10001",
   papier:     "01110 10001 10001 10001 01110",
+  sapin:      "00100 01110 11111 00100 01110",
+  plus:       "00100 00100 11111 00100 00100",
+  egal:       "00000 11111 00000 11111 00000",
+  oui:        "00000 00001 00010 10100 01000",
+  non:        "10001 01010 00100 01010 10001",
   canard:     "01100 11100 01111 01110 00000",
   lettreN:    "10001 11001 10101 10011 10001",
   lettreE:    "11110 10000 11100 10000 11110",
@@ -370,7 +386,28 @@ const DEFIS = [
   }
 },
 {
-  n:5, titre:"Défi en préparation", bientot:true
+  n:5, titre:"Jingle Bells", etoiles:2, menus:["e","l","u","b","o"],
+  objectif:"Transforme ta carte en <b>boîte à musique de Noël</b> : dans le noir, le bouton A joue Jingle Bells. Secoue-la : un sapin clignote&nbsp;!",
+  voir:{frames:["sapin","vide"], ms:500},
+  outil:"melodies", tempo:180,
+  melodies:["E E E - E E E -","E G C D E - - -","F F F F F E E E","E D D E D - G -","E E E - E E E -","E G C D E - - -","F F F F F E E E","G G F D C - - -"],
+  outilTexte:"Voici les <b>8 blocs mélodie</b> du morceau. Clique sur ▶ pour écouter. Dans MakeCode, clique sur la petite partition d’un bloc pour ouvrir l’éditeur, puis allume <b>exactement les mêmes cases</b>. Une colonne vide = un silence.",
+  etapes:[
+    "Sors {e:lorsque le bouton A est pressé}. Places-y un {l:si… alors} avec la comparaison {l:0 &lt; 0} : {e:niveau d’intensité lumineuse} <b>&lt; 50</b>.",
+    "Dans le «&nbsp;si&nbsp;», glisse {u:jouer mélodie… au tempo… jusqu’à la fin}. Règle le tempo sur <b>180</b>.",
+    "Clique sur la partition du bloc et recopie la <b>mélodie 1</b> (schémas ci-dessus). Clique sur <b>Terminé</b>.",
+    "Clic droit sur le bloc → <b>Dupliquer</b>, jusqu’à en avoir 8. Recopie les mélodies 2 à 8, dans l’ordre.",
+    "Sous le «&nbsp;si&nbsp;», ajoute {b:pause (ms)} <b>5000</b>.",
+    "Sors {e:lorsque secouer} : {o:répéter 4 fois} {b:montrer LEDs} (dessine un sapin) puis {b:effacer l’écran}."
+  ],
+  info:"<p><b>Pourquoi «&nbsp;&lt; 50&nbsp;»&nbsp;?</b> Le capteur de lumière mesure de <b>0</b> (noir complet) à <b>255</b> (plein soleil). Sous 50, il fait sombre : la musique ne joue que si tu caches la carte avec ta main. Dans le simulateur, fais glisser le petit soleil vers le bas.</p><p><b>Pour écouter «&nbsp;en vrai&nbsp;»</b>, viens voir ton professeur pour brancher un <b>baffle</b> ou un <b>casque</b>.</p>",
+  solution:{code:"input.onButtonPressed(Button.A, function () {\n    if (input.lightLevel() < 50) {\n        music.play(music.stringPlayable(\"E E E - E E E - \", 180), music.PlaybackMode.UntilDone)\n        music.play(music.stringPlayable(\"E G C D E - - - \", 180), music.PlaybackMode.UntilDone)\n        music.play(music.stringPlayable(\"F F F F F E E E \", 180), music.PlaybackMode.UntilDone)\n        music.play(music.stringPlayable(\"E D D E D - G - \", 180), music.PlaybackMode.UntilDone)\n        music.play(music.stringPlayable(\"E E E - E E E - \", 180), music.PlaybackMode.UntilDone)\n        music.play(music.stringPlayable(\"E G C D E - - - \", 180), music.PlaybackMode.UntilDone)\n        music.play(music.stringPlayable(\"F F F F F E E E \", 180), music.PlaybackMode.UntilDone)\n        music.play(music.stringPlayable(\"G G F D C - - - \", 180), music.PlaybackMode.UntilDone)\n    }\n    basic.pause(5000)\n})\ninput.onGesture(Gesture.Shake, function () {\n    for (let index = 0; index < 4; index++) {\n        basic.showLeds(`\n            . . # . .\n            . # # # .\n            # # # # #\n            . . # . .\n            . # # # .\n            `)\n        basic.clearScreen()\n    }\n})\n", share:"S09144-85612-62067-92455",
+    note:"Ton sapin peut avoir une autre forme : à toi de le dessiner&nbsp;!"},
+  bonus:{
+    texte:"<p>Allume le sapin <b>pendant</b> la chanson&nbsp;! Place {b:montrer LEDs} avec ton sapin juste avant la première mélodie, et {b:effacer l’écran} juste après la dernière.</p>",
+    code:"input.onButtonPressed(Button.A, function () {\n    if (input.lightLevel() < 50) {\n        basic.showLeds(`\n            . . # . .\n            . # # # .\n            # # # # #\n            . . # . .\n            . # # # .\n            `)\n        music.play(music.stringPlayable(\"E E E - E E E - \", 180), music.PlaybackMode.UntilDone)\n        music.play(music.stringPlayable(\"E G C D E - - - \", 180), music.PlaybackMode.UntilDone)\n        music.play(music.stringPlayable(\"F F F F F E E E \", 180), music.PlaybackMode.UntilDone)\n        music.play(music.stringPlayable(\"E D D E D - G - \", 180), music.PlaybackMode.UntilDone)\n        music.play(music.stringPlayable(\"E E E - E E E - \", 180), music.PlaybackMode.UntilDone)\n        music.play(music.stringPlayable(\"E G C D E - - - \", 180), music.PlaybackMode.UntilDone)\n        music.play(music.stringPlayable(\"F F F F F E E E \", 180), music.PlaybackMode.UntilDone)\n        music.play(music.stringPlayable(\"G G F D C - - - \", 180), music.PlaybackMode.UntilDone)\n        basic.clearScreen()\n    }\n    basic.pause(5000)\n})\n",
+    note:"Le bloc {e:lorsque secouer} ne change pas : garde-le."
+  }
 },
 {
   n:6, titre:"Le messager radio", etoiles:3, adeux:true, menus:["r","e","b","l"],
@@ -393,7 +430,71 @@ const DEFIS = [
     note:"Dans {e:lorsque le bouton A est pressé}, clique sur la flèche à côté du A pour choisir <b>A+B</b>."
   }
 }
-
+,
+{
+  n:7, titre:"Le chronomètre", bientot:true
+},
+{
+  n:8, titre:"La calculatrice", etoiles:3, menus:["e","b","v","m"],
+  objectif:"Fabrique une <b>calculatrice</b> : A choisit le premier nombre, B le deuxième, et A+B donne la réponse&nbsp;!",
+  voir:{frames:["plus","egal"], ms:900},
+  etapes:[
+    "Dans Variables, crée deux variables : <b>NOMBRE_1</b> et <b>NOMBRE_2</b>.",
+    "Bouton A : {v:modifier NOMBRE_1 de 1}, puis {b:montrer nombre} avec la bulle <b>NOMBRE_1</b>.",
+    "Bouton B : {b:montrer LEDs} (dessine un <b>+</b>), puis {v:modifier NOMBRE_2 de 1} et {b:montrer nombre} NOMBRE_2.",
+    "Bouton A+B : {b:montrer LEDs} (dessine un <b>=</b>), puis {b:montrer nombre} avec {m:0 + 0} : NOMBRE_1 + NOMBRE_2.",
+    "Toujours dans A+B, ajoute deux {v:définir… à 0} : la calculatrice est prête pour un nouveau calcul."
+  ],
+  info:"<p><b>Comment calculer 3 + 2&nbsp;?</b> Appuie <b>3 fois</b> sur A, <b>2 fois</b> sur B, puis sur <b>A+B</b> en même temps. La carte affiche 5&nbsp;!</p><p><b>Pourquoi remettre à 0&nbsp;?</b> Sinon, la carte garde les anciens nombres dans ses boîtes, et ton calcul suivant serait faux.</p><p>Les variables, c’est encore flou&nbsp;? <a href=\"les-variables.html\">Revois les variables en images</a>.</p>",
+  solution:{code:"input.onButtonPressed(Button.A, function () {\n    NOMBRE_1 += 1\n    basic.showNumber(NOMBRE_1)\n})\ninput.onButtonPressed(Button.AB, function () {\n    basic.showLeds(`\n        . . . . .\n        # # # # #\n        . . . . .\n        # # # # #\n        . . . . .\n        `)\n    basic.showNumber(NOMBRE_1 + NOMBRE_2)\n    NOMBRE_1 = 0\n    NOMBRE_2 = 0\n})\ninput.onButtonPressed(Button.B, function () {\n    basic.showLeds(`\n        . . # . .\n        . . # . .\n        # # # # #\n        . . # . .\n        . . # . .\n        `)\n    NOMBRE_2 += 1\n    basic.showNumber(NOMBRE_2)\n})\nlet NOMBRE_2 = 0\nlet NOMBRE_1 = 0\n", share:"S25731-50248-17607-27678",
+    note:"Pour choisir A+B, clique sur la petite flèche à côté du A dans le bloc {e:lorsque le bouton A est pressé}."},
+  bonus:{
+    texte:"<p>Ta calculatrice sait aussi <b>soustraire</b>&nbsp;! Quand tu <b>secoues</b> la carte, elle affiche NOMBRE_1 − NOMBRE_2, puis remet tout à 0.</p>",
+    code:"input.onGesture(Gesture.Shake, function () {\n    basic.showLeds(`\n        . . . . .\n        . . . . .\n        # # # # #\n        . . . . .\n        . . . . .\n        `)\n    basic.showNumber(NOMBRE_1 - NOMBRE_2)\n    NOMBRE_1 = 0\n    NOMBRE_2 = 0\n})\nlet NOMBRE_2 = 0\nlet NOMBRE_1 = 0\n",
+    note:"Le bloc {m:0 − 0} se trouve aussi dans le menu Maths : clique sur la flèche du bloc {m:0 + 0} pour changer d’opération."
+  }
+},
+{
+  n:9, titre:"Le podomètre de champion", etoiles:3, menus:["e","b","d","v","m"],
+  objectif:"Ton compteur de pas devient un <b>mesureur de distance</b> : il compte tes pas <b>et</b> calcule combien de mètres tu as parcourus&nbsp;!",
+  etapes:[
+    "Crée deux variables : <b>PAS</b> et <b>METRES</b>.",
+    "{e:lorsque secouer} : {v:modifier PAS de 1}, puis {d:arrêter les animations}.",
+    "Bouton A : {v:modifier METRES de} <b>0.75</b>. C’est la longueur d’un de tes pas, en mètres.",
+    "Dans {b:toujours}, place {b:montrer nombre} avec la bulle <b>PAS</b>.",
+    "Ajoute un deuxième {b:toujours} : {b:montrer nombre} avec {m:0 × 0} : <b>PAS × METRES</b>.",
+    "Appuie <b>une fois</b> sur A pour enregistrer ton pas, puis marche avec ta carte&nbsp;!"
+  ],
+  info:"<p><b>Pourquoi 0.75&nbsp;?</b> Le pas d’un élève mesure environ <b>75 cm</b>, c’est-à-dire <b>0,75 m</b>. Attention : dans MakeCode, on écrit les nombres à virgule avec un <b>point</b> : 0.75.</p><p><b>Deux blocs «&nbsp;toujours&nbsp;»&nbsp;?</b> Oui&nbsp;! La carte affiche à tour de rôle tes <b>pas</b> puis ta <b>distance</b>.</p><p><b>Et «&nbsp;arrêter les animations&nbsp;»&nbsp;?</b> Il coupe le nombre qui défile pour afficher tout de suite le nouveau compte. Tu le trouves dans le menu <b>Led</b>, sous «&nbsp;Avancé&nbsp;».</p>",
+  solution:{code:"input.onButtonPressed(Button.A, function () {\n    METRES += 0.75\n})\ninput.onGesture(Gesture.Shake, function () {\n    PAS += 1\n    led.stopAnimation()\n})\nlet METRES = 0\nlet PAS = 0\nbasic.forever(function () {\n    basic.showNumber(PAS)\n})\nbasic.forever(function () {\n    basic.showNumber(PAS * METRES)\n})\n", share:"S55456-85420-99315-79128",
+    note:"Tu as un grand pas&nbsp;? Appuie deux fois sur A : METRES vaudra 1.5 (1,5 m)."},
+  bonus:{
+    texte:"<p>Nouvelle course&nbsp;! Quand tu appuies sur <b>A+B</b>, remets <b>PAS</b> à 0 et affiche un petit drapeau d’arrivée.</p>",
+    code:"input.onButtonPressed(Button.AB, function () {\n    PAS = 0\n    basic.showLeds(`\n        # # # # .\n        # # # # .\n        # . . . .\n        # . . . .\n        # . . . .\n        `)\n})\nlet PAS = 0\n",
+    note:"On garde METRES : c’est la taille de ton pas, elle ne change pas d’une course à l’autre."
+  }
+},
+{
+  n:10, titre:"Le coffre au trésor", etoiles:3, menus:["b","e","v","t","l"],
+  objectif:"Crée un <b>coffre secret</b> : il s’ouvre seulement si on tape le bon code avec les boutons A et B. Par exemple : <b>ABAAB</b>.",
+  voir:{duo:[["bon code","oui"],["mauvais code","non"]]},
+  etapes:[
+    "Crée deux variables : <b>MOT_DE_PASSE</b> et <b>ENTREE</b>.",
+    "{b:au démarrage} : {v:définir MOT_DE_PASSE à} ton code secret, par exemple <b>\"ABAAB\"</b>. Prends le bloc texte {t:\" \"} pour écrire des lettres.",
+    "Toujours au démarrage : {v:définir ENTREE à} un texte <b>vide</b> {t:\" \"}.",
+    "Bouton A : {v:définir ENTREE à} {t:joindre} <b>ENTREE</b> et <b>\"A\"</b>. Fais pareil avec le bouton B et la lettre <b>\"B\"</b>.",
+    "Bouton A+B : {l:si… alors… sinon} avec {l:\" \" = \" \"} : si <b>MOT_DE_PASSE = ENTREE</b>, l’icône ✓. Sinon, l’icône ✗.",
+    "Ajoute une pause de 500, {b:effacer l’écran} et remets ENTREE à vide : le coffre est prêt pour un nouvel essai."
+  ],
+  info:"<p><b>«&nbsp;joindre&nbsp;», ça fait quoi&nbsp;?</b> Il colle des textes l’un derrière l’autre. Si ENTREE vaut \"AB\" et que tu appuies sur A, ENTREE devient \"AB\" + \"A\" = <b>\"ABA\"</b>.</p><p><b>Où est le bloc «&nbsp;joindre&nbsp;»&nbsp;?</b> Dans le menu <b>Texte</b>, sous «&nbsp;Avancé&nbsp;». Le texte vide {t:\" \"} est le tout premier bloc de ce menu.</p>",
+  solution:{code:"input.onButtonPressed(Button.A, function () {\n    ENTREE = \"\" + ENTREE + \"A\"\n})\ninput.onButtonPressed(Button.AB, function () {\n    if (MOT_DE_PASSE == ENTREE) {\n        basic.showIcon(IconNames.Yes)\n    } else {\n        basic.showIcon(IconNames.No)\n    }\n    basic.pause(500)\n    basic.clearScreen()\n    ENTREE = \"\"\n})\ninput.onButtonPressed(Button.B, function () {\n    ENTREE = \"\" + ENTREE + \"B\"\n})\nlet ENTREE = \"\"\nlet MOT_DE_PASSE = \"\"\nMOT_DE_PASSE = \"ABAAB\"\n", share:"S70334-07779-34806-33550",
+    note:"Ton code secret peut être différent : choisis-en un que personne ne devine&nbsp;!"},
+  bonus:{
+    texte:"<p>Un coffre qui fête son ouverture&nbsp;! Quand le code est bon, joue une petite mélodie de victoire juste après l’icône ✓.</p>",
+    code:"input.onButtonPressed(Button.AB, function () {\n    if (MOT_DE_PASSE == ENTREE) {\n        basic.showIcon(IconNames.Yes)\n        music._playDefaultBackground(music.builtInPlayableMelody(Melodies.PowerUp), music.PlaybackMode.UntilDone)\n    } else {\n        basic.showIcon(IconNames.No)\n    }\n    basic.pause(500)\n    basic.clearScreen()\n    ENTREE = \"\"\n})\nlet ENTREE = \"\"\nlet MOT_DE_PASSE = \"\"\n",
+    note:"La mélodie <b>Power Up</b> se trouve dans la galerie du bloc {u:jouer mélodie}."
+  }
+}
 ];
 
 /* ============================================================
@@ -401,7 +502,7 @@ const DEFIS = [
    ============================================================ */
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const blocs = html => html.replace(/\{([beudolvmr]):([^}]+)\}/g, (_, c, t) => `<span class="k c-${c}${t.replace(/&[a-z]+;/g, "x").length <= 16 ? " nw" : ""}">${t}</span>`);
+const blocs = html => html.replace(/\{([beudolvmrt]):([^}]+)\}/g, (_, c, t) => `<span class="k c-${c}${t.replace(/&[a-z]+;/g, "x").length <= 16 ? " nw" : ""}">${t}</span>`);
 const STAR = on => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z" fill="${on ? "#F5A623" : "#DCD4EA"}" stroke="${on ? "#A65F00" : "#C8BEDA"}" stroke-width="1.2" stroke-linejoin="round"/></svg>`;
 function ecran(motif, mini){
   const bits = motif.replace(/ /g, "");
@@ -501,6 +602,7 @@ function slideDefi(d){
     </div>
     <div class="carte"><div class="lab l-blocs">Blocs utiles</div><div class="menus">${menusHTML(d)}</div></div>
     ${d.outil === "rose" ? outilRose(d) : ""}
+    ${d.outil === "melodies" ? outilMelodies(d) : ""}
     <div class="carte">
       <div class="lab l-faire">Comment on fait&nbsp;?</div>
       <ol class="etapes">${d.etapes.map(e => `<li><button aria-pressed="false"><span>${blocs(e)}</span></button></li>`).join("")}</ol>
@@ -559,6 +661,51 @@ function outilRose(d){
       </div>
     </div>
   </div>`;
+}
+const NOTES_M = [["C5","Do aigu",523],["B","Si",494],["A","La",440],["G","Sol",392],["F","Fa",349],["E","Mi",330],["D","Ré",294],["C","Do",262]];
+function outilMelodies(d){
+  const cartes = d.melodies.map((m, k) => {
+    const n = m.trim().split(/\s+/);
+    let g = "";
+    NOTES_M.forEach(([code, nom]) => { g += `<span>${nom}</span>` + n.map((x, c) => `<i data-c="${c}" class="${x === code ? "on" : ""}"></i>`).join(""); });
+    return `<div class="melo" data-m="${k}"><div class="melo-tete">Mélodie ${k + 1}<button type="button" data-jouer="${k}" aria-label="Écouter la mélodie ${k + 1}">▶</button></div><div class="grille-m">${g}</div></div>`;
+  }).join("");
+  return `<div class="carte outil" data-melos="${d.tempo}">
+    <div class="lab l-outil">Outil : les ${d.melodies.length} mélodies à recopier</div>
+    <p>${d.outilTexte}</p>
+    <div class="melos">${cartes}</div>
+    <div class="melo-pied"><button class="btn" type="button" data-jouer="tout">▶ Écouter tout le morceau</button><button class="btn" type="button" data-jouer="stop">■ Stop</button></div>
+  </div>`;
+}
+let ctxAudio = null, jeton = 0;
+function initMelodies(box){
+  if (box.dataset.pret) return; box.dataset.pret = "1";
+  const d = DEFIS.find(x => x.outil === "melodies"), temps = 60 / (+box.dataset.melos);
+  async function jouer(liste){
+    const moi = ++jeton;
+    try { ctxAudio = ctxAudio || new (window.AudioContext || window.webkitAudioContext)(); if (ctxAudio.state === "suspended") await ctxAudio.resume(); } catch(e){ return; }
+    for (const k of liste){
+      const n = d.melodies[k].trim().split(/\s+/), carte = box.querySelector(`[data-m="${k}"]`);
+      for (let c = 0; c < n.length; c++){
+        if (moi !== jeton) return;
+        carte.querySelectorAll("i").forEach(i => i.classList.toggle("joue", +i.dataset.c === c));
+        const note = NOTES_M.find(x => x[0] === n[c]);
+        if (note){
+          const o = ctxAudio.createOscillator(), g = ctxAudio.createGain(), t = ctxAudio.currentTime;
+          o.type = "square"; o.frequency.value = note[2];
+          g.gain.setValueAtTime(.08, t); g.gain.exponentialRampToValueAtTime(.001, t + temps * .9);
+          o.connect(g).connect(ctxAudio.destination); o.start(t); o.stop(t + temps);
+        }
+        await new Promise(r => setTimeout(r, temps * 1000));
+      }
+      carte.querySelectorAll("i").forEach(i => i.classList.remove("joue"));
+    }
+  }
+  box.querySelectorAll("[data-jouer]").forEach(b => b.onclick = () => {
+    const v = b.dataset.jouer;
+    if (v === "stop"){ jeton++; box.querySelectorAll(".joue").forEach(i => i.classList.remove("joue")); }
+    else jouer(v === "tout" ? d.melodies.map((_, k) => k) : [+v]);
+  });
 }
 function initRose(box){
   if (box.dataset.pret) return; box.dataset.pret = "1";
@@ -683,6 +830,7 @@ function aller(i, focus){
   if (location.hash !== "#" + i) history.replaceState(null, "", "#" + i);
   marquer(); fermerPanneau(); animer(i);
   slides[i].querySelectorAll("[data-rose]").forEach(initRose);
+  slides[i].querySelectorAll("[data-melos]").forEach(initMelodies);
   window.scrollTo(0, 0);
   if (focus) main.focus({preventScroll:true});
 }
