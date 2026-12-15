@@ -13,6 +13,48 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Poppins:wght@600;700;800&family=Fira+Code:wght@500;700&display=swap">
 <style>
+/* ---------- accueil des défis ---------- */
+.hero{position:relative;overflow:hidden;border-radius:22px;padding:34px 18px 30px;text-align:center;color:#fff;
+  background:linear-gradient(135deg,#5B21C9 0%,#9B2BD9 38%,#D9248F 70%,#F5A623 100%);box-shadow:0 8px 0 rgba(27,16,48,.18)}
+.hero-centre{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:6px}
+.hero-sur{margin:0;font:800 clamp(18px,3vw,26px)/1 var(--f-titre);letter-spacing:.2em;text-transform:uppercase}
+.hero-titre{margin:0;font:800 clamp(78px,17vw,150px)/.9 var(--f-titre);color:var(--neon);letter-spacing:.02em;
+  text-shadow:0 7px 0 rgba(27,16,48,.4);animation:hero-pouls 2.4s ease-in-out infinite}
+.hero-plus{display:inline-block;margin-left:.04em;animation:hero-tourne 4s linear infinite}
+.hero-sous{margin:6px 0 10px;font:700 clamp(17px,2.6vw,22px)/1.3 var(--f-titre)}
+.hero-ecran .ecran{transform:scale(1.15);box-shadow:0 0 0 4px rgba(255,255,255,.35),0 10px 24px rgba(27,16,48,.35)}
+.piece{position:absolute;font:700 13px var(--f-titre);color:#fff;background:var(--c);padding:6px 12px;border-radius:8px;border:2px solid rgba(255,255,255,.55);
+  box-shadow:0 4px 0 rgba(27,16,48,.25);opacity:.9;animation:hero-flotte 5s ease-in-out infinite}
+.etinc{position:absolute;color:#fff;font-size:20px;animation:hero-brille 1.8s ease-in-out infinite}
+@keyframes hero-pouls{50%{transform:scale(1.06)}}
+@keyframes hero-tourne{to{transform:rotate(360deg)}}
+@keyframes hero-flotte{50%{transform:translateY(-12px) rotate(-4deg)}}
+@keyframes hero-brille{0%,100%{opacity:.15;transform:scale(.6)}50%{opacity:1;transform:scale(1.15)}}
+.hero-consigne{text-align:center;font-size:1.1em;margin:6px 0 0}
+.hero-mat{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.hero-mat li{background:#fff;border:2px solid var(--filet);border-radius:999px;padding:5px 14px;font:600 15px var(--f-titre)}
+.hero-go{display:flex;flex-direction:column;align-items:center;gap:12px;margin-top:8px}
+.btn.geant{font-size:clamp(22px,3.4vw,30px);padding:18px 46px;border-radius:18px;box-shadow:0 7px 0 #3B1690;animation:hero-appel 2s ease-in-out infinite}
+.btn.geant:active{transform:translateY(4px);box-shadow:0 3px 0 #3B1690}
+@keyframes hero-appel{50%{transform:scale(1.05)}}
+.hero-mc{font:600 15px var(--f-titre);color:var(--violet)}
+@media (max-width:560px){.piece{display:none}}
+@media (prefers-reduced-motion: reduce){.hero-titre,.hero-plus,.piece,.etinc,.btn.geant{animation:none}}
+
+.hero.intro{background:linear-gradient(135deg,#0E9AA7 0%,#1E90FF 40%,#5B21C9 78%,#9B2BD9 100%)}
+.hero.intro .hero-titre{font-size:clamp(56px,11.5vw,104px);line-height:.95}
+/* ---------- visite guidée (défi 1) ---------- */
+#tuto{position:fixed;inset:0;z-index:60}
+#tuto .trou{position:fixed;border-radius:14px;box-shadow:0 0 0 4px var(--neon),0 0 0 9999px rgba(27,16,48,.62);transition:all .3s ease;pointer-events:none}
+#tuto .bulle{position:fixed;width:min(340px,calc(100vw - 24px));background:#fff;color:var(--encre);border-radius:16px;padding:14px 16px 12px;
+  box-shadow:0 12px 30px rgba(27,16,48,.35);border:2.5px solid var(--encre);transition:top .3s ease,left .3s ease}
+#tuto .t-num{font:700 12px var(--f-code);color:var(--violet);letter-spacing:.06em}
+#tuto h3{margin:2px 0 4px;font:800 20px/1.2 var(--f-titre)}
+#tuto p{margin:0;font-size:16px;line-height:1.45}
+#tuto .t-btns{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:12px}
+#tuto .t-passer{background:none;border:0;color:var(--discret);font:600 14px var(--f-titre);text-decoration:underline;cursor:pointer;padding:4px}
+.btn.tuto-btn{border-style:dashed}
+
 /* Charte OCTET. Pensé pour une demi-fenêtre : une colonne, pas de largeur fixe, rien qui déborde sur le côté.
    Les pastilles de blocs reprennent les couleurs des menus MakeCode. Les solutions sont dessinées
    par le moteur officiel de MakeCode, à partir du programme exact. */
@@ -543,6 +585,7 @@ function slideDefi(d){
       <span class="num">DÉFI #${d.n}</span>
       <span class="etoiles" role="img" aria-label="Difficulté : ${d.etoiles} sur 3">${STAR(d.etoiles >= 1)}${STAR(d.etoiles >= 2)}${STAR(d.etoiles >= 3)}</span>
       ${d.v2 ? `<span class="v2" title="Ce défi demande une carte micro:bit V2">CARTE V2</span>` : ""}
+      ${d.n === 1 ? `<button class="btn petit tuto-btn" type="button" data-tuto>? Visite guidée</button>` : ""}
       <button class="btn petit reussi" aria-pressed="${fait}" data-reussi="${d.n}">${fait ? "✓ Réussi" : "J’ai réussi"}</button>
     </div>
     <h1 id="t${d.n}">${d.titre}</h1>
@@ -566,25 +609,27 @@ function slideDefi(d){
   </section>`;
 }
 function slideIntro(){
+  const pieces = [["Base","var(--m-base)",4,7,0],["Entrée","var(--m-in)",81,7,-1.2],["Boucles","var(--m-loop)",6,84,-2.4],["Logique","var(--m-logic)",79,85,-.6],["Musique","var(--m-mus)",3,50,-1.8],["Led","var(--m-led)",85,54,-3]]
+    .map(([t,c,x,y,d]) => `<span class="piece" style="--c:${c};left:${x}%;top:${y}%;animation-delay:${d}s">${t}</span>`).join("");
+  const etincelles = [[22,18],[70,24],[30,80],[88,86],[50,6],[10,92]].map(([x,y],k) => `<span class="etinc" style="left:${x}%;top:${y}%;animation-delay:${k * -.4}s">✦</span>`).join("");
   return `<section class="slide" data-i="0" aria-labelledby="t0" hidden>
-    <div class="tete"><span class="num">MODE D’EMPLOI</span></div>
-    <h1 id="t0">12 défis pour <span class="hl">coder ta micro:bit</span></h1>
-    <div class="carte info">
-      <p><b>Garde cette page ouverte à côté de MakeCode.</b> Tu lis la consigne ici, tu programmes là-bas.</p>
-      <div class="cote" aria-hidden="true"><div>Les défis</div><div class="mc">MakeCode</div></div>
-      <p>Sur Windows : clique dans cette fenêtre, appuie sur <kbd>⊞ Windows</kbd> + <kbd>←</kbd>, puis choisis MakeCode à droite.</p>
-      <div class="liens"><a class="btn plein" href="https://makecode.microbit.org/#lang=fr" target="_blank" rel="noopener">Ouvrir MakeCode ↗</a></div>
+    <div class="hero intro">
+      <div aria-hidden="true">${pieces}${etincelles}</div>
+      <div class="hero-centre">
+        <p class="hero-sur">Tes premiers pas</p>
+        <h1 id="t0" class="hero-titre">CODE<br>CHALLENGE</h1>
+        <p class="hero-sous">12 défis pour coder ta micro:bit</p>
+        <div class="hero-ecran">${ecran(IMG.coeur)}</div>
+      </div>
     </div>
-    <div class="legende">
-      <div><b style="color:var(--violet)">Objectif</b>Ce que ta carte doit réussir à faire.</div>
-      <div><b style="color:var(--discret)">Blocs utiles</b>Les menus de couleur où se cachent les bons blocs.</div>
-      <div><b style="color:var(--ambre-texte)">Comment on fait&nbsp;?</b>Les étapes, pas à pas. Coche-les&nbsp;!</div>
-      <div><b style="color:var(--vert-texte)">Solution</b>Cachée. Ouvre-la seulement pour comparer.</div>
-      <div><b style="color:var(--magenta-texte)">Défi bonus</b>L’épreuve en plus, pour les plus rapides.</div>
-      <div><b style="color:var(--ambre-texte)">${STAR(1).replace('<svg','<svg style="width:16px;height:16px;vertical-align:-2px"')} Étoiles</b>Le niveau de difficulté, de 1 à 3.</div>
+    <p class="hero-consigne">Lis le défi ici, programme-le dans <b>MakeCode</b>, teste-le sur ta carte.</p>
+    <ul class="hero-mat" aria-label="Matériel">
+      <li>Carte micro:bit</li><li>Câble USB</li><li>MakeCode</li>
+    </ul>
+    <div class="hero-go">
+      <button class="btn plein geant" data-aller="1">C’est parti&nbsp;! →</button>
+      <a class="hero-mc" href="https://makecode.microbit.org/#lang=fr" target="_blank" rel="noopener">Ouvrir MakeCode ↗</a>
     </div>
-    <div><button class="btn plein" data-aller="1">Commencer le défi #1 →</button></div>
-    <p class="astuce-cocher">D’après <i>Code Challenge</i> V3.0 · Tommy Berben, eSCIENCES.be · CC BY-NC-SA · d’après <i>50 activités avec la carte micro:bit</i> (D. Nibart) · mise en page et code réalisés avec l’aide de l’IA (Claude, Anthropic).</p>
   </section>`;
 }
 
@@ -602,6 +647,7 @@ function slideFin(){
       <button class="btn" id="relancer">Encore des confettis&nbsp;!</button>
       <a class="btn plein" href="../">Retour à l’accueil</a>
     </div>
+    <p class="astuce-cocher">D’après <i>Code Challenge</i> V3.0 · Tommy Berben, eSCIENCES.be · CC BY-NC-SA · d’après <i>50 activités avec la carte micro:bit</i> (D. Nibart) · mise en page et code réalisés avec l’aide de l’IA (Claude, Anthropic).</p>
   </section>`;
 }
 main.innerHTML = slideIntro() + DEFIS.map(slideDefi).join("") + slideFin();
@@ -621,6 +667,12 @@ function marquer(){ document.querySelectorAll(".tuile").forEach(t => { const ici
 let minuteur = null;
 function animer(i){
   clearInterval(minuteur);
+  if (i === 0) {
+    const el = slides[0].querySelector(".hero-ecran .ecran"); if (!el) return;
+    const f = ["coeur", "content", "girafeG", "girafeD", "soleil", "flecheG", "flecheD", "petitCoeur"]; let k = 0;
+    minuteur = setInterval(() => { k = (k + 1) % f.length; poser(el, IMG[f[k]]); }, 700);
+    return;
+  }
   const d = DEFIS[i - 1]; if (!d || !d.voir) return;
   const el = slides[i].querySelector(".voir .ecran"); if (!el) return;
   const v = d.voir;
@@ -665,8 +717,76 @@ function aller(i, focus){
   if (location.hash !== "#" + i) history.replaceState(null, "", "#" + i);
   marquer(); fermerPanneau(); animer(i);
   window.scrollTo(0, 0);
+  fermerTuto();
+  if (i === 1) { let vu = false; try { vu = localStorage.getItem("cc-tuto-vu") === "1"; } catch(e){} if (!vu) setTimeout(() => { if (actuel === 1) lancerTuto(); }, 450); }
   if (focus) main.focus({preventScroll:true});
 }
+
+/* ============================================================
+   VISITE GUIDÉE DU DÉFI 1
+   ============================================================ */
+let tutoK = 0, tutoEtapes = [], tutoBox = null;
+function cadreTuto(cl){ const l = slides[1].querySelector(".lab." + cl); return l ? l.closest(".carte") : null; }
+function etapesTuto(){
+  const s1 = slides[1];
+  return [
+    [s1.querySelector(".tete .etoiles"), "Les étoiles", "Le niveau du défi, de 1 à 3. Les défis deviennent plus difficiles au fil de la page."],
+    [s1.querySelector(".carte.obj .txt"), "Objectif", "Ce que ta carte doit réussir à faire. Lis-le bien avant de commencer."],
+    [s1.querySelector(".voir"), "Sur ta carte", "Un aperçu de ce que ta carte doit afficher quand ton programme est réussi."],
+    [cadreTuto("l-blocs"), "Blocs utiles", "Les menus de MakeCode où se cachent les bons blocs. Les couleurs sont les mêmes que dans MakeCode."],
+    [cadreTuto("l-faire"), "Comment on fait ?", "Les étapes, pas à pas. Clique sur une étape pour la cocher quand elle est faite."],
+    [cadreTuto("l-pouce"), "Coup de pouce", "Un début de programme, si tu es bloqué."],
+    [s1.querySelector(".carte.solution"), "Solution", "Elle est cachée. Ouvre-la seulement à la fin, pour comparer avec ton programme."],
+    [s1.querySelector(".carte.bonus"), "Défi bonus", "Une épreuve en plus, pour aller plus loin si tu as fini."],
+    [s1.querySelector(".reussi"), "J’ai réussi", "Ton programme fonctionne ? Clique ici : le défi sera coché dans la liste."],
+    [$("#b-defis"), "Les 12 défis", "La liste de tous les défis. Tu peux aussi y voir ceux que tu as réussis."],
+    [$(".bas .in"), "Précédent / Suivant", "Pour passer d’un défi à l’autre. À toi de jouer !"]
+  ].filter(e => e[0]);
+}
+function lancerTuto(){
+  fermerTuto();
+  tutoEtapes = etapesTuto(); tutoK = 0;
+  tutoBox = document.createElement("div"); tutoBox.id = "tuto";
+  tutoBox.setAttribute("role", "dialog"); tutoBox.setAttribute("aria-modal", "true"); tutoBox.setAttribute("aria-label", "Visite guidée");
+  tutoBox.innerHTML = `<div class="trou"></div><div class="bulle"><div class="t-num"></div><h3></h3><p></p><div class="t-btns"><button class="t-passer" type="button">Passer la visite</button><button class="btn plein petit t-suiv" type="button">Suivant →</button></div></div>`;
+  document.body.appendChild(tutoBox);
+  tutoBox.querySelector(".t-passer").onclick = finTuto;
+  tutoBox.querySelector(".t-suiv").onclick = () => { if (tutoK < tutoEtapes.length - 1) { tutoK++; montrerTuto(true); } else finTuto(); };
+  tutoBox.addEventListener("keydown", e => { if (e.key === "Escape") finTuto(); });
+  addEventListener("resize", placerTuto); addEventListener("scroll", placerTuto, {passive:true});
+  montrerTuto(true);
+}
+function montrerTuto(defiler){
+  const [el, titre, texte] = tutoEtapes[tutoK];
+  tutoBox.querySelector(".t-num").textContent = `${tutoK + 1} / ${tutoEtapes.length}`;
+  tutoBox.querySelector("h3").textContent = titre;
+  tutoBox.querySelector("p").textContent = texte;
+  const dernier = tutoK === tutoEtapes.length - 1, b = tutoBox.querySelector(".t-suiv");
+  b.textContent = dernier ? "C’est parti !" : "Suivant →";
+  const fixe = el.closest(".haut, .bas");
+  if (defiler && !fixe) el.scrollIntoView({block:"center", behavior:"smooth"});
+  placerTuto(); setTimeout(placerTuto, 380);
+  b.focus({preventScroll:true});
+}
+function placerTuto(){
+  if (!tutoBox) return;
+  const el = tutoEtapes[tutoK][0], r = el.getBoundingClientRect(), m = 6;
+  const trou = tutoBox.querySelector(".trou"), bulle = tutoBox.querySelector(".bulle");
+  Object.assign(trou.style, {top:(r.top - m) + "px", left:(r.left - m) + "px", width:(r.width + 2 * m) + "px", height:(r.height + 2 * m) + "px"});
+  const bh = bulle.offsetHeight, bw = bulle.offsetWidth, H = innerHeight, W = innerWidth;
+  let top = r.bottom + m + 12;
+  if (top + bh > H - 8) top = r.top - m - 12 - bh;
+  if (top < 8) top = Math.max(8, Math.min(H - bh - 8, r.top + 12));
+  const left = Math.max(12, Math.min(W - bw - 12, r.left + r.width / 2 - bw / 2));
+  bulle.style.top = top + "px"; bulle.style.left = left + "px";
+}
+function finTuto(){ try { localStorage.setItem("cc-tuto-vu", "1"); } catch(e){} fermerTuto(); }
+function fermerTuto(){
+  if (!tutoBox) return;
+  removeEventListener("resize", placerTuto); removeEventListener("scroll", placerTuto);
+  tutoBox.remove(); tutoBox = null; window.scrollTo({top:0, behavior:"smooth"});
+}
+document.addEventListener("click", e => { if (e.target.closest("[data-tuto]")) lancerTuto(); });
 /* bilan de la page finale */
 function bilan(){
   const n = faits.size, manque = DEFIS.filter(d => !faits.has(d.n));
