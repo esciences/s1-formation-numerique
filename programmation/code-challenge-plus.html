@@ -24,7 +24,7 @@
   --ambre:#F5A623; --ambre-texte:#A65F00; --ambre-clair:#FEEFD6;
   --vert:#22C55E; --vert-texte:#15803D; --vert-clair:#E0F7E8;
   --f-titre:"Poppins",Arial,sans-serif; --f-corps:"Atkinson Hyperlegible",Verdana,sans-serif; --f-code:"Fira Code",Consolas,monospace;
-  --m-base:#1E90FF; --m-in:#D400D4; --m-mus:#E63022; --m-led:#5C2D91; --m-loop:#00AA00; --m-logic:#00A4A6; --m-var:#DC143C; --m-math:#9400D3;
+  --m-base:#1E90FF; --m-in:#D400D4; --m-mus:#E63022; --m-led:#5C2D91; --m-loop:#00AA00; --m-logic:#00A4A6; --m-var:#DC143C; --m-math:#9400D3; --m-radio:#E3008C;
   --pcb:#23262D; --led-off:#3E424B; --led-on:#FF3B30;
 }
 *{box-sizing:border-box}
@@ -74,6 +74,28 @@ main{max-width:780px;margin:0 auto;padding:16px 14px 110px}
 .num{font:800 15px var(--f-titre);letter-spacing:.06em;background:var(--encre);color:#fff;border-radius:8px;padding:4px 10px}
 .etoiles{display:inline-flex;gap:2px}
 .etoiles svg{width:22px;height:22px}
+.v2.deux{background:var(--violet);color:#fff;border-color:var(--violet)}
+/* ---------- outil : rose des vents ---------- */
+.outil{border-left:6px solid var(--ambre)}
+.l-outil{color:var(--ambre-texte)}
+.rose-zone{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:center;margin-top:8px}
+.rose{width:min(290px,100%);aspect-ratio:1;touch-action:none;cursor:grab;user-select:none}
+.rose:active{cursor:grabbing}
+.rose text{font-family:var(--f-titre);pointer-events:none}
+.rose .sect{opacity:.22;transition:opacity .15s}
+.rose .sect.on{opacity:.55}
+.rose-info{flex:1 1 210px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.rose-lect{display:flex;align-items:center;gap:14px}
+.rose-deg{font:800 34px/1 var(--f-code);color:var(--encre)}
+.rose-deg small{display:block;font:700 12px var(--f-code);color:var(--discret);margin-bottom:4px;letter-spacing:.04em}
+.rose-regles{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:3px;font:500 14px/1.35 var(--f-code)}
+.rose-regles li{padding:3px 8px;border-radius:7px;border:1.5px solid transparent;color:var(--discret)}
+.rose-regles li.on{background:var(--neon);border-color:var(--encre);color:var(--encre);font-weight:700}
+.rose-regles li.non{text-decoration:line-through;opacity:.55}
+.rose-curseur{width:100%;accent-color:var(--ambre)}
+.rose-rapide{display:flex;gap:6px;flex-wrap:wrap}
+.rose-rapide .btn{padding:4px 10px;font-size:14px}
+.bientot{text-align:center;align-items:center;padding:30px 16px}
 .marque .plus{font-weight:800;background:var(--neon);color:var(--encre);padding:0 7px;border-radius:6px}
 .v2{font:700 12px var(--f-code);letter-spacing:.04em;padding:3px 9px;border-radius:999px;background:var(--neon);color:var(--encre);border:1.5px solid var(--encre)}
 .tete .reussi{margin-left:auto}
@@ -110,7 +132,7 @@ h1 .hl{background:linear-gradient(transparent 58%,var(--neon) 58%,var(--neon) 92
 /* noms de blocs dans le texte */
 .k{display:inline;font-weight:700;color:#fff;background:var(--c);border-radius:6px;padding:0 7px;white-space:normal;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .k.nw{white-space:nowrap}
-.c-b{--c:var(--m-base)} .c-e{--c:var(--m-in)} .c-u{--c:var(--m-mus)} .c-d{--c:var(--m-led)} .c-o{--c:var(--m-loop)} .c-l{--c:var(--m-logic)} .c-v{--c:var(--m-var)} .c-m{--c:var(--m-math)}
+.c-b{--c:var(--m-base)} .c-e{--c:var(--m-in)} .c-u{--c:var(--m-mus)} .c-d{--c:var(--m-led)} .c-o{--c:var(--m-loop)} .c-l{--c:var(--m-logic)} .c-v{--c:var(--m-var)} .c-m{--c:var(--m-math)} .c-r{--c:var(--m-radio)}
 .menu-nom{font-weight:700}
 
 /* étapes cochables */
@@ -224,13 +246,13 @@ kbd{font:700 .85em var(--f-code);background:#fff;border:1.5px solid var(--filet)
 /* ============================================================
    DONNÉES DES DÉFIS (d'après les fiches « Code & Moi », version BIS)
    Dans les textes : {b:…} Base, {e:…} Entrée, {u:…} Musique, {d:…} Led,
-   {o:…} Boucles, {l:…} Logique, {v:…} Variables, {m:…} Maths.
+   {o:…} Boucles, {l:…} Logique, {v:…} Variables, {m:…} Maths, {r:…} Radio.
    Les solutions sont du code MakeCode (JavaScript) : le moteur officiel
    de MakeCode les dessine en blocs, en français.
    ============================================================ */
 const MENUS = {
   b:["Base","var(--m-base)"], e:["Entrée","var(--m-in)"], u:["Musique","var(--m-mus)"], d:["Led","var(--m-led)"],
-  o:["Boucles","var(--m-loop)"], l:["Logique","var(--m-logic)"], v:["Variables","var(--m-var)"], m:["Maths","var(--m-math)"]
+  o:["Boucles","var(--m-loop)"], l:["Logique","var(--m-logic)"], v:["Variables","var(--m-var)"], m:["Maths","var(--m-math)"], r:["Radio","var(--m-radio)"]
 };
 const IMG = {
   coeur:      "01010 11111 11111 01110 00100",
@@ -245,6 +267,10 @@ const IMG = {
   pierre:     "00000 01110 01110 01110 00000",
   ciseaux:    "10001 01010 00100 11011 10001",
   papier:     "01110 10001 10001 10001 01110",
+  lettreN:    "10001 11001 10101 10011 10001",
+  lettreE:    "11110 10000 11100 10000 11110",
+  lettreS:    "01111 10000 01110 00001 11110",
+  lettreO:    "01110 10001 10001 10001 01110",
   vide:       "00000 00000 00000 00000 00000"
 };
 const GLYPHES = { /* police 5×5 de la carte, pour l'aperçu du texte défilant */
@@ -307,7 +333,7 @@ const DEFIS = [
     "Ajoute un bloc {l:si… alors} avec la comparaison {l:0 = 0} : <b>si NOMBRE = 0</b>, dessine la pierre avec {b:montrer LEDs}.",
     "Ajoute deux autres {l:si… alors} : <b>1</b> pour les ciseaux, <b>2</b> pour le papier."
   ],
-  info:"<p><b>Pourquoi de 0 à 2 et pas de 1 à 3&nbsp;?</b> Les deux marchent&nbsp;! Mais en informatique, on commence très souvent à compter à partir de <b>0</b>. Ici : 0, 1, 2… ça fait bien trois choix.</p>",
+  info:"<p><b>Nouveau : une variable&nbsp;!</b> Dans ce défi, ta carte doit <b>retenir</b> un nombre. Pas encore sûr de savoir ce qu’est une variable&nbsp;? <a href=\"les-variables.html\">Découvre les variables en images</a> avant de commencer.</p><p><b>Pourquoi de 0 à 2 et pas de 1 à 3&nbsp;?</b> Les deux marchent&nbsp;! Mais en informatique, on commence très souvent à compter à partir de <b>0</b>. Ici : 0, 1, 2… ça fait bien trois choix.</p>",
   solution:{code:"let NOMBRE = 0\ninput.onGesture(Gesture.Shake, function () {\n    NOMBRE = randint(0, 2)\n    if (NOMBRE == 0) {\n        basic.showLeds(`\n            . . . . .\n            . # # # .\n            . # # # .\n            . # # # .\n            . . . . .\n            `)\n    }\n    if (NOMBRE == 1) {\n        basic.showLeds(`\n            # . . . #\n            . # . # .\n            . . # . .\n            # # . # #\n            # . . . #\n            `)\n    }\n    if (NOMBRE == 2) {\n        basic.showLeds(`\n            . # # # .\n            # . . . #\n            # . . . #\n            # . . . #\n            . # # # .\n            `)\n    }\n})\n", share:"S71213-19073-17370-59206",
     note:"Tes dessins peuvent être différents : l’important, c’est un dessin par nombre."},
   bonus:{
@@ -315,7 +341,60 @@ const DEFIS = [
     code:"input.onButtonPressed(Button.A, function () {\n    SCORE += 1\n})\ninput.onButtonPressed(Button.B, function () {\n    basic.showNumber(SCORE)\n})\nlet SCORE = 0\n",
     note:"Ces deux blocs s’ajoutent à ceux du défi : garde ton bloc {e:lorsque secouer}."
   }
+},
+{
+  n:4, titre:"La boussole", etoiles:3, menus:["b","e","v","l"],
+  objectif:"Transforme ta carte en <b>boussole</b> : elle affiche N, E, S ou O selon la direction vers laquelle tu la pointes.",
+  voir:{frames:["lettreN","lettreE","lettreS","lettreO"], ms:900},
+  outil:"rose",
+  outilTexte:"Avant de coder, joue avec la rose des vents&nbsp;! Fais tourner l’aiguille (ou le curseur) et regarde : quels degrés donnent le <b>Nord</b>, l’<b>Est</b>, le <b>Sud</b>, l’<b>Ouest</b>&nbsp;? Ce sont les règles de ton programme.",
+  etapes:[
+    "Dans Variables, crée une variable et appelle-la <b>DEGRES</b> (sans accent).",
+    "Dans le bloc {b:toujours}, place {v:définir DEGRES à} et pose {e:direction de la boussole (°)} sur le <b>0</b>.",
+    "Juste en dessous, ajoute {l:si… alors… sinon} : <b>si DEGRES &lt; 45</b>, alors {b:afficher texte} <b>N</b>.",
+    "Clique sur le petit <b>+</b> pour ajouter trois «&nbsp;sinon si&nbsp;» : <b>&lt; 135</b> → E, <b>&lt; 225</b> → S, <b>&lt; 315</b> → O.",
+    "Dans le dernier «&nbsp;sinon&nbsp;», affiche encore <b>N</b>. Fais tourner la boussole du simulateur pour tester&nbsp;!"
+  ],
+  pouce:{
+    texte:"Voici le squelette du programme. Il reste à remplir chaque case avec {b:afficher texte} et la bonne lettre.",
+    code:"let DEGRES = 0\nbasic.forever(function () {\n    DEGRES = input.compassHeading()\n    if (DEGRES < 45) {\n    \t\n    } else if (DEGRES < 135) {\n    \t\n    } else if (DEGRES < 225) {\n    \t\n    } else if (DEGRES < 315) {\n    \t\n    } else {\n    \t\n    }\n})\n"
+  },
+  info:"<p><b>Pourquoi deux fois N&nbsp;?</b> Le nord est à cheval sur 0° : il va de <b>315°</b> à <b>359°</b>, puis de <b>0°</b> à <b>44°</b>. Regarde la zone violette sur la rose des vents&nbsp;!</p><p><b>Sur ta vraie carte</b>, au premier lancement, elle affiche «&nbsp;TILT TO FILL SCREEN&nbsp;». Penche-la dans tous les sens jusqu’à ce que toutes les LED s’allument : c’est le <b>calibrage</b>. Ensuite, tiens-la bien à plat.</p>",
+  solution:{code:"let DEGRES = 0\nbasic.forever(function () {\n    DEGRES = input.compassHeading()\n    if (DEGRES < 45) {\n        basic.showString(\"N\")\n    } else if (DEGRES < 135) {\n        basic.showString(\"E\")\n    } else if (DEGRES < 225) {\n        basic.showString(\"S\")\n    } else if (DEGRES < 315) {\n        basic.showString(\"O\")\n    } else {\n        basic.showString(\"N\")\n    }\n})\n", share:"S55097-72099-94570-37767",
+    note:"La carte teste les conditions dans l’ordre, de haut en bas. Dès qu’une condition est vraie, elle affiche la lettre et ne regarde pas les suivantes."},
+  bonus:{
+    texte:"<p>Une boussole plus précise&nbsp;! Ajoute les directions intermédiaires : <b>NE</b>, <b>SE</b>, <b>SO</b> et <b>NO</b>.</p><p>Tu as maintenant 8 zones. Sers-toi de la rose des vents pour trouver les nouveaux nombres.</p>",
+    code:"let DEGRES = 0\nbasic.forever(function () {\n    DEGRES = input.compassHeading()\n    if (DEGRES < 23) {\n        basic.showString(\"N\")\n    } else if (DEGRES < 68) {\n        basic.showString(\"NE\")\n    } else if (DEGRES < 113) {\n        basic.showString(\"E\")\n    } else if (DEGRES < 158) {\n        basic.showString(\"SE\")\n    } else if (DEGRES < 203) {\n        basic.showString(\"S\")\n    } else if (DEGRES < 248) {\n        basic.showString(\"SO\")\n    } else if (DEGRES < 293) {\n        basic.showString(\"O\")\n    } else if (DEGRES < 338) {\n        basic.showString(\"NO\")\n    } else {\n        basic.showString(\"N\")\n    }\n})\n",
+    note:"NE se trouve à 45°, E à 90°… Chaque zone commence à mi-chemin entre deux directions : 23°, 68°, 113°…"
+  }
+},
+{
+  n:5, titre:"Défi en préparation", bientot:true
+},
+{
+  n:6, titre:"Le messager radio", etoiles:3, adeux:true, menus:["r","e","b","l"],
+  objectif:"Avec un copain, envoyez-vous des humeurs <b>sans fil</b>&nbsp;! L’<b>émetteur</b> choisit avec ses boutons, le <b>récepteur</b> voit l’humeur s’afficher sur sa carte.",
+  voir:{duo:[["A → sourire","content"],["B → triste","triste"]]},
+  etapes:[
+    "Formez un duo : l’un est l’<b>émetteur</b>, l’autre le <b>récepteur</b>. Choisissez ensemble un numéro de groupe entre 1 et 255.",
+    "<b>Tous les deux :</b> dans {b:au démarrage}, placez {r:radio définir groupe} et écrivez votre numéro.",
+    "<b>Émetteur :</b> {e:lorsque le bouton A est pressé} → {r:radio envoyer nombre} <b>1</b>. Bouton B → {r:radio envoyer nombre} <b>2</b>.",
+    "<b>Récepteur :</b> sors {r:quand une donnée est reçue par radio}. Ajoute {l:si… alors… sinon} : si <b>receivedNumber = 1</b>, un visage souriant. Sinon, un visage triste.",
+    "Transférez chacun votre programme sur votre carte. Émetteur, appuie sur A puis sur B&nbsp;!"
+  ],
+  info:"<p><b>Le numéro de groupe, c’est votre canal secret.</b> Deux duos avec le même numéro&nbsp;? Leurs messages se mélangent&nbsp;! Choisissez un numéro que personne d’autre n’a pris.</p><p><b>Où trouver receivedNumber&nbsp;?</b> Il est écrit dans le bloc de réception. Fais-le glisser avec la souris pour en sortir une copie, et pose-la dans ta comparaison {l:0 = 0}.</p><p><b>Dans le simulateur</b>, une deuxième carte apparaît toute seule : tu peux tester avant de transférer.</p>",
+  solutions:[
+    {titre:"programme de l’émetteur", code:"input.onButtonPressed(Button.A, function () {\n    radio.sendNumber(1)\n})\ninput.onButtonPressed(Button.B, function () {\n    radio.sendNumber(2)\n})\nradio.setGroup(1)\n",
+     note:"Le numéro de groupe peut être différent : il doit juste être le même sur vos deux cartes."},
+    {titre:"programme du récepteur", code:"radio.onReceivedNumber(function (receivedNumber) {\n    if (receivedNumber == 1) {\n        basic.showIcon(IconNames.Happy)\n    } else {\n        basic.showIcon(IconNames.Sad)\n    }\n})\nradio.setGroup(1)\n"}
+  ],
+  bonus:{
+    texte:"<p>Échangez les rôles sans changer de programme&nbsp;!</p><p>Réunissez les deux programmes en un seul et mettez-le sur <b>vos deux cartes</b> : chacun peut alors envoyer <b>et</b> recevoir.</p>",
+    code:"radio.onReceivedNumber(function (receivedNumber) {\n    if (receivedNumber == 1) {\n        basic.showIcon(IconNames.Happy)\n    } else {\n        basic.showIcon(IconNames.Sad)\n    }\n})\ninput.onButtonPressed(Button.A, function () {\n    radio.sendNumber(1)\n})\ninput.onButtonPressed(Button.B, function () {\n    radio.sendNumber(2)\n})\nradio.setGroup(1)\n",
+    note:"Une carte ne reçoit jamais son propre message : seule la carte du copain réagit."
+  }
 }
+
 ];
 
 /* ============================================================
@@ -323,7 +402,7 @@ const DEFIS = [
    ============================================================ */
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const blocs = html => html.replace(/\{([beudolvm]):([^}]+)\}/g, (_, c, t) => `<span class="k c-${c}${t.replace(/&[a-z]+;/g, "x").length <= 16 ? " nw" : ""}">${t}</span>`);
+const blocs = html => html.replace(/\{([beudolvmr]):([^}]+)\}/g, (_, c, t) => `<span class="k c-${c}${t.replace(/&[a-z]+;/g, "x").length <= 16 ? " nw" : ""}">${t}</span>`);
 const STAR = on => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z" fill="${on ? "#F5A623" : "#DCD4EA"}" stroke="${on ? "#A65F00" : "#C8BEDA"}" stroke-width="1.2" stroke-linejoin="round"/></svg>`;
 function ecran(motif, mini){
   const bits = motif.replace(/ /g, "");
@@ -402,7 +481,9 @@ function blocSolution(id, titre, classe, code, note, share, aide){
 }
 const CODES = {};
 function slideDefi(d){
-  CODES["s" + d.n] = [d.solution.code, d.solution.share];
+  if (d.bientot) return slideBientot(d);
+  if (d.solution) CODES["s" + d.n] = [d.solution.code, d.solution.share];
+  (d.solutions || []).forEach((x, k) => CODES["s" + d.n + "_" + k] = [x.code, x.share]);
   if (d.bonus) CODES["b" + d.n] = [d.bonus.code];
   if (d.pouce) CODES["p" + d.n] = [d.pouce.code];
   const fait = faits.has(d.n);
@@ -411,6 +492,7 @@ function slideDefi(d){
       <span class="num">DÉFI #${d.n}</span>
       <span class="etoiles" role="img" aria-label="Difficulté : ${d.etoiles} sur 3">${STAR(d.etoiles >= 1)}${STAR(d.etoiles >= 2)}${STAR(d.etoiles >= 3)}</span>
       ${d.v2 ? `<span class="v2" title="Ce défi demande une carte micro:bit V2">CARTE V2</span>` : ""}
+      ${d.adeux ? `<span class="v2 deux" title="Ce défi se fait en duo, avec deux cartes">À DEUX</span>` : ""}
       <button class="btn petit reussi" aria-pressed="${fait}" data-reussi="${d.n}">${fait ? "✓ Réussi" : "J’ai réussi"}</button>
     </div>
     <h1 id="t${d.n}">${d.titre}</h1>
@@ -419,19 +501,87 @@ function slideDefi(d){
       ${voirHTML(d.voir)}
     </div>
     <div class="carte"><div class="lab l-blocs">Blocs utiles</div><div class="menus">${menusHTML(d)}</div></div>
+    ${d.outil === "rose" ? outilRose(d) : ""}
     <div class="carte">
       <div class="lab l-faire">Comment on fait&nbsp;?</div>
       <ol class="etapes">${d.etapes.map(e => `<li><button aria-pressed="false"><span>${blocs(e)}</span></button></li>`).join("")}</ol>
       <p class="astuce-cocher">Clique sur une étape pour la cocher.</p>
     </div>
     ${d.pouce ? `<div class="carte"><div class="lab l-pouce">Coup de pouce</div>${blocSolution("p" + d.n, "Afficher le coup de pouce", "pouce", d.pouce.code, null, null, blocs(d.pouce.texte))}</div>` : ""}
-    ${d.info ? `<div class="carte info">${d.info}</div>` : ""}
+    ${d.info ? `<div class="carte info">${blocs(d.info)}</div>` : ""}
     <div class="carte solution">
       <div class="lab" style="color:var(--vert-texte)">Solution</div>
-      ${blocSolution("s" + d.n, "Afficher la solution", "sol", d.solution.code, d.solution.note, d.solution.share, "Compare avec ton programme : les blocs doivent être les mêmes, au même endroit.")}
+      ${d.solution ? blocSolution("s" + d.n, "Afficher la solution", "sol", d.solution.code, d.solution.note, d.solution.share, "Compare avec ton programme : les blocs doivent être les mêmes, au même endroit.")
+        : d.solutions.map((x, k) => `<div style="${k ? "margin-top:10px" : ""}">${blocSolution("s" + d.n + "_" + k, "Afficher : " + x.titre, "sol", x.code, x.note, x.share, x.aide || "Compare avec ton programme : les blocs doivent être les mêmes, au même endroit.")}</div>`).join("")}
     </div>
     ${d.bonus ? `<div class="carte bonus"><div class="lab l-bonus">Défi bonus</div>${blocs(d.bonus.texte)}<div style="margin-top:12px">${blocSolution("b" + d.n, "Afficher la solution du bonus", "mag", d.bonus.code, d.bonus.note)}</div></div>` : ""}
   </section>`;
+}
+function slideBientot(d){
+  return `<section class="slide" data-i="${d.n}" aria-labelledby="t${d.n}" hidden>
+    <div class="tete"><span class="num">DÉFI #${d.n}</span></div>
+    <h1 id="t${d.n}">${d.titre}</h1>
+    <div class="carte info bientot"><p><b>Ce défi arrive bientôt.</b></p><p>Passe au défi suivant en attendant&nbsp;!</p></div>
+  </section>`;
+}
+/* ---------- outil : rose des vents (défi boussole) ---------- */
+const ZONES = [["N", 315, 45, "#6C2BD9"], ["E", 45, 135, "#F5A623"], ["S", 135, 225, "#22C55E"], ["O", 225, 315, "#D9248F"]];
+function outilRose(d){
+  const c = 150, pt = (a, r) => [c + r * Math.sin(a * Math.PI / 180), c - r * Math.cos(a * Math.PI / 180)];
+  const arc = (a1, a2, r) => { const [x1, y1] = pt(a1, r), [x2, y2] = pt(a2, r); return `M${c} ${c} L${x1.toFixed(1)} ${y1.toFixed(1)} A${r} ${r} 0 0 1 ${x2.toFixed(1)} ${y2.toFixed(1)} Z`; };
+  let g = ZONES.map(([l, a1, a2, col]) => `<path class="sect" data-z="${l}" d="${arc(a1, a2 < a1 ? a2 + 360 : a2, 118)}" fill="${col}"/>`).join("");
+  for (let a = 0; a < 360; a += 15) { const long = a % 45 === 0, [x1, y1] = pt(a, 118), [x2, y2] = pt(a, long ? 100 : 109);
+    g += `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="#1B1030" stroke-width="${long ? 2.4 : 1.2}"/>`;
+    if (long) { const [tx, ty] = pt(a, 87); g += `<text x="${tx.toFixed(1)}" y="${(ty + 4).toFixed(1)}" text-anchor="middle" font-size="12" font-weight="700" fill="#1B1030">${a}°</text>`; } }
+  [["N", 0], ["E", 90], ["S", 180], ["O", 270]].forEach(([l, a]) => { const [tx, ty] = pt(a, 136); g += `<text x="${tx.toFixed(1)}" y="${(ty + 7).toFixed(1)}" text-anchor="middle" font-size="22" font-weight="800" fill="#1B1030">${l}</text>`; });
+  return `<div class="carte outil" data-rose>
+    <div class="lab l-outil">Outil : la rose des vents</div>
+    <p>${d.outilTexte}</p>
+    <div class="rose-zone">
+      <svg class="rose" viewBox="0 0 300 300" role="img" aria-label="Rose des vents : fais tourner l’aiguille">
+        <circle cx="150" cy="150" r="119" fill="#fff" stroke="#1B1030" stroke-width="2.5"/>
+        ${g}
+        <g class="aiguille"><path d="M150 46 L161 150 L150 160 L139 150 Z" fill="#E63022" stroke="#1B1030" stroke-width="2" stroke-linejoin="round"/><circle cx="150" cy="150" r="8" fill="#1B1030"/></g>
+      </svg>
+      <div class="rose-info">
+        <div class="rose-lect">
+          <div class="rose-deg"><small>DEGRES =</small><span data-deg>0</span></div>
+          ${ecran(IMG.lettreN, true)}
+        </div>
+        <input class="rose-curseur" type="range" min="0" max="359" value="0" aria-label="Direction en degrés">
+        <div class="rose-rapide">${[0, 45, 90, 135, 180, 225, 270, 315].map(a => `<button class="btn petit" type="button" data-a="${a}">${a}°</button>`).join("")}</div>
+        <ul class="rose-regles">
+          <li>si DEGRES &lt; 45 → N</li>
+          <li>sinon si DEGRES &lt; 135 → E</li>
+          <li>sinon si DEGRES &lt; 225 → S</li>
+          <li>sinon si DEGRES &lt; 315 → O</li>
+          <li>sinon → N</li>
+        </ul>
+      </div>
+    </div>
+  </div>`;
+}
+function initRose(box){
+  if (box.dataset.pret) return; box.dataset.pret = "1";
+  const svg = box.querySelector(".rose"), aig = box.querySelector(".aiguille"), cur = box.querySelector(".rose-curseur"),
+        deg = box.querySelector("[data-deg]"), scr = box.querySelector(".ecran"), lis = [...box.querySelectorAll(".rose-regles li")];
+  const seuils = [45, 135, 225, 315], lettres = ["N", "E", "S", "O", "N"];
+  function poserAngle(a){
+    a = ((Math.round(a) % 360) + 360) % 360;
+    aig.setAttribute("transform", `rotate(${a} 150 150)`); cur.value = a; deg.textContent = a;
+    let k = seuils.findIndex(x => a < x); if (k < 0) k = 4;
+    lis.forEach((li, j) => { li.classList.toggle("on", j === k); li.classList.toggle("non", j < k); });
+    poser(scr, IMG["lettre" + lettres[k]]);
+    box.querySelectorAll(".sect").forEach(p => p.classList.toggle("on", p.dataset.z === lettres[k]));
+  }
+  const angleDe = e => { const r = svg.getBoundingClientRect(); return Math.atan2(e.clientX - r.left - r.width / 2, -(e.clientY - r.top - r.height / 2)) * 180 / Math.PI; };
+  let tire = false;
+  svg.addEventListener("pointerdown", e => { tire = true; svg.setPointerCapture(e.pointerId); poserAngle(angleDe(e)); });
+  svg.addEventListener("pointermove", e => { if (tire) poserAngle(angleDe(e)); });
+  svg.addEventListener("pointerup", () => tire = false);
+  cur.addEventListener("input", () => poserAngle(+cur.value));
+  box.querySelectorAll("[data-a]").forEach(b => b.onclick = () => poserAngle(+b.dataset.a));
+  poserAngle(0);
 }
 function slideIntro(){
   return `<section class="slide" data-i="0" aria-labelledby="t0" hidden>
@@ -452,6 +602,7 @@ function slideIntro(){
       <div><b style="color:var(--magenta-texte)">Défi bonus</b>L’épreuve en plus, pour les plus rapides.</div>
       <div><b style="color:var(--ambre-texte)">${STAR(1).replace('<svg','<svg style="width:16px;height:16px;vertical-align:-2px"')} Étoiles</b>Le niveau de difficulté, de 1 à 3.</div>
     </div>
+    <div class="carte"><p><b>Nouveau dans ces défis : les variables.</b> Avant le défi #3, fais un tour par <a href="les-variables.html">Les variables, la mémoire de ta carte</a>.</p></div>
     <div><button class="btn plein" data-aller="1">Commencer le défi #1 →</button></div>
     <p class="astuce-cocher">D’après les fiches <i>Code &amp; Moi</i> · Tommy Berben, eSCIENCES.be · CC BY-NC-SA · d’après <i>50 activités avec la carte micro:bit</i> (D. Nibart) · mise en page et code réalisés avec l’aide de l’IA (Claude, Anthropic).</p>
   </section>`;
@@ -532,6 +683,7 @@ function aller(i, focus){
   if (i === FIN) { bilan(); confettis(); } else arreterConfettis();
   if (location.hash !== "#" + i) history.replaceState(null, "", "#" + i);
   marquer(); fermerPanneau(); animer(i);
+  slides[i].querySelectorAll("[data-rose]").forEach(initRose);
   window.scrollTo(0, 0);
   if (focus) main.focus({preventScroll:true});
 }
