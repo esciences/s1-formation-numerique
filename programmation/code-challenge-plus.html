@@ -267,6 +267,7 @@ const IMG = {
   pierre:     "00000 01110 01110 01110 00000",
   ciseaux:    "10001 01010 00100 11011 10001",
   papier:     "01110 10001 10001 10001 01110",
+  canard:     "01100 11100 01111 01110 00000",
   lettreN:    "10001 11001 10101 10011 10001",
   lettreE:    "11110 10000 11100 10000 11110",
   lettreS:    "01111 10000 01110 00001 11110",
@@ -373,25 +374,23 @@ const DEFIS = [
 },
 {
   n:6, titre:"Le messager radio", etoiles:3, adeux:true, menus:["r","e","b","l"],
-  objectif:"Avec un copain, envoyez-vous des humeurs <b>sans fil</b>&nbsp;! L’<b>émetteur</b> choisit avec ses boutons, le <b>récepteur</b> voit l’humeur s’afficher sur sa carte.",
-  voir:{duo:[["A → sourire","content"],["B → triste","triste"]]},
+  objectif:"Avec un copain, envoyez-vous des messages <b>sans fil</b>&nbsp;! Quand tu appuies sur A ou B, ta carte affiche ton humeur et l’envoie. La carte de ton copain la reçoit… sous forme de <b>canard</b> ou de <b>fantôme</b>&nbsp;!",
+  voir:{duo:[["j’envoie 1","content"],["il reçoit 1","canard"]]},
   etapes:[
-    "Formez un duo : l’un est l’<b>émetteur</b>, l’autre le <b>récepteur</b>. Choisissez ensemble un numéro de groupe entre 1 et 255.",
-    "<b>Tous les deux :</b> dans {b:au démarrage}, placez {r:radio définir groupe} et écrivez votre numéro.",
-    "<b>Émetteur :</b> {e:lorsque le bouton A est pressé} → {r:radio envoyer nombre} <b>1</b>. Bouton B → {r:radio envoyer nombre} <b>2</b>.",
-    "<b>Récepteur :</b> sors {r:quand une donnée est reçue par radio}. Ajoute {l:si… alors… sinon} : si <b>receivedNumber = 1</b>, un visage souriant. Sinon, un visage triste.",
-    "Transférez chacun votre programme sur votre carte. Émetteur, appuie sur A puis sur B&nbsp;!"
+    "Formez un duo et choisissez ensemble un numéro de groupe entre 1 et 255. Dans {b:au démarrage}, placez {r:radio définir groupe} avec ce numéro.",
+    "Bouton A : {r:radio envoyer nombre} <b>1</b>, puis un visage souriant, {b:pause (ms)} <b>1000</b> et {b:effacer l’écran}.",
+    "Bouton B : pareil, mais envoie <b>2</b> et affiche un visage triste.",
+    "Sors {r:quand une donnée est reçue par radio}. Ajoute un {l:si… alors} : si <b>receivedNumber = 1</b>, un canard, une pause de 1000, puis efface l’écran.",
+    "Ajoute un deuxième {l:si… alors} : si <b>receivedNumber = 2</b>, un fantôme, une pause, puis efface l’écran.",
+    "Mettez le <b>même programme</b> sur vos deux cartes. L’un appuie, l’autre regarde… puis échangez&nbsp;!"
   ],
-  info:"<p><b>Le numéro de groupe, c’est votre canal secret.</b> Deux duos avec le même numéro&nbsp;? Leurs messages se mélangent&nbsp;! Choisissez un numéro que personne d’autre n’a pris.</p><p><b>Où trouver receivedNumber&nbsp;?</b> Il est écrit dans le bloc de réception. Fais-le glisser avec la souris pour en sortir une copie, et pose-la dans ta comparaison {l:0 = 0}.</p><p><b>Dans le simulateur</b>, une deuxième carte apparaît toute seule : tu peux tester avant de transférer.</p>",
-  solutions:[
-    {titre:"programme de l’émetteur", code:"input.onButtonPressed(Button.A, function () {\n    radio.sendNumber(1)\n})\ninput.onButtonPressed(Button.B, function () {\n    radio.sendNumber(2)\n})\nradio.setGroup(1)\n",
-     note:"Le numéro de groupe peut être différent : il doit juste être le même sur vos deux cartes."},
-    {titre:"programme du récepteur", code:"radio.onReceivedNumber(function (receivedNumber) {\n    if (receivedNumber == 1) {\n        basic.showIcon(IconNames.Happy)\n    } else {\n        basic.showIcon(IconNames.Sad)\n    }\n})\nradio.setGroup(1)\n"}
-  ],
+  info:"<p><b>Le numéro de groupe, c’est votre canal secret.</b> Deux duos avec le même numéro&nbsp;? Leurs messages se mélangent&nbsp;! Choisissez un numéro que personne d’autre n’a pris.</p><p><b>Pourquoi un canard et un fantôme&nbsp;?</b> Pour voir tout de suite la différence entre ce que <b>tu envoies</b> (ton humeur) et ce que <b>tu reçois</b> (le message de ton copain).</p><p><b>Où trouver receivedNumber&nbsp;?</b> Il est écrit dans le bloc de réception. Fais-le glisser pour en sortir une copie et pose-la dans la comparaison {l:0 = 0}.</p><p><b>Dans le simulateur</b>, une deuxième carte apparaît toute seule : tu peux tester avant de transférer.</p>",
+  solution:{code:"radio.onReceivedNumber(function (receivedNumber) {\n    if (receivedNumber == 1) {\n        basic.showIcon(IconNames.Duck)\n        basic.pause(1000)\n        basic.clearScreen()\n    }\n    if (receivedNumber == 2) {\n        basic.showIcon(IconNames.Ghost)\n        basic.pause(1000)\n        basic.clearScreen()\n    }\n})\ninput.onButtonPressed(Button.A, function () {\n    radio.sendNumber(1)\n    basic.showIcon(IconNames.Happy)\n    basic.pause(1000)\n    basic.clearScreen()\n})\ninput.onButtonPressed(Button.B, function () {\n    radio.sendNumber(2)\n    basic.showIcon(IconNames.Sad)\n    basic.pause(1000)\n    basic.clearScreen()\n})\nradio.setGroup(67)\n", share:"S75537-45530-95333-44585",
+    note:"Ton numéro de groupe peut être différent de 67 : il doit juste être le même sur vos deux cartes. Tes icônes aussi peuvent changer."},
   bonus:{
-    texte:"<p>Échangez les rôles sans changer de programme&nbsp;!</p><p>Réunissez les deux programmes en un seul et mettez-le sur <b>vos deux cartes</b> : chacun peut alors envoyer <b>et</b> recevoir.</p>",
-    code:"radio.onReceivedNumber(function (receivedNumber) {\n    if (receivedNumber == 1) {\n        basic.showIcon(IconNames.Happy)\n    } else {\n        basic.showIcon(IconNames.Sad)\n    }\n})\ninput.onButtonPressed(Button.A, function () {\n    radio.sendNumber(1)\n})\ninput.onButtonPressed(Button.B, function () {\n    radio.sendNumber(2)\n})\nradio.setGroup(1)\n",
-    note:"Une carte ne reçoit jamais son propre message : seule la carte du copain réagit."
+    texte:"<p>Ajoute un <b>troisième message</b>&nbsp;! Quand on appuie sur <b>A+B</b>, la carte envoie <b>3</b>. Quand elle reçoit 3, elle affiche un cœur.</p>",
+    code:"radio.onReceivedNumber(function (receivedNumber) {\n    if (receivedNumber == 1) {\n        basic.showIcon(IconNames.Duck)\n        basic.pause(1000)\n        basic.clearScreen()\n    }\n    if (receivedNumber == 2) {\n        basic.showIcon(IconNames.Ghost)\n        basic.pause(1000)\n        basic.clearScreen()\n    }\n    if (receivedNumber == 3) {\n        basic.showIcon(IconNames.Heart)\n        basic.pause(1000)\n        basic.clearScreen()\n    }\n})\ninput.onButtonPressed(Button.A, function () {\n    radio.sendNumber(1)\n    basic.showIcon(IconNames.Happy)\n    basic.pause(1000)\n    basic.clearScreen()\n})\ninput.onButtonPressed(Button.AB, function () {\n    radio.sendNumber(3)\n})\ninput.onButtonPressed(Button.B, function () {\n    radio.sendNumber(2)\n    basic.showIcon(IconNames.Sad)\n    basic.pause(1000)\n    basic.clearScreen()\n})\nradio.setGroup(67)\n",
+    note:"Dans {e:lorsque le bouton A est pressé}, clique sur la flèche à côté du A pour choisir <b>A+B</b>."
   }
 }
 
