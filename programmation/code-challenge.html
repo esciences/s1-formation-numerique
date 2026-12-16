@@ -25,7 +25,7 @@
 .hero-ecran .ecran{transform:scale(1.15);box-shadow:0 0 0 4px rgba(255,255,255,.35),0 10px 24px rgba(27,16,48,.35)}
 .piece{position:absolute;font:700 13px var(--f-titre);color:#fff;background:var(--c);padding:6px 12px;border-radius:8px;border:2px solid rgba(255,255,255,.55);
   box-shadow:0 4px 0 rgba(27,16,48,.25);opacity:.9;animation:hero-flotte 5s ease-in-out infinite}
-.etinc{position:absolute;color:#fff;font-size:20px;animation:hero-brille 1.8s ease-in-out infinite}
+.etinc{position:absolute;z-index:2;color:#fff;font-size:20px;animation:hero-brille 1.8s ease-in-out infinite}
 @keyframes hero-pouls{50%{transform:scale(1.06)}}
 @keyframes hero-tourne{to{transform:rotate(360deg)}}
 @keyframes hero-flotte{50%{transform:translateY(-12px) rotate(-4deg)}}
@@ -34,15 +34,19 @@
 .hero-mat{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
 .hero-mat li{background:#fff;border:2px solid var(--filet);border-radius:999px;padding:5px 14px;font:600 15px var(--f-titre)}
 .hero-go{display:flex;flex-direction:column;align-items:center;gap:12px;margin-top:8px}
-.btn.geant{font-size:clamp(22px,3.4vw,30px);padding:18px 46px;border-radius:18px;box-shadow:0 7px 0 #3B1690;animation:hero-appel 2s ease-in-out infinite}
+.btn.geant{position:relative;overflow:hidden;font-size:clamp(22px,3.4vw,30px);padding:18px 46px;border-radius:18px;box-shadow:0 7px 0 #3B1690;animation:hero-appel 1.6s ease-in-out infinite}
+.btn.geant::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.5),transparent);transform:skewX(-20deg);animation:hero-reflet 2.4s ease-in-out infinite}
+.btn.geant .fleche-go{display:inline-block;animation:hero-fleche .8s ease-in-out infinite}
 .btn.geant:active{transform:translateY(4px);box-shadow:0 3px 0 #3B1690}
-@keyframes hero-appel{50%{transform:scale(1.05)}}
+@keyframes hero-appel{0%,100%{transform:scale(1);box-shadow:0 7px 0 #3B1690,0 0 0 0 rgba(212,255,61,.75)}50%{transform:scale(1.09);box-shadow:0 7px 0 #3B1690,0 0 0 16px rgba(212,255,61,0)}}
+@keyframes hero-reflet{0%{left:-60%}55%,100%{left:130%}}
+@keyframes hero-fleche{50%{transform:translateX(7px)}}
 .hero-mc{font:600 15px var(--f-titre);color:var(--violet)}
-@media (max-width:560px){.piece{display:none}}
-@media (prefers-reduced-motion: reduce){.hero-titre,.hero-plus,.piece,.etinc,.btn.geant{animation:none}}
+@media (max-width:680px){.piece{display:none}}
+@media (prefers-reduced-motion: reduce){.hero-titre,.hero-plus,.piece,.etinc,.btn.geant,.btn.geant::after,.btn.geant .fleche-go{animation:none}}
 
 .hero.intro{background:linear-gradient(135deg,#0E9AA7 0%,#1E90FF 40%,#5B21C9 78%,#9B2BD9 100%)}
-.hero.intro .hero-titre{font-size:clamp(56px,11.5vw,104px);line-height:.95}
+.hero.intro .hero-titre{font-size:clamp(44px,7.6vw,84px);line-height:.95}
 /* ---------- visite guidée (défi 1) ---------- */
 #tuto{position:fixed;inset:0;z-index:60}
 #tuto .trou{position:fixed;border-radius:14px;box-shadow:0 0 0 4px var(--neon),0 0 0 9999px rgba(27,16,48,.62);transition:all .3s ease;pointer-events:none}
@@ -609,9 +613,9 @@ function slideDefi(d){
   </section>`;
 }
 function slideIntro(){
-  const pieces = [["Base","var(--m-base)",4,7,0],["Entrée","var(--m-in)",81,7,-1.2],["Boucles","var(--m-loop)",6,84,-2.4],["Logique","var(--m-logic)",79,85,-.6],["Musique","var(--m-mus)",3,50,-1.8],["Led","var(--m-led)",85,54,-3]]
+  const pieces = [["Base","var(--m-base)",4,6,0],["Entrée","var(--m-in)",82,6,-1.2],["Boucles","var(--m-loop)",5,86,-2.4],["Logique","var(--m-logic)",80,86,-.6],["Musique","var(--m-mus)",4,62,-1.8],["Led","var(--m-led)",86,62,-3]]
     .map(([t,c,x,y,d]) => `<span class="piece" style="--c:${c};left:${x}%;top:${y}%;animation-delay:${d}s">${t}</span>`).join("");
-  const etincelles = [[22,18],[70,24],[30,80],[88,86],[50,6],[10,92]].map(([x,y],k) => `<span class="etinc" style="left:${x}%;top:${y}%;animation-delay:${k * -.4}s">✦</span>`).join("");
+  const etincelles = [[11,32],[91,34],[17,70],[90,76],[32,91],[67,92]].map(([x,y],k) => `<span class="etinc" style="left:${x}%;top:${y}%;animation-delay:${k * -.4}s">✦</span>`).join("");
   return `<section class="slide" data-i="0" aria-labelledby="t0" hidden>
     <div class="hero intro">
       <div aria-hidden="true">${pieces}${etincelles}</div>
@@ -627,7 +631,7 @@ function slideIntro(){
       <li>Carte micro:bit</li><li>Câble USB</li><li>MakeCode</li>
     </ul>
     <div class="hero-go">
-      <button class="btn plein geant" data-aller="1">C’est parti&nbsp;! →</button>
+      <button class="btn plein geant" data-aller="1">C’est parti&nbsp;! <span class="fleche-go">→</span></button>
       <a class="hero-mc" href="https://makecode.microbit.org/#lang=fr" target="_blank" rel="noopener">Ouvrir MakeCode ↗</a>
     </div>
   </section>`;

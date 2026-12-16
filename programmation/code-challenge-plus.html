@@ -133,7 +133,7 @@ main{max-width:780px;margin:0 auto;padding:16px 14px 110px}
 .hero-ecran .ecran{transform:scale(1.15);box-shadow:0 0 0 4px rgba(255,255,255,.35),0 10px 24px rgba(27,16,48,.35)}
 .piece{position:absolute;font:700 13px var(--f-titre);color:#fff;background:var(--c);padding:6px 12px;border-radius:8px;border:2px solid rgba(255,255,255,.55);
   box-shadow:0 4px 0 rgba(27,16,48,.25);opacity:.9;animation:hero-flotte 5s ease-in-out infinite}
-.etinc{position:absolute;color:#fff;font-size:20px;animation:hero-brille 1.8s ease-in-out infinite}
+.etinc{position:absolute;z-index:2;color:#fff;font-size:20px;animation:hero-brille 1.8s ease-in-out infinite}
 @keyframes hero-pouls{50%{transform:scale(1.06)}}
 @keyframes hero-tourne{to{transform:rotate(360deg)}}
 @keyframes hero-flotte{50%{transform:translateY(-12px) rotate(-4deg)}}
@@ -142,12 +142,16 @@ main{max-width:780px;margin:0 auto;padding:16px 14px 110px}
 .hero-mat{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
 .hero-mat li{background:#fff;border:2px solid var(--filet);border-radius:999px;padding:5px 14px;font:600 15px var(--f-titre)}
 .hero-go{display:flex;flex-direction:column;align-items:center;gap:12px;margin-top:8px}
-.btn.geant{font-size:clamp(22px,3.4vw,30px);padding:18px 46px;border-radius:18px;box-shadow:0 7px 0 #3B1690;animation:hero-appel 2s ease-in-out infinite}
+.btn.geant{position:relative;overflow:hidden;font-size:clamp(22px,3.4vw,30px);padding:18px 46px;border-radius:18px;box-shadow:0 7px 0 #3B1690;animation:hero-appel 1.6s ease-in-out infinite}
+.btn.geant::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.5),transparent);transform:skewX(-20deg);animation:hero-reflet 2.4s ease-in-out infinite}
+.btn.geant .fleche-go{display:inline-block;animation:hero-fleche .8s ease-in-out infinite}
 .btn.geant:active{transform:translateY(4px);box-shadow:0 3px 0 #3B1690}
-@keyframes hero-appel{50%{transform:scale(1.05)}}
+@keyframes hero-appel{0%,100%{transform:scale(1);box-shadow:0 7px 0 #3B1690,0 0 0 0 rgba(212,255,61,.75)}50%{transform:scale(1.09);box-shadow:0 7px 0 #3B1690,0 0 0 16px rgba(212,255,61,0)}}
+@keyframes hero-reflet{0%{left:-60%}55%,100%{left:130%}}
+@keyframes hero-fleche{50%{transform:translateX(7px)}}
 .hero-mc{font:600 15px var(--f-titre);color:var(--violet)}
-@media (max-width:560px){.piece{display:none}}
-@media (prefers-reduced-motion: reduce){.hero-titre,.hero-plus,.piece,.etinc,.btn.geant{animation:none}}
+@media (max-width:680px){.piece{display:none}}
+@media (prefers-reduced-motion: reduce){.hero-titre,.hero-plus,.piece,.etinc,.btn.geant,.btn.geant::after,.btn.geant .fleche-go{animation:none}}
 .bientot{text-align:center;align-items:center;padding:30px 16px}
 .marque .plus{font-weight:800;background:var(--neon);color:var(--encre);padding:0 7px;border-radius:6px}
 .v2{font:700 12px var(--f-code);letter-spacing:.04em;padding:3px 9px;border-radius:999px;background:var(--neon);color:var(--encre);border:1.5px solid var(--encre)}
@@ -383,7 +387,7 @@ const DEFIS = [
 },
 {
   n:3, titre:"Pierre, papier, ciseaux", etoiles:2, menus:["b","e","v","m","l"],
-  objectif:"Secoue ta carte : elle choisit <b>au hasard</b> la pierre, les ciseaux ou le papier. Défie un copain&nbsp;!",
+  objectif:"Secoue ta carte : elle choisit <b>au hasard</b> la pierre, les ciseaux ou le papier. Défie un copain ou une copine&nbsp;!",
   voir:{frames:["pierre","ciseaux","papier"], ms:800},
   etapes:[
     "Dans Variables, clique sur <b>Créer une variable</b> et appelle-la <b>NOMBRE</b>.",
@@ -453,7 +457,7 @@ const DEFIS = [
 },
 {
   n:6, titre:"Le messager radio", etoiles:3, adeux:true, menus:["r","e","b","l"],
-  objectif:"Avec un copain, envoyez-vous des messages <b>sans fil</b>&nbsp;! Quand tu appuies sur A ou B, ta carte affiche ton humeur et l’envoie. La carte de ton copain la reçoit… sous forme de <b>canard</b> ou de <b>fantôme</b>&nbsp;!",
+  objectif:"Avec un copain ou une copine, envoyez-vous des messages <b>sans fil</b>&nbsp;! Quand tu appuies sur A ou B, ta carte affiche ton humeur et l’envoie. La carte de l’autre la reçoit… sous forme de <b>canard</b> ou de <b>fantôme</b>&nbsp;!",
   voir:{duo:[["j’envoie 1","content"],["il reçoit 1","canard"]]},
   etapes:[
     "Formez un duo et choisissez ensemble un numéro de groupe entre 1 et 255. Dans {b:au démarrage}, placez {r:radio définir groupe} avec ce numéro.",
@@ -463,7 +467,7 @@ const DEFIS = [
     "Ajoute un deuxième {l:si… alors} : si <b>receivedNumber = 2</b>, un fantôme, une pause, puis efface l’écran.",
     "Mettez le <b>même programme</b> sur vos deux cartes. L’un appuie, l’autre regarde… puis échangez&nbsp;!"
   ],
-  info:"<p><b>Le numéro de groupe, c’est votre canal secret.</b> Deux duos avec le même numéro&nbsp;? Leurs messages se mélangent&nbsp;! Choisissez un numéro que personne d’autre n’a pris.</p><p><b>Pourquoi un canard et un fantôme&nbsp;?</b> Pour voir tout de suite la différence entre ce que <b>tu envoies</b> (ton humeur) et ce que <b>tu reçois</b> (le message de ton copain).</p><p><b>Où trouver receivedNumber&nbsp;?</b> Il est écrit dans le bloc de réception. Fais-le glisser pour en sortir une copie et pose-la dans la comparaison {l:0 = 0}.</p><p><b>Dans le simulateur</b>, une deuxième carte apparaît toute seule : tu peux tester avant de transférer.</p>",
+  info:"<p><b>Le numéro de groupe, c’est votre canal secret.</b> Deux duos avec le même numéro&nbsp;? Leurs messages se mélangent&nbsp;! Choisissez un numéro que personne d’autre n’a pris.</p><p><b>Pourquoi un canard et un fantôme&nbsp;?</b> Pour voir tout de suite la différence entre ce que <b>tu envoies</b> (ton humeur) et ce que <b>tu reçois</b> (le message de l’autre carte).</p><p><b>Où trouver receivedNumber&nbsp;?</b> Il est écrit dans le bloc de réception. Fais-le glisser pour en sortir une copie et pose-la dans la comparaison {l:0 = 0}.</p><p><b>Dans le simulateur</b>, une deuxième carte apparaît toute seule : tu peux tester avant de transférer.</p>",
   solution:{code:"radio.onReceivedNumber(function (receivedNumber) {\n    if (receivedNumber == 1) {\n        basic.showIcon(IconNames.Duck)\n        basic.pause(1000)\n        basic.clearScreen()\n    }\n    if (receivedNumber == 2) {\n        basic.showIcon(IconNames.Ghost)\n        basic.pause(1000)\n        basic.clearScreen()\n    }\n})\ninput.onButtonPressed(Button.A, function () {\n    radio.sendNumber(1)\n    basic.showIcon(IconNames.Happy)\n    basic.pause(1000)\n    basic.clearScreen()\n})\ninput.onButtonPressed(Button.B, function () {\n    radio.sendNumber(2)\n    basic.showIcon(IconNames.Sad)\n    basic.pause(1000)\n    basic.clearScreen()\n})\nradio.setGroup(67)\n", share:"S75537-45530-95333-44585",
     note:"Ton numéro de groupe peut être différent de 67 : il doit juste être le même sur vos deux cartes. Tes icônes aussi peuvent changer."},
   bonus:{
@@ -810,9 +814,9 @@ function initRose(box){
   poserAngle(0);
 }
 function slideIntro(){
-  const pieces = [["Radio","var(--m-radio)",4,7,0],["Boucles","var(--m-loop)",81,7,-1.2],["Variables","var(--m-var)",6,84,-2.4],["Logique","var(--m-logic)",79,85,-.6],["Musique","var(--m-mus)",3,50,-1.8],["Entrée","var(--m-in)",83,54,-3]]
+  const pieces = [["Radio","var(--m-radio)",4,7,0],["Boucles","var(--m-loop)",81,7,-1.2],["Variables","var(--m-var)",6,84,-2.4],["Logique","var(--m-logic)",79,85,-.6],["Musique","var(--m-mus)",3,50,-1.8],["Entrée","var(--m-in)",85,64,-3]]
     .map(([t,c,x,y,d]) => `<span class="piece" style="--c:${c};left:${x}%;top:${y}%;animation-delay:${d}s">${t}</span>`).join("");
-  const etincelles = [[22,18],[66,22],[30,80],[88,86],[50,8],[10,90]].map(([x,y],k) => `<span class="etinc" style="left:${x}%;top:${y}%;animation-delay:${k * -.4}s">✦</span>`).join("");
+  const etincelles = [[11,32],[91,34],[17,70],[90,76],[32,91],[67,92]].map(([x,y],k) => `<span class="etinc" style="left:${x}%;top:${y}%;animation-delay:${k * -.4}s">✦</span>`).join("");
   return `<section class="slide intro-simple" data-i="0" aria-labelledby="t0" hidden>
     <div class="hero">
       <div aria-hidden="true">${pieces}${etincelles}</div>
@@ -825,10 +829,10 @@ function slideIntro(){
     </div>
     <p class="hero-consigne">Lis le défi ici, programme-le dans <b>MakeCode</b>, teste-le sur ta carte.</p>
     <ul class="hero-mat" aria-label="Matériel">
-      <li>Carte micro:bit</li><li>Câble USB</li><li>MakeCode</li><li>Défi #6 : un copain</li>
+      <li>Carte micro:bit</li><li>Câble USB</li><li>MakeCode</li><li>Défi #6 : un copain ou une copine</li>
     </ul>
     <div class="hero-go">
-      <button class="btn plein geant" data-aller="1">C’est parti&nbsp;! →</button>
+      <button class="btn plein geant" data-aller="1">C’est parti&nbsp;! <span class="fleche-go">→</span></button>
       <a class="hero-mc" href="https://makecode.microbit.org/#lang=fr" target="_blank" rel="noopener">Ouvrir MakeCode ↗</a>
     </div>
   </section>`;
